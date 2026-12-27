@@ -1,0 +1,5 @@
+'Referee.sylowContaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.torusAvoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankOneAudit.many_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankOneAudit.many_nonsplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankOneAudit.nonsplit_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,19 @@
+{
+  "problem_id": "Kourovka_21_25",
+  "verdict": "VERIFIED_AFTER_FIXES",
+  "fatal_flaws": [],
+  "fixed_gaps": [
+    "Merged the eight Round 3 file changes after checking both incoming manifests and the exact patch. Preserved all witness and degree data.",
+    "Corrected the cubic symplectic extension order to 3q^3(q^6-1) and verified the joint upper bound below 13q^9 for q at least 7.",
+    "Corrected the G2(5) maximum to 82611/1937500 at r=7. CTblLib confirms that 1092 and 504 are surplus upper-bound terms.",
+    "Strengthened the Suzuki and small Ree subfield tests, justified the cyclic triality torus and the proper descended stabilizer, specified the characteristic-two trace field and incorporated the additional rank-one Lean checks.",
+    "Authenticated the ordinary low-dimensional classical rows, covering orders, field restrictions, splitting factors and family 9 novelties against ClassicalMaximals 1.4. Checked the corrected BHRD Table 8.81 case against the uniform allowance.",
+    "Verified the eight simple Tits maximal classes, their orders, aliases and fusions directly against CTblLib 1.3.11. Removed dependence on the printed ATLAS page.",
+    "Reconciled the natural semilinear group, similarity orbits and tensor conventions. Separated split D4 triality on Sylow pairs from twisted Frobenius and verified the split order sum independently."
+  ],
+  "remaining_gaps": [],
+  "citation_audit_passed": true,
+  "code_audit_passed": true,
+  "lean_audit_passed": true,
+  "summary": "I find no remaining gap in the amended CFSG-based, computer-assisted proof. The official sources support the corrected maximal-class bounds, and all 24 Python jobs and eight Lean compilations exited 0. The 49 axiom reports for 32 distinct auxiliary declarations contain exactly propext, Classical.choice and Quot.sound. The universal conjecture remains a handwritten theorem with finite computations and has no end-to-end Lean proof in this delivery."
+}

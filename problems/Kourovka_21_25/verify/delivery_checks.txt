@@ -1,0 +1,11 @@
+Round 2 and Round 3 manifests and exact unified diff matched. ['audit.py', 'class_count.md', 'G2.md', 'g2_check.py', 'low_rank.md', 'low_rank.py', 'other_classical.md', 'triality.md']
+Round 4 revisions to existing files: ['G2.md', 'binary_full.py', 'class_count.md', 'd4plus.md', 'large_search.py', 'low_rank.md', 'orthogonal_search.py', 'ree4.md', 'solution.md', 'tensor.md', 'triality.md', 'verification.md', 'verify.py']
+New files: ['Audit3.lean', 'RankOne.lean', 'classical_rows.md', 'independent3.py', 'small_counts.py', 'sources/ClassicalMaximals-1.4.zip', 'sources/ctbllib-1.3.11.tar.gz', 'verify_bhrd_atlas.py']
+All 21 chapters reachable. Relative references, table widths and math delimiters passed.
+JSON and JSON Lines data parsed. The incoming witness files and degree tables are unchanged.
+Verified 8 Lean commands, 49 axiom outputs, 32 distinct names, plus the Lean version.
+All 24 Python jobs accounted for, plus the driver and five imported libraries.
+The direct external-source replay and bundled replay produced identical output.
+All 33 exit codes, log hashes and both input manifests verified against the final tree.
+Report references, result fields, verdict and successful stage summaries checked.
+PASS delivery: 72 files {'.py': 30, '.lean': 8, '.md': 21, '.jsonl': 6, '.json': 1, '.pdf': 1, '.txt': 3, '.zip': 1, '.gz': 1}

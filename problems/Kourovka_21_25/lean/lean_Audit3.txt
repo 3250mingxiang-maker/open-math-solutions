@@ -1,0 +1,3 @@
+'Audit3.sp6Allowance_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit3.cubic_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit3.g2_five' depends on axioms: [propext, Classical.choice, Quot.sound]

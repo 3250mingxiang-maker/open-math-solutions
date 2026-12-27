@@ -1,0 +1,3 @@
+'SylowProducts.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylowProducts.from_overgroups' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylowProducts.missing_prime' depends on axioms: [propext, Classical.choice, Quot.sound]

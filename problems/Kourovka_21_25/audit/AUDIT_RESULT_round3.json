@@ -1,0 +1,22 @@
+{
+  "problem_id": "Kourovka_21_25",
+  "verdict": "GAPS_REMAIN",
+  "fatal_flaws": [],
+  "fixed_gaps": [
+    "Corrected the cubic-extension order in low_rank.md L60 to 3q^3(q^6-1). Proved the combined bound below 13q^9 for all q at least 7 and verified it with symbolic arithmetic and Lean.",
+    "Corrected the maximum for G2(5) in G2.md L38 to 82611/1937500 at r=7. Added exact regression tests and a Lean comparison.",
+    "Strengthened audit.py to test the actual Suzuki and small Ree subfield bounds, including the equality at Suzuki 8 over 2.",
+    "Justified the self-centralizing torus identification in triality.md and properness of the descended subfield stabilizer in class_count.md.",
+    "Specified the trace field in the characteristic-two symplectic construction in other_classical.md.",
+    "Verified the totient cutoff and the conditional nonsplit-torus generation criterion in an additional Lean file."
+  ],
+  "remaining_gaps": [
+    "The indexed BHRD Chapter 8 pages support the reconstructed order allowances, but their damaged notation and column alignment do not provide an independent certification of every simple-group multiplicity, cover condition and outer-only exception.",
+    "The general Aschbacher reduction and ordinary digit action are corroborated. Full source-level reconciliation of the geometric conventions underlying the class counts and split dimension-eight triality argument remains incomplete.",
+    "The linked printed ATLAS p. 74 was inaccessible. The online ATLAS supports the required simple Tits list, so this is a bibliographic limitation."
+  ],
+  "citation_audit_passed": false,
+  "code_audit_passed": true,
+  "lean_audit_passed": true,
+  "summary": "The submitted proof contains a false subgroup-order bound and an incorrect small-field maximum. Both are repaired, and both archive replays and the independent finite checks passed. The Lean checks cover auxiliary statements only. I cannot certify publication readiness while the precise classification inputs remain only partly authenticated."
+}

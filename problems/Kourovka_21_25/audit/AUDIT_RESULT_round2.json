@@ -1,0 +1,19 @@
+{
+  "problem_id": "Kourovka_21_25",
+  "verdict": "VERIFIED_AFTER_FIXES",
+  "fatal_flaws": [],
+  "fixed_gaps": [
+    "Proved the twisted tensor stabilizer count by refined Steinberg digits, properness, single-cycle descent, invariant forms and splitting. The bound is 3a(n) before splitting and 3σa(n) in the simple group.",
+    "Replaced the inaccessible split dimension-eight and triality classifications with separate proofs. Verified the remaining BHRD and G2 inputs and supplied the rational-group deductions in place of the general Malle–Testerman citation.",
+    "Replaced the multiple-parameter character formula with two rational Levis and an integral triangular expansion.",
+    "Corrected the large Ree subgroup list, the three additional classes at 8 and the distinction between the Tits simple group and its full extension.",
+    "Justified the even-unitary prime-order power, the odd-unitary Singer field estimates and the distinct binary certificate arguments.",
+    "Checked exceptional isogeny exponents and incorporated all four Craven table corrections.",
+    "Recomputed the classical class estimates and minimum degrees from individual results and the corrected weight tables, retaining actual divisor counts and all splitting factors."
+  ],
+  "remaining_gaps": [],
+  "citation_audit_passed": true,
+  "code_audit_passed": true,
+  "lean_audit_passed": true,
+  "summary": "I accept the revised CFSG-based, computer-assisted argument after the listed fixes. The revised proof removes the unverified twisted-family estimate and replaces the inaccessible original classifications with separate arguments. The merged archive passed 21 Python jobs and six Lean compilations, including 26 distinct auxiliary declarations with the requested axioms. The universal theorem itself remains unformalized."
+}

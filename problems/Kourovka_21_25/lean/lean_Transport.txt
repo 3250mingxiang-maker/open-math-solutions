@@ -1,0 +1,3 @@
+'SylowTransport.split_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylowTransport.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylowTransport.transport_general' depends on axioms: [propext, Classical.choice, Quot.sound]

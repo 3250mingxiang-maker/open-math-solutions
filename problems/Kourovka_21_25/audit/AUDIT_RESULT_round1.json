@@ -1,0 +1,21 @@
+{
+  "problem_id": "Kourovka_21_25",
+  "verdict": "GAPS_REMAIN",
+  "fatal_flaws": [],
+  "fixed_gaps": [
+    "Replaced the ill-typed combination of primary characters in the cited Lewis–Vinroot formula with a two-Levi argument using rational torus inner products.",
+    "Corrected the Ree maximal-subgroup source and index, included the extra q = 8 classes and checked the corresponding 3-parts and order charges.",
+    "Applied the even-unitary overgroup lemma to a power of primitive prime order, justified Singer irreducibility, and separated the two binary certificate arguments.",
+    "Supplied the isogeny reference for the bounded-rank argument and accounted for Craven's corrections to the F4 and E6 subgroup tables.",
+    "Replaced the invalid divisor estimate and the incomplete small restricted-module enumeration in Häsä. The revised small-degree count peaks at 33 against an allowance of 35.",
+    "Corrected the power-presentation estimate and verified that the classical inequalities tolerate an extra factor for class splitting under the structural assumption in amendment 8."
+  ],
+  "remaining_gaps": [
+    "The number of twisted tensor-product normalizer classes used in the classical estimates remains independently unconfirmed. Häsä states the intermediate bound, but the reduction via Seitz and the embedding multiplicities in Schaffer's Table 1B were not fully verified. Amendment 8 specifies two sufficient bounds and shows that either would work even after class splitting.",
+    "The source audit relied on BHRD's restatement of Kleidman and corroborating references for portions of Malle–Testerman. A first-hand comparison of every original cited source was not achieved."
+  ],
+  "citation_audit_passed": false,
+  "code_audit_passed": true,
+  "lean_audit_passed": false,
+  "summary": "I would return the submission for major revision. All 24 replay jobs passed and no counterexample or failed positive certificate was found. Several published inputs have errors that the audit amendments address, but the twisted tensor-product class count still lacks the independent source check needed for a positive verdict. Lean verified auxiliary results only."
+}
