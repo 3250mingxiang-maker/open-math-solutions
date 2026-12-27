@@ -1,0 +1,18 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+lake env lean -j2 Reduction.lean
+'Kourovka.«21.28».Partial.power_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«21.28».Partial.four_class_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«21.28».Partial.class_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«21.28».Partial.class_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«21.28».Partial.abelian_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«21.28».Partial.finite_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«21.28».Partial.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
+lake env lean -j2 TorusBridge.lean
+'Kourovka.«21.28».Audit.avoid_of_power' depends on axioms: [propext, Quot.sound]
+'Kourovka.«21.28».Audit.avoidance_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«21.28».Audit.torus_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«21.28».Audit.psl2_subfield' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«21.28».Audit.psl2_A5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«21.28».Audit.psl2_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0

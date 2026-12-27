@@ -1,0 +1,23 @@
+{
+  "problem_id": "Kourovka_21_28",
+  "verdict": "GAPS_REMAIN",
+  "fatal_flaws": [],
+  "fixed_gaps": [
+    "Added the omitted PSp4(7) socle in L24(2) and verified its automorphism-order bound.",
+    "Moved A11 from U11(2) to U16(2), added L4(4) in U16(2), and proved both full automorphism orders divide an already tested multiple.",
+    "Replaced the false uniform cyclotomic-index bound 8 with the dimension-specific exclusions, including index 10.",
+    "Corrected the unitary dimension-two cycle, the B2 identification, and the scope of split D4 triality for every field.",
+    "Specified the general torus averaging theorem, algebraic torus stabilizer and connected-centralizer count, and corrected the J1 reference and Sylow argument.",
+    "Repaired CTblLib parsing of embedded brackets and whitespace, recovering 143 existing maximal flags and one additional map. Guarded the fallback against duplicate processing and rejected optimized runs at the patched entry points.",
+    "Independently certified the E7 and E8 Weyl class sizes and exhaustion, checked the weight-lattice calculation and verified the critical root projection counts.",
+    "Proved the normalizer and rational-lift arguments for the D5, D8 and E7A1 simultaneous torus tests and the field and form implications for standard geometric embeddings."
+  ],
+  "remaining_gaps": [
+    "The audit has not certified an exhaustive match of the classical geometric subgroup lists to the natural-module, form and field hypotheses at lines 648-662, 708-719 and 812-841, especially the exceptional triality copies. The full cited Kleidman-Liebeck chapter was unavailable for direct comparison.",
+    "The exceptional subgroup inventory is still not independently certified for every rational component, subfield multiplier and small-field specialization at lines 960, 1022-1038 and 1055-1083. The numerical containment check can pass if a required input row is absent."
+  ],
+  "citation_audit_passed": false,
+  "code_audit_passed": false,
+  "lean_audit_passed": false,
+  "summary": "Return for major revision. The submitted proof misreads subgroup tables, draws an invalid inference about cyclotomic indices and contains a reproducible parser defect. The local repairs survive exact checks, but I cannot certify the remaining classification-to-test coverage or claim a complete Lean proof. No counterexample or irreparable obstruction was found."
+}

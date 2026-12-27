@@ -1,0 +1,89 @@
+3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)] SymPy 1.14.0
+weyl.json trimmed SHA-256 715591dc34a6eea5b383df9c35ee10fb19e3d9834b83497d9ca15fe7746e1bff
+> python -B round2_classical.py
+geometric and extension bounds 209 signed partition checks 21 min (Fraction(38890164, 140590927), 'B', 16, 'odd3')
+deleted module signature 136801/309825
+bounded exponents 85 largest cutoff (24, 'S', 3, 'L213') individual fields 132 min (Fraction(147, 533), 'B', 4, 3, 'signed/deleted')
+Sp4 fixed lists [16, 20, 24] 17/60
+Sp4 fixed lists [8, 10, 12] 9/20
+Sp4 fixed lists [8, 10, 12, 14] 9/20
+GM dimension 13 359/1287
+GM generic minimum (Fraction(361276297, 1298774925), '+', 14) extra degree minimum (Fraction(18877, 62205), 8, 7)
+binary small S 3216 nodes 867 probability leaves min (Fraction(52794, 192763), '+', 12, [7, 8, 11])
+binary large BW order checks 34 min (Fraction(9810297, 24208613), '+', 8, 1445850)
+odd Co1 minimum 765841132052253924550542938202357964478/848053157811582057012963678657341465333
+binary M12 overcheck 1499/3927
+fusions S4(4) 7 7 3263/8160
+fusions S4(5) 8 8 599/1300
+fusions S6(2) 8 8 4321/13440
+fusions S6(3) 11 10 8836/22113
+fusions S8(2) 11 11 3547381/10967040
+fusions O7(3) 15 15 1022501/2274480
+fusions O8+(2) 17 17 991/2025
+fusions O8-(2) 8 8 167663/342720
+fusions O8+(3) 27 27 126054481/251942400
+fusions G2(3) 10 10 27145/66339
+fusions G2(4) 8 8 36493/96768
+fusions G2(5) 7 7 156517/406875
+fusions 3D4(2) 9 9 7505/17199
+fusions F4(2) 14 14 676499/1461915
+fusions 2E6(2) 4 4 1533373944787/2826901389312
+Exit 0
+> python -B round2_exceptional.py
+conjugation orbits G2 12 matrices
+torus identity G2 6
+conjugation orbits 3D4 192 matrices
+torus identity 3D4 7
+conjugation orbits F4 1152 matrices
+torus identity F4 25
+conjugation orbits E6 51840 matrices
+torus identity E6 25
+torus identity 2E6 25
+torus identity E7 60
+torus identity E8 112
+conjugation orbits 2F4 1152 matrices
+torus identity 2F4 11
+G2 parity 0 26 min (Fraction(1751, 5472), 7, True) tail 19/62
+G2 parity 1 26 min (Fraction(1403, 4128), 7, False) tail 19/62
+F4 parity 1 94 min (Fraction(22247, 79716), 3, False) tail 125/447
+triality regular 3 (12,) 1/4 72 73
+triality regular 3 (3, 3) 1/24 120 169
+triality regular 3 (6, 6) 1/24 24 49
+triality regular total 179280/604513
+group-order support checks G2 1
+group-order support checks 3D4 2
+group-order support checks F4 5
+group-order support checks E7 17
+group-order support checks E8 27
+group-order support checks E6 11
+group-order support checks 2E6 10
+support G2 1 min (Fraction(2, 7), [])
+support 3D4 2 min (Fraction(201, 364), [3])
+support F4 3 min (Fraction(563, 2040), [3, 6, 12])
+support E6 4 min (Fraction(60, 209), [3, 4, 6, 8, 12])
+support 2E6 4 min (Fraction(60, 209), [3, 4, 6, 8, 12])
+support E7 7 min (Fraction(1706, 6061), [3, 4, 5, 6, 8, 9, 12])
+support E8 143 min (Fraction(16800243, 51123433), [3, 4, 5, 6, 7, 8, 10, 12])
+E8 D8 q>=3 292699549/962530842 binary 5242667126744823208/15460717971368871747
+E8 E7A1 q>=3 956410328383/3149882180445 binary 1237168130166375772/4279134244044134475
+E6 D5 binary 582931/1853397
+E6 D5 q>=3 10635/38038
+2E6 D5 q>=3 10635/38038
+F4 D4.S3 (Fraction(735359, 2633582), 5) tail 7849/27846
+3D4 regular q>=4 exceeds 29/100
+Ree PGL2(13) 34485416/51723225
+subfields G2 8 cyclic mass 7/12 tail 43/84 min (Fraction(4976, 6825), 4, 'G2', 2)
+subfields 3D4 8 cyclic mass 3/4 tail 513/686 min (Fraction(1374946, 1644825), 4, '3D4', 2)
+subfields F4 8 cyclic mass 3/8 tail 891/2401 min (Fraction(762031468, 1026605775), 4, 'F4', 2)
+subfields E6 13 cyclic mass 181/360 tail 2656718/5294205 min (Fraction(3179096378837592, 3875886796156375), 4, '2E6', 2)
+subfields 2E6 3 cyclic mass 181/360 tail 2656718/5294205 min (Fraction(13812701471035144343536019934, 14627155780845509842164549325), 8, '2E6', 2)
+subfields E7 8 cyclic mass 913/2520 tail 751675639/2075328360 min (Fraction(20106823585091235851455020707415884, 22308958541241037392384505519546875), 4, 'E7', 2)
+subfields E8 8 cyclic mass 2719/5040 tail 248796657/461184080 min (Fraction(38162532263015832529960964505920881981097336088861039064, 40893831423708164459678316202462368919906498084388277375), 4, 'E8', 2)
+fixed G2 4 orders 150 effective, cyclic mass 7/12 tail 41167/86700 min (Fraction(1277, 3991), 17, 2016)
+fixed F4 7 orders 502 effective, cyclic mass 3/8 tail 1698118815/4918485416 min (Fraction(27247, 74825), 3, 728)
+fixed E6 8 orders 199 effective, cyclic mass 181/360 tail 15486251581/30875803560 min (Fraction(5993985, 10090717), 2, 765)
+fixed 2E6 6 orders 152 effective, cyclic mass 181/360 tail 139472063909/277882232040 min (Fraction(103681, 205751), 2, 495)
+fixed E7 23 orders 833 effective, cyclic mass 913/2520 tail 486249199192160239/1342847167617067560 min (Fraction(27990894527, 51892262357), 2, 3465)
+fixed E8 443 orders 16830 effective, cyclic mass 2719/5040 tail 58971284598411371/109868179695750000 min (Fraction(1739045376746355153, 3594825929850812147), 2, 765765)
+Exit 0
+Round 2 numerical checks passed.

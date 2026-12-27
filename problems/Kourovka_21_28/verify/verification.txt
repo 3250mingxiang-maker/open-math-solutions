@@ -1,0 +1,255 @@
+3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]
+
+> python -B atlas_scan.py
+literal injective fusions 1262 simple targets 108 listed maximal 778
+both centralizer vectors 896
+2F4(2)' 2^2.2^8:s3 89/325 4921344 / 17971200
+L3(2) Symm(4) 2/7 48 / 168
+L3(2) s4 2/7 48 / 168
+L3(4) 2^4:A5 2/7 5760 / 20160
+L5(2) 2^4:a8 188/651 2887680 / 9999360
+L7(2) 2^6:L6(2) 358142/1240155 47317927329792 / 163849992929280
+L6(2) 2^5:L5(2) 5731/19845 5821595648 / 20158709760
+A8 2^3:sl(3,2) 13/45 5824 / 20160
+McL 2.A8 2197/7425 265749120 / 898128000
+L3(3) 3^2.2.S4 4/13 1728 / 5616
+A7 L3(2) 14/45 784 / 2520
+HS HSM3 13301/42240 13966050 / 44352000
+Tits listed maxes ['L3(3).2', "2F4(2)'M2", '2.2^8.f20', 'L2(25)', '2^2.2^8:s3', 'A6.2^2', "2F4(2)'M7", '5^2:4A4']
+maximal label check L3(2) 2 maps 3 labels with repetitions 2/7
+maximal label check L3(4) 8 maps 9 labels with repetitions 2/7
+maximal label check U3(3) 4 maps 4 labels with repetitions 39/112
+maximal label check U3(5) 8 maps 8 labels with repetitions 25/63
+maximal label check 2F4(2)' 8 maps 8 labels with repetitions 89/325
+maximal label check U4(2) 5 maps 5 labels with repetitions 31/80
+maximal label check U4(3) 12 maps 16 labels with repetitions 9559/23328
+maximal label check U5(2) 6 maps 6 labels with repetitions 1168/2673
+maximal label check U6(2) 16 maps 16 labels with repetitions 67559/168960
+maximal label check S4(4) 7 maps 7 labels with repetitions 3263/8160
+maximal label check S4(5) 8 maps 8 labels with repetitions 599/1300
+maximal label check S8(2) 11 maps 11 labels with repetitions 3547381/10967040
+A5 3 / 3 min 1/3 missing []
+A6 5 / 5 min 13/36 missing []
+A7 4 / 5 min 14/45 missing []
+A8 5 / 6 min 13/45 missing []
+A9 8 / 8 min 149/405 missing []
+A10 7 / 7 min 18541/50400 missing []
+A11 6 / 7 min 81581/221760 missing []
+A12 10 / 11 min 1601953/4354560 missing []
+A13 8 / 9 min 4338623/11793600 missing []
+A14 0 / 0 min - missing []
+A15 0 / 0 min - missing []
+A16 0 / 0 min - missing []
+2F4(2)' 8 / 8 min 89/325 missing []
+Exit 0
+
+> python -B explore.py
+all determinant types 13215 min 2/7 [{'q': 2, 'n': 3, 'k': 1, 'exponent_gcd': 1, 'sl': True, 'delta': '2/7'}, {'q': 4, 'n': 3, 'k': 1, 'exponent_gcd': 3, 'sl': True, 'delta': '2/7'}]
+SL (including GL2(2)) 6911 min 2/7 [{'q': 2, 'n': 3, 'k': 1, 'exponent_gcd': 1, 'sl': True, 'delta': '2/7'}, {'q': 4, 'n': 3, 'k': 1, 'exponent_gcd': 3, 'sl': True, 'delta': '2/7'}]
+SL k>=2 6075 min 5374/13671 [{'q': 2, 'n': 6, 'k': 2, 'exponent_gcd': 1, 'sl': True, 'delta': '5374/13671'}]
+alternating subsets 572 min 13/36 [{'n': 6, 'k': 1, 'delta': '13/36'}]
+fields [2, 3, 4, 5, 7, 8, 9, 11, 13, 16, 17, 19, 23, 25, 27, 29, 31, 32, 37, 41, 43, 47, 49, 53, 59, 61, 64]
+Exit 0
+
+> python -B alternating.py
+primitive bound 8 13/45
+primitive bound 9 44/135
+primitive bound 10 1702/4725
+primitive bound 11 1562/4725
+primitive bound 12 13604/42525
+primitive bound 13 13568/42525
+A5 distinct maximal labels 3 minimum 1/3
+A6 distinct maximal labels 5 minimum 13/36
+A7 distinct maximal labels 4 minimum 14/45
+A8 distinct maximal labels 5 minimum 13/45
+A9 distinct maximal labels 8 minimum 149/405
+A10 distinct maximal labels 7 minimum 18541/50400
+A11 distinct maximal labels 6 minimum 81581/221760
+A12 distinct maximal labels 10 minimum 1601953/4354560
+A13 distinct maximal labels 8 minimum 4338623/11793600
+isolated primes n=14..31 (Fraction(729517414, 1915538625), 18)
+Bonferroni n=32..255 (Fraction(10227892973348991637980, 27459375055601907921503), 42, 7)
+dyadic 256 cutoff 17 lower bound in millionths 372077
+dyadic 512 cutoff 19 lower bound in millionths 397994
+dyadic 1024 cutoff 23 lower bound in millionths 418554
+dyadic 2048 cutoff 29 lower bound in millionths 434741
+dyadic 4096 cutoff 37 lower bound in millionths 447741
+dyadic 8192 cutoff 43 lower bound in millionths 457563
+dyadic 16384 cutoff 59 lower bound in millionths 466132
+dyadic 32768 cutoff 71 lower bound in millionths 472697
+imprimitive pairs 7743 least certificate (Fraction(858304827160128455, 2293421351954084352), 3, 23)
+exact exceptional pairs [(3, 5, '84675377/134534400'), (3, 7, '150241397737829/208582133760000'), (3, 9, '7557400807916512393691/9878783586287616000000'), (5, 3, '478818091/817296480'), (7, 3, '2426157887447761/3620389893120000')]
+Exit 0
+
+> python -B classical.py
+infinite tail k 2 loss < 345547 millionths, slack > 356923
+infinite tail k 3 loss < 310139 millionths, slack > 809230
+finite exceptions 2 True [(4, 2), (5, 2), (6, 2), (6, 3), (8, 2)]
+finite exceptions 3 True []
+finite exceptions 2 False [(4, 2)]
+unitary q=2 4 2 1 19/45
+unitary q=2 5 2 1 21/55
+unitary q=2 6 2 1 109/297
+unitary q=2 6 2 3 752/2079
+unitary q=2 6 3 1 202/385
+unitary q=2 6 3 3 202/385
+unitary q=2 8 2 1 221879/603075
+symplectic q=2 4 2 2347/5355
+ends q 2 U min (Fraction(13, 40), 4, 1) Sp min (Fraction(489, 1700), 4) tail lower millionths 321797 298138
+ends q 3 U min (Fraction(5, 16), 4, 2) Sp min (Fraction(38509, 131200), 4) tail lower millionths 387835 293931
+ends q 4 U min (Fraction(77, 208), 3, 1) Sp min (Fraction(256, 819), 3) tail lower millionths 395837 314402
+ends q 5 U min (Fraction(1, 3), 3, 1) Sp min (Fraction(625, 1953), 3) tail lower millionths 394988 326832
+ends q 7 U min (Fraction(729, 2107), 3, 1) Sp min (Fraction(2401, 7353), 3) tail lower millionths 390182 339539
+ends q 8 U min (Fraction(1, 3), 3, 1) Sp min (Fraction(4096, 12483), 3) tail lower millionths 388021 343296
+ends q 9 U min (Fraction(2017, 5913), 3, 1) Sp min (Fraction(2187, 6643), 3) tail lower millionths 386163 346237
+Exit 0
+
+> python -B linear.py
+extension field n<64 83 min (Fraction(2, 7), 4, 2)
+odd lengths needing supplements [4, 5, 6, 10, 14]
+small exceptional bounds {'4,4': Fraction(152, 357), '5,2': Fraction(104, 217), '6,2_7': Fraction(250, 651), '6,2_5': Fraction(61, 155), '6,3': Fraction(314, 1001), '10,2': Fraction(979950, 3161411)}
+cross-characteristic size comparisons 12
+Exit 0
+
+> python -B high_rank.py
+unitary exceptions 2 [4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16]
+unitary exceptions 3 [4, 5, 6, 10, 14]
+unitary exceptions 5 [4, 5, 6, 10, 14]
+unitary exceptions 4 [6, 10, 14]
+odd extension U (Fraction(21, 55), 6, 3)
+odd extension Sp (Fraction(6833, 22770), 12, 3)
+negative cycles binary False min (Fraction(12384019, 42325920), 10)
+negative cycles binary True min (Fraction(49783416551333, 169616871652800), 19)
+quadratic extension min 21193/75240 10
+quadratic extension tail 356891/1280000
+orthogonal sign bounds 313511/1088640 7123/19440
+Exit 0
+
+> python -B orthogonal.py
+sharper symplectic induction
+small maximum, ceiling in millionths 713823 at (63, 2)
+k, loss ceiling in millionths, slack 2 256823 2/7
+k, loss ceiling in millionths, slack 3 253946 5/7
+coupling q, ceiling in millionths 2 3347336
+coupling q, ceiling in millionths 3 2421269
+Sp no part 1 tail q, floor in millionths 2 238510
+Sp no part 1 tail q, floor in millionths 3 293931
+Sp no part 1 tail q, floor in millionths 4 314402
+Sp no part 1 tail q, floor in millionths 5 326832
+Sp no part 1 tail q, floor in millionths 7 339539
+Sp no part 1 tail q, floor in millionths 8 343296
+Sp no part 1 tail q, floor in millionths 9 346237
+no +/-1 cubic q=3 23767/58240
+longest cycle loss, ceilings in millionths [(19, 1, 8885), (32, 44, 10399)]
+20..31 maximum hit ceiling in millionths 717804 20 2
+negative cycles (Fraction(49783416551333, 169616871652800), 20)
+odd extension (Fraction(119141, 417690), 22, 45, 3)
+quadratic extension (Fraction(1060465489, 3661347690), 20)
+all orthogonal numerical bounds pass for n >= 20
+Exit 0
+
+> python -B unitary.py
+U(n,2) small S 7 lcms 17 maximal 7 min millionths 464210
+U(n,2) small S 8 lcms 28 maximal 12 min millionths 581857
+U(n,2) small S 9 lcms 44 maximal 17 min millionths 505302
+U(n,2) small S 10 lcms 76 maximal 29 min millionths 605975
+U(n,2) small S 11 lcms 100 maximal 37 min millionths 692852
+U(n,2) small S 12 lcms 155 maximal 59 min millionths 626918
+U(n,2) small S 13 lcms 224 maximal 83 min millionths 707711
+U(n,2) small S 14 lcms 315 maximal 110 min millionths 765493
+U(n,2) small S 15 lcms 377 maximal 139 min millionths 718210
+U(n,2) small S 16 lcms 592 maximal 207 min millionths 765235
+small S minimum (Fraction(1537, 3311), 7, 45)
+binary BW row 9 L2(19) lower millionths 581857
+binary BW row 9 J3 lower millionths 464210
+binary BW row 9 L3(4) lower millionths 544263
+binary BW row 10 U5(2) lower millionths 602076
+binary BW row 12 Suz lower millionths 549995
+binary BW row 15 U6(2) lower millionths 815543
+binary BW row 16 O10-(2) lower millionths 761880
+binary BW row 16 A11 lower millionths 856420
+binary BW row 16 L4(4) lower millionths 852145
+exceptional unitary order checks pass
+Exit 0
+
+> python -B symplectic.py
+small S 5 2 divisors 44 exact checks 3 min of exact checks 1770/5797 at 315
+small S 6 2 divisors 93 exact checks 2 min of exact checks 1996/6851 at 3465
+small S 7 2 divisors 193 exact checks 0 min of exact checks - at None
+small S 8 2 divisors 315 exact checks 1 min of exact checks 212998446/565601231 at 58905
+small S 9 2 divisors 932 exact checks 0 min of exact checks - at None
+small S 10 2 divisors 2207 exact checks 0 min of exact checks - at None
+small S 11 2 divisors 5893 exact checks 0 min of exact checks - at None
+small S 12 2 divisors 10276 exact checks 0 min of exact checks - at None
+small S 13 2 divisors 16802 exact checks 0 min of exact checks - at None
+small S 14 2 divisors 41187 exact checks 0 min of exact checks - at None
+small S 15 2 divisors 84309 exact checks 0 min of exact checks - at None
+small S 16 2 divisors 129767 exact checks 0 min of exact checks - at None
+small S 17 2 divisors 200138 exact checks 0 min of exact checks - at None
+small S 18 2 divisors 491478 exact checks 0 min of exact checks - at None
+small S 5 3 divisors 283 exact checks 8 min of exact checks 8562/27511 at 80080
+small S 5 4 divisors 573 exact checks 4 min of exact checks 2619709/8166175 at 765765
+small S 5 5 divisors 1090 exact checks 5 min of exact checks 3739756/11578183 at 4468464
+deleted module 5 lower millionths 498238
+deleted module 6 lower millionths 631709
+deleted module 7 lower millionths 355054
+deleted module 8 lower millionths 299664
+deleted module 9 lower millionths 354459
+deleted module 10 lower millionths 446944
+deleted module 11 lower millionths 537275
+deleted module 12 lower millionths 565159
+deleted module 13 lower millionths 636039
+deleted module 14 lower millionths 691953
+deleted module 15 lower millionths 634002
+deleted module 16 lower millionths 686736
+deleted module 17 lower millionths 735287
+deleted module 18 lower millionths 772965
+BW row 6 2 31200 lower millionths 606413
+BW row 10 2 88704000 lower millionths 727563
+BW row 11 2 495766656000 lower millionths 791956
+BW row 17 2 40317419520 lower millionths 967064
+BW row 17 2 55180984320 lower millionths 969800
+BW row 5 3 54743040 lower millionths 607924
+remaining small-rank inequalities pass
+Exit 0
+
+> python -B small_orthogonal.py
+direct cyclic-coordinate checks 24
+q >= 32 least lower bound 78569069/286024200
+q 2 min floor millionths 344313 at 5 0 parity
+q 3 min floor millionths 293902 at 4 1 sum1
+q 4 min floor millionths 311772 at 4 1 sum1
+q 5 min floor millionths 320020 at 3 None sum1
+q 7 min floor millionths 326533 at 3 None sum1
+q 8 min floor millionths 343191 at 5 0 sum1
+q 9 min floor millionths 329218 at 3 None sum1
+q 11 min floor millionths 330578 at 3 None sum1
+q 13 min floor millionths 331361 at 3 None sum1
+q 16 min floor millionths 355596 at 5 0 sum1
+q 17 min floor millionths 332179 at 3 None sum1
+q 19 min floor millionths 332409 at 3 None sum1
+q 23 min floor millionths 332703 at 3 None sum1
+q 25 min floor millionths 332800 at 3 None sum1
+q 27 min floor millionths 332876 at 3 None sum1
+q 29 min floor millionths 332936 at 3 None sum1
+q 31 min floor millionths 332986 at 3 None sum1
+q < 32 minimum 241/820
+Exit 0
+
+> python -B direct.py
+A5 proper subgroups 58 minimum 1/3 at 6 subgroups
+GL 2 2 det 1 k 1 2 / 6 = 1/3
+GL 3 2 det 1 k 1 48 / 168 = 2/7
+GL 4 2 det 1 k 1 5824 / 20160 = 13/45
+GL 4 2 det 1 k 2 9792 / 20160 = 17/35
+GL 2 3 det 1 k 1 6 / 24 = 1/4
+GL 2 3 det 2 k 1 12 / 24 = 1/2
+GL 3 3 det 1 k 1 1728 / 5616 = 4/13
+GL 3 3 det 2 k 1 1728 / 5616 = 4/13
+GL 2 4 det 1 k 1 24 / 60 = 2/5
+GL 2 4 det 2 k 1 24 / 60 = 2/5
+GL 2 4 det 3 k 1 24 / 60 = 2/5
+GL 3 4 det 1 k 1 17280 / 60480 = 2/7
+GL 3 4 det 2 k 1 20160 / 60480 = 1/3
+GL 3 4 det 3 k 1 20160 / 60480 = 1/3
+Exit 0

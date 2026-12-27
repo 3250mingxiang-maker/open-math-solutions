@@ -1,0 +1,23 @@
+{
+  "problem_id": "Kourovka_21_28",
+  "verdict": "VERIFIED_AFTER_FIXES",
+  "fatal_flaws": [],
+  "fixed_gaps": [
+    "Included PSp4(7) in L24(2) with the verified automorphism-order comparison.",
+    "Corrected the dimension of A11 and included L4(4) in U16(2), checking both automorphism orders.",
+    "Replaced the uniform cyclotomic-index claim with dimension-specific exclusions allowing index 10.",
+    "Corrected the unitary degree-two convention, the B2 identification and the field range for split D4 triality.",
+    "Justified averaging over rationally stable algebraic tori and corrected the J1 Sylow argument and citation.",
+    "Repaired CTblLib bracket and whitespace handling, recovered O7(3)M11 exactly once and enforced duplicate and optimization guards.",
+    "Independently certified the E7 and E8 Weyl classes, the character-lattice conventions and the root-kernel checks.",
+    "Established the full rational normalizer, lifting, tensor, subfield and form implications for the structural tests.",
+    "Matched the published geometric families to all 89 GAP construction sites. Added the composite-base tensor cases at dimension 36 and a separate reciprocity proof for the odd-dimensional quadratic restriction.",
+    "Matched the split D4 multisets in all 38 field states, with an independent argument for each odd prime subfield divisor.",
+    "Matched all 182 physical Craven table rows and the remaining published exceptional containing lists to their tests, including rational twists, subfield multipliers, local groups and small fields."
+  ],
+  "remaining_gaps": [],
+  "citation_audit_passed": true,
+  "code_audit_passed": true,
+  "lean_audit_passed": true,
+  "summary": "I recommend the amended CFSG and computer-assisted paper proof. The published containing families cover every required action, and all applicable bounds pass, with equality for the Tits example. The conclusion uses the cited classifications and identified CTblLib maps as external inputs. Lean verified the reduction and supporting lemmas only."
+}

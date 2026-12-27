@@ -1,0 +1,17 @@
+{
+  "problem_id": "Kourovka_21_28",
+  "verdict": "VERIFIED_AFTER_FIXES",
+  "fatal_flaws": [],
+  "fixed_gaps": [
+    "Section 22.2 now limits the cited triality embedding to even characteristic. For odd q the common central involution excludes the full index-two extension, including q = 3.",
+    "Appendix B4 and section 23.3 now use an unconditional E8 subgroup division and a separate source for the rank-one cutoff of 2624, avoiding a finite-torus hypothesis in Burness–Thomas Theorem 5.1.",
+    "The exceptional inventory now binds the reviewed 182 row assignments to the extracted columns, records the applicable field ranges and independently checks all 414 PSL2 parameters and automorphism orders.",
+    "The independent fusion audit now enforces six previously optional label counts, all repeated label multiplicities and the 232-map total. Section 13 explicitly identifies both repeated A7 labels in U4(3).",
+    "The classical replay now defaults to the bundled source snapshot. The Weyl reference and Lean dependency description were corrected, and the delivery checks now cover both files and five negative tests."
+  ],
+  "remaining_gaps": [],
+  "citation_audit_passed": true,
+  "code_audit_passed": true,
+  "lean_audit_passed": true,
+  "summary": "I recommend the revised computer-assisted proof under its stated classification results and character-table identifications. Both full replays and the independent boundary calculations support the inequality and the Tits equality of 89/325. The Lean files check the reduction and supporting lemmas with only standard axioms. The universal classification argument remains outside Lean."
+}

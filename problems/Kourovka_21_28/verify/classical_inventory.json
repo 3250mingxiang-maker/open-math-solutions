@@ -1,0 +1,6538 @@
+{
+  "source_sha256": "7f08645e4160a386d5f947b2ae4dbe0582758e5396d12c8239d45cc69f4429f7",
+  "HR": {
+    "HR05/C1/1": {
+      "page": 9,
+      "clause": "L SLStabilizerOfSubspace",
+      "calls": [
+        "L1.139.0",
+        "L1.141.1"
+      ],
+      "sections": "5,8,9"
+    },
+    "HR05/C1/2": {
+      "page": 9,
+      "clause": "S SpStabilizerOfIsotropicSubspace",
+      "calls": [
+        "S1.2595.0",
+        "S1.2597.1"
+      ],
+      "sections": "6-7,11,14,16-19"
+    },
+    "HR05/C1/3": {
+      "page": 9,
+      "clause": "U SUStabilizerOfIsotropicSubspace",
+      "calls": [
+        "U1.1409.0"
+      ],
+      "sections": "6-8,10,13"
+    },
+    "HR05/C1/4": {
+      "page": 9,
+      "clause": "L flag",
+      "calls": [],
+      "sections": "5,8. Both stabilize a proper nonzero subspace."
+    },
+    "HR05/C1/5": {
+      "page": 9,
+      "clause": "L unequal-complements",
+      "calls": [],
+      "sections": "5,8. Both stabilize a proper nonzero subspace."
+    },
+    "HR05/C1/6": {
+      "page": 9,
+      "clause": "S SpStabilizerOfNonDegenerateSubspace",
+      "calls": [
+        "S1.2600.2"
+      ],
+      "sections": "6-7,11,14,16-19"
+    },
+    "HR05/C1/7": {
+      "page": 9,
+      "clause": "U SUStabilizerOfNonDegenerateSubspace",
+      "calls": [
+        "U1.1411.1"
+      ],
+      "sections": "6-8,10,13"
+    },
+    "HR05/C2/1": {
+      "page": 13,
+      "clause": "L ImprimitivesMeetSL",
+      "calls": [
+        "L2.157.0",
+        "L2.1278.0",
+        "L2.1285.1",
+        "L2.1289.2"
+      ],
+      "sections": "5,8,9"
+    },
+    "HR05/C2/2": {
+      "page": 13,
+      "clause": "S SpNonDegenerateImprimitives",
+      "calls": [
+        "S2.2621.0",
+        "S2.3412.0"
+      ],
+      "sections": "6-7,11,14,16-19"
+    },
+    "HR05/C2/3": {
+      "page": 13,
+      "clause": "S SpIsotropicImprimitives",
+      "calls": [
+        "S2.2627.1"
+      ],
+      "sections": "6-7,11,14,16-19"
+    },
+    "HR05/C2/4": {
+      "page": 13,
+      "clause": "U SUNonDegenerateImprimitives",
+      "calls": [
+        "U2.1428.0",
+        "U2.2481.0",
+        "U2.2484.1",
+        "U2.2488.2"
+      ],
+      "sections": "6-8,10,13"
+    },
+    "HR05/C2/5": {
+      "page": 13,
+      "clause": "U SUIsotropicImprimitives",
+      "calls": [
+        "U2.1431.1",
+        "U2.2489.3"
+      ],
+      "sections": "6-8,10,13"
+    },
+    "HR05/C3/1": {
+      "page": 16,
+      "clause": "L GammaLMeetSL",
+      "calls": [
+        "L3.164.0"
+      ],
+      "sections": "5,8,9"
+    },
+    "HR05/C3/2": {
+      "page": 16,
+      "clause": "U GammaLMeetSU",
+      "calls": [
+        "U3.1440.0"
+      ],
+      "sections": "6-8,10,13"
+    },
+    "HR05/C3/3": {
+      "page": 16,
+      "clause": "S SymplecticSemilinearSp",
+      "calls": [
+        "S3.2643.0",
+        "S3.3423.1"
+      ],
+      "sections": "6-7,11,14,16-19"
+    },
+    "HR05/C3/4": {
+      "page": 16,
+      "clause": "S UnitarySemilinearSp",
+      "calls": [
+        "S3.2649.1"
+      ],
+      "sections": "6-7,11,14,16-19"
+    },
+    "HR05/C4/1": {
+      "page": 18,
+      "clause": "L TensorProductStabilizerInSL",
+      "calls": [
+        "L4.186.0"
+      ],
+      "sections": "5,8,9"
+    },
+    "HR05/C4/2": {
+      "page": 18,
+      "clause": "U TensorProductStabilizerInSU",
+      "calls": [
+        "U4.1462.0"
+      ],
+      "sections": "6-8,10,13"
+    },
+    "HR05/C4/3": {
+      "page": 18,
+      "clause": "S TensorProductStabilizerInSp",
+      "calls": [
+        "S4.2679.0",
+        "S4.2681.1",
+        "S4.2683.2",
+        "S4.2684.3"
+      ],
+      "sections": "6-7,11,14,16-19"
+    },
+    "HR05/C5/1": {
+      "page": 20,
+      "clause": "L SubfieldSL",
+      "calls": [
+        "L5.218.0"
+      ],
+      "sections": "5,8,9"
+    },
+    "HR05/C5/2": {
+      "page": 20,
+      "clause": "U UnitarySubfieldSU",
+      "calls": [
+        "U5.1498.0"
+      ],
+      "sections": "6-8,10,13"
+    },
+    "HR05/C5/3": {
+      "page": 20,
+      "clause": "S SubfieldSp",
+      "calls": [
+        "S5.2708.0"
+      ],
+      "sections": "6-7,11,14,16-19"
+    },
+    "HR05/C5/4": {
+      "page": 20,
+      "clause": "U OrthogonalSubfieldSU",
+      "calls": [
+        "U5.1513.1",
+        "U5.1532.2"
+      ],
+      "sections": "6-8,10,13"
+    },
+    "HR05/C5/5": {
+      "page": 20,
+      "clause": "U SymplecticSubfieldSU",
+      "calls": [
+        "U5.1542.3"
+      ],
+      "sections": "6-8,10,13"
+    },
+    "HR05/C6/1": {
+      "page": 24,
+      "clause": "L ExtraspecialNormalizerInSL r-odd",
+      "calls": [
+        "L6.258.0",
+        "L6.275.1",
+        "L6.292.2",
+        "L6.300.3"
+      ],
+      "sections": "5,8,9"
+    },
+    "HR05/C6/2": {
+      "page": 24,
+      "clause": "U ExtraspecialNormalizerInSU r-odd",
+      "calls": [
+        "U6.1581.0",
+        "U6.1598.1"
+      ],
+      "sections": "6-8,10,13"
+    },
+    "HR05/C6/3": {
+      "page": 24,
+      "clause": "L ExtraspecialNormalizerInSL r2-D>=4",
+      "calls": [
+        "L6.258.0",
+        "L6.275.1",
+        "L6.292.2",
+        "L6.300.3"
+      ],
+      "sections": "5,8,9"
+    },
+    "HR05/C6/4": {
+      "page": 24,
+      "clause": "U ExtraspecialNormalizerInSU r2",
+      "calls": [
+        "U6.1581.0",
+        "U6.1598.1"
+      ],
+      "sections": "6-8,10,13"
+    },
+    "HR05/C6/5": {
+      "page": 24,
+      "clause": "L ExtraspecialNormalizerInSL r2-D2",
+      "calls": [
+        "L6.258.0",
+        "L6.275.1",
+        "L6.292.2",
+        "L6.300.3"
+      ],
+      "sections": "5,8,9"
+    },
+    "HR05/C6/6": {
+      "page": 24,
+      "clause": "S ExtraspecialNormalizerInSp",
+      "calls": [
+        "S6.2750.0"
+      ],
+      "sections": "6-7,11,14,16-19"
+    },
+    "HR05/C7/1": {
+      "page": 27,
+      "clause": "L TensorInducedDecompositionStabilizerInSL",
+      "calls": [
+        "L7.334.0"
+      ],
+      "sections": "5,8,9"
+    },
+    "HR05/C7/2": {
+      "page": 27,
+      "clause": "U TensorInducedDecompositionStabilizerInSU",
+      "calls": [
+        "U7.1642.0"
+      ],
+      "sections": "6-8,10,13"
+    },
+    "HR05/C7/3": {
+      "page": 27,
+      "clause": "S TensorInducedDecompositionStabilizerInSp",
+      "calls": [
+        "S7.2786.0"
+      ],
+      "sections": "6-7,11,14,16-19"
+    },
+    "HR05/C8/1": {
+      "page": 30,
+      "clause": "L SymplecticNormalizerInSL",
+      "calls": [
+        "L8.368.0"
+      ],
+      "sections": "5,8,9"
+    },
+    "HR05/C8/2": {
+      "page": 30,
+      "clause": "L UnitaryNormalizerInSL",
+      "calls": [
+        "L8.381.1"
+      ],
+      "sections": "5,8,9"
+    },
+    "HR05/C8/3": {
+      "page": 30,
+      "clause": "L OrthogonalNormalizerInSL",
+      "calls": [
+        "L8.395.2",
+        "L8.413.3"
+      ],
+      "sections": "5,8,9"
+    },
+    "HR05/C8/4": {
+      "page": 30,
+      "clause": "S OrthogonalInSp",
+      "calls": [
+        "S8.2797.0",
+        "S8.2797.1"
+      ],
+      "sections": "6-7,11,14,16-19"
+    },
+    "HR/C1/1": {
+      "page": 10,
+      "clause": "O OmegaStabilizerOfIsotropicSubspace",
+      "calls": [
+        "O1.3592.0"
+      ],
+      "sections": "12,15-19"
+    },
+    "HR/C1/2": {
+      "page": 10,
+      "clause": "O OmegaStabilizerOfNonDegenerateSubspace odd",
+      "calls": [
+        "O1.3608.1",
+        "O1.3611.2",
+        "O1.3622.3",
+        "O1.3627.4",
+        "O1.3632.5",
+        "O1.3635.6",
+        "O1.3642.7"
+      ],
+      "sections": "12,15-19"
+    },
+    "HR/C1/3": {
+      "page": 10,
+      "clause": "O OmegaStabilizerOfNonDegenerateSubspace plus",
+      "calls": [
+        "O1.3608.1",
+        "O1.3611.2",
+        "O1.3622.3",
+        "O1.3627.4",
+        "O1.3632.5",
+        "O1.3635.6",
+        "O1.3642.7"
+      ],
+      "sections": "12,15-19"
+    },
+    "HR/C1/4": {
+      "page": 10,
+      "clause": "O OmegaStabilizerOfNonDegenerateSubspace minus",
+      "calls": [
+        "O1.3608.1",
+        "O1.3611.2",
+        "O1.3622.3",
+        "O1.3627.4",
+        "O1.3632.5",
+        "O1.3635.6",
+        "O1.3642.7"
+      ],
+      "sections": "12,15-19"
+    },
+    "HR/C1/5": {
+      "page": 10,
+      "clause": "O OmegaStabilizerOfNonSingularVector",
+      "calls": [
+        "O1.3656.8"
+      ],
+      "sections": "12,15-19"
+    },
+    "HR/C2/1": {
+      "page": 12,
+      "clause": "O OmegaNonDegenerateImprimitives m>1",
+      "calls": [
+        "O2.3687.0",
+        "O2.3690.1",
+        "O2.3706.2",
+        "O2.3724.3"
+      ],
+      "sections": "12,15-19"
+    },
+    "HR/C2/2": {
+      "page": 12,
+      "clause": "O OmegaNonDegenerateImprimitives m=1",
+      "calls": [
+        "O2.3687.0",
+        "O2.3690.1",
+        "O2.3706.2",
+        "O2.3724.3"
+      ],
+      "sections": "12,15-19"
+    },
+    "HR/C2/3": {
+      "page": 12,
+      "clause": "O OmegaIsotropicImprimitives",
+      "calls": [
+        "O2.3740.4"
+      ],
+      "sections": "12,15-19"
+    },
+    "HR/C2/4": {
+      "page": 12,
+      "clause": "O OmegaNonIsometricImprimitives",
+      "calls": [
+        "O2.3752.5"
+      ],
+      "sections": "12,15-19"
+    },
+    "HR/C3/1": {
+      "page": 14,
+      "clause": "O GammaLMeetOmega s-odd",
+      "calls": [
+        "O3.3798.1"
+      ],
+      "sections": "12,15-19"
+    },
+    "HR/C3/2": {
+      "page": 14,
+      "clause": "O OrthogonalSemilinearOmega m-even",
+      "calls": [
+        "O3.3789.0",
+        "O3.3805.2"
+      ],
+      "sections": "12,15-19"
+    },
+    "HR/C3/3": {
+      "page": 14,
+      "clause": "O OrthogonalSemilinearOmega m-odd",
+      "calls": [
+        "O3.3789.0",
+        "O3.3805.2"
+      ],
+      "sections": "12,15-19"
+    },
+    "HR/C3/4": {
+      "page": 14,
+      "clause": "O UnitarySemilinearOmega",
+      "calls": [
+        "O3.3818.3"
+      ],
+      "sections": "12,15-19"
+    },
+    "HR/C4/1": {
+      "page": 18,
+      "clause": "O OrthogonalTensorProductStabilizerInOmega",
+      "calls": [
+        "O4.3871.1",
+        "O4.3878.2",
+        "O4.3883.3",
+        "O4.3890.4",
+        "O4.3897.5",
+        "O4.3919.6",
+        "O4.3937.7"
+      ],
+      "sections": "12,15-19"
+    },
+    "HR/C4/2": {
+      "page": 18,
+      "clause": "O SymplecticTensorProductStabilizerInOmega",
+      "calls": [
+        "O4.3852.0"
+      ],
+      "sections": "12,15-19"
+    },
+    "HR/C5/1": {
+      "page": 19,
+      "clause": "O SubfieldOmega ordinary",
+      "calls": [
+        "O5.3980.0",
+        "O5.4008.1",
+        "O5.4010.2",
+        "O5.4022.3"
+      ],
+      "sections": "12,15-19"
+    },
+    "HR/C5/2": {
+      "page": 19,
+      "clause": "O SubfieldOmega square-plus",
+      "calls": [
+        "O5.3980.0",
+        "O5.4008.1",
+        "O5.4010.2",
+        "O5.4022.3"
+      ],
+      "sections": "12,15-19"
+    },
+    "HR/C5/3": {
+      "page": 19,
+      "clause": "O SubfieldOmega square-minus",
+      "calls": [
+        "O5.3980.0",
+        "O5.4008.1",
+        "O5.4010.2",
+        "O5.4022.3"
+      ],
+      "sections": "12,15-19"
+    },
+    "HR/C6/1": {
+      "page": 20,
+      "clause": "O ExtraspecialNormalizerInOmega",
+      "calls": [
+        "O6.4056.0"
+      ],
+      "sections": "12,15-19"
+    },
+    "HR/C7/1": {
+      "page": 22,
+      "clause": "O OrthogonalEvenTensorInducedDecompositionStabilizerInOmega",
+      "calls": [
+        "O7.4123.1",
+        "O7.4141.2"
+      ],
+      "sections": "12,15-19"
+    },
+    "HR/C7/2": {
+      "page": 22,
+      "clause": "O SymplecticTensorInducedDecompositionStabilizerInOmega",
+      "calls": [
+        "O7.4167.3"
+      ],
+      "sections": "12,15-19"
+    },
+    "HR/C7/3": {
+      "page": 22,
+      "clause": "O OrthogonalOddTensorInducedDecompositionStabilizerInOmega",
+      "calls": [
+        "O7.4100.0"
+      ],
+      "sections": "12,15-19"
+    }
+  },
+  "sites": {
+    "L1.139.0": {
+      "type": "L",
+      "category": 1,
+      "constructor": "SLStabilizerOfSubspace",
+      "line": 139,
+      "function": "C1SubgroupsSpecialLinearGroupGeneric",
+      "method": "subspace",
+      "sections": "5,8,9",
+      "witnesses": {
+        "subspace": [
+          2,
+          4,
+          0,
+          [
+            2,
+            4,
+            1
+          ],
+          true
+        ]
+      },
+      "copies": 28489,
+      "local_path": [
+        "all"
+      ],
+      "arguments": [
+        "n",
+        "q",
+        "k"
+      ]
+    },
+    "L1.141.1": {
+      "type": "L",
+      "category": 1,
+      "constructor": "SLStabilizerOfSubspace",
+      "line": 141,
+      "function": "C1SubgroupsSpecialLinearGroupGeneric",
+      "method": "subspace",
+      "sections": "5,8,9",
+      "witnesses": {
+        "subspace": [
+          4,
+          5,
+          0,
+          [
+            4,
+            5,
+            1
+          ],
+          false
+        ]
+      },
+      "copies": 2,
+      "local_path": [
+        "not (all)"
+      ],
+      "arguments": [
+        "n",
+        "q",
+        "k"
+      ]
+    },
+    "L2.157.0": {
+      "type": "L",
+      "category": 2,
+      "constructor": "ImprimitivesMeetSL",
+      "line": 157,
+      "function": "C2SubgroupsSpecialLinearGroupGeneric",
+      "method": "blocks",
+      "sections": "5,8,9",
+      "witnesses": {
+        "monomial": [
+          3,
+          5,
+          0,
+          [
+            3,
+            5,
+            3
+          ],
+          true
+        ],
+        "blocks": [
+          6,
+          2,
+          0,
+          [
+            6,
+            2,
+            2
+          ],
+          true
+        ]
+      },
+      "copies": 3873,
+      "local_path": [
+        "for t in divisors"
+      ],
+      "arguments": [
+        "n",
+        "q",
+        "t"
+      ]
+    },
+    "L3.164.0": {
+      "type": "L",
+      "category": 3,
+      "constructor": "GammaLMeetSL",
+      "line": 164,
+      "function": "C3SubgroupsSpecialLinearGroupGeneric",
+      "method": "extension",
+      "sections": "5,8,9",
+      "witnesses": {
+        "soluble": [
+          2,
+          4,
+          0,
+          [
+            2,
+            4,
+            2
+          ],
+          true
+        ],
+        "quadratic extension": [
+          4,
+          2,
+          0,
+          [
+            4,
+            2,
+            2
+          ],
+          true
+        ],
+        "odd extension": [
+          6,
+          2,
+          0,
+          [
+            6,
+            2,
+            3
+          ],
+          true
+        ]
+      },
+      "copies": 2051,
+      "local_path": [],
+      "arguments": [
+        "n",
+        "q",
+        "s"
+      ]
+    },
+    "L4.186.0": {
+      "type": "L",
+      "category": 4,
+      "constructor": "TensorProductStabilizerInSL",
+      "line": 186,
+      "function": "C4SubgroupsSpecialLinearGroupGeneric",
+      "method": "tensor",
+      "sections": "5,8,9",
+      "witnesses": {
+        "tensor": [
+          6,
+          3,
+          0,
+          [
+            2,
+            3,
+            3
+          ],
+          true
+        ]
+      },
+      "copies": 1723,
+      "local_path": [
+        "for n1 in divisorListOfn"
+      ],
+      "arguments": [
+        "n1",
+        "QuoInt(n, n1)",
+        "q"
+      ]
+    },
+    "L5.218.0": {
+      "type": "L",
+      "category": 5,
+      "constructor": "SubfieldSL",
+      "line": 218,
+      "function": "C5SubgroupsSpecialLinearGroupGeneric",
+      "method": "subfield",
+      "sections": "5,8,9",
+      "witnesses": {
+        "square subfield": [
+          2,
+          9,
+          0,
+          [
+            2,
+            3,
+            2,
+            1
+          ],
+          true
+        ],
+        "odd subfield": [
+          2,
+          27,
+          0,
+          [
+            2,
+            3,
+            3,
+            1
+          ],
+          true
+        ]
+      },
+      "copies": 2490,
+      "local_path": [
+        "for degreeOfExtension in primeDivisorsOfe"
+      ],
+      "arguments": [
+        "n",
+        "p",
+        "e",
+        "f"
+      ]
+    },
+    "L6.258.0": {
+      "type": "L",
+      "category": 6,
+      "constructor": "ExtraspecialNormalizerInSL",
+      "line": 258,
+      "function": "C6SubgroupsSpecialLinearGroupGeneric",
+      "method": "extraspecial",
+      "sections": "5,8,9",
+      "witnesses": {
+        "extraspecial": [
+          3,
+          7,
+          0,
+          [
+            3,
+            1,
+            7
+          ],
+          true
+        ]
+      },
+      "copies": 223,
+      "local_path": [
+        "IsOddInt(r)",
+        "IsOddInt(e) and e == OrderMod(p, r)"
+      ],
+      "arguments": [
+        "r",
+        "m",
+        "q"
+      ]
+    },
+    "L6.275.1": {
+      "type": "L",
+      "category": 6,
+      "constructor": "ExtraspecialNormalizerInSL",
+      "line": 275,
+      "function": "C6SubgroupsSpecialLinearGroupGeneric",
+      "method": "extraspecial",
+      "sections": "5,8,9",
+      "witnesses": {
+        "extraspecial": [
+          4,
+          5,
+          0,
+          [
+            2,
+            2,
+            5
+          ],
+          true
+        ]
+      },
+      "copies": 137,
+      "local_path": [
+        "not (IsOddInt(r))",
+        "m >= 2",
+        "e == 1 and (q - 1) % 4 == 0"
+      ],
+      "arguments": [
+        "2",
+        "m",
+        "q"
+      ]
+    },
+    "L6.292.2": {
+      "type": "L",
+      "category": 6,
+      "constructor": "ExtraspecialNormalizerInSL",
+      "line": 292,
+      "function": "C6SubgroupsSpecialLinearGroupGeneric",
+      "method": "extraspecial",
+      "sections": "5,8,9",
+      "witnesses": {
+        "extraspecial": [
+          2,
+          7,
+          0,
+          [
+            2,
+            1,
+            7
+          ],
+          true
+        ]
+      },
+      "copies": 10,
+      "local_path": [
+        "not (IsOddInt(r))",
+        "not (m >= 2)",
+        "e == 1 and (q - 1) % 2 == 0"
+      ],
+      "arguments": [
+        "2",
+        "1",
+        "q"
+      ]
+    },
+    "L6.300.3": {
+      "type": "L",
+      "category": 6,
+      "constructor": "ExtraspecialNormalizerInSL",
+      "line": 300,
+      "function": "C6SubgroupsSpecialLinearGroupGeneric",
+      "method": "extraspecial",
+      "sections": "5,8,9",
+      "witnesses": {
+        "extraspecial": [
+          2,
+          5,
+          0,
+          [
+            2,
+            1,
+            5
+          ],
+          true
+        ]
+      },
+      "copies": 3,
+      "local_path": [
+        "not (IsOddInt(r))",
+        "not (m >= 2)",
+        "e == 1 and (q - 1) % 2 == 0",
+        "not (all and ((q - 1) % 8 == 0 or (q - 7) % 8 == 0))"
+      ],
+      "arguments": [
+        "2",
+        "1",
+        "q"
+      ]
+    },
+    "L7.334.0": {
+      "type": "L",
+      "category": 7,
+      "constructor": "TensorInducedDecompositionStabilizerInSL",
+      "line": 334,
+      "function": "C7SubgroupsSpecialLinearGroupGeneric",
+      "method": "tensor power",
+      "sections": "5,8,9",
+      "witnesses": {
+        "tensor power": [
+          9,
+          2,
+          0,
+          [
+            3,
+            2,
+            2
+          ],
+          true
+        ]
+      },
+      "copies": 465,
+      "local_path": [
+        "for t in Select(divisorsHighestPowern, Range(2, Length(divisorsHighestPowern)))"
+      ],
+      "arguments": [
+        "m",
+        "t",
+        "q"
+      ]
+    },
+    "L8.368.0": {
+      "type": "L",
+      "category": 8,
+      "constructor": "SymplecticNormalizerInSL",
+      "line": 368,
+      "function": "C8SubgroupsSpecialLinearGroupGeneric",
+      "method": "form",
+      "sections": "5,8,9",
+      "witnesses": {
+        "form": [
+          4,
+          2,
+          0,
+          [
+            4,
+            2
+          ],
+          true
+        ]
+      },
+      "copies": 2032,
+      "local_path": [
+        "IsEvenInt(n)"
+      ],
+      "arguments": [
+        "n",
+        "q"
+      ]
+    },
+    "L8.381.1": {
+      "type": "L",
+      "category": 8,
+      "constructor": "UnitaryNormalizerInSL",
+      "line": 381,
+      "function": "C8SubgroupsSpecialLinearGroupGeneric",
+      "method": "form",
+      "sections": "5,8,9",
+      "witnesses": {
+        "form": [
+          3,
+          4,
+          0,
+          [
+            3,
+            4
+          ],
+          true
+        ]
+      },
+      "copies": 1344,
+      "local_path": [
+        "IsEvenInt(e)"
+      ],
+      "arguments": [
+        "n",
+        "q"
+      ]
+    },
+    "L8.395.2": {
+      "type": "L",
+      "category": 8,
+      "constructor": "OrthogonalNormalizerInSL",
+      "line": 395,
+      "function": "C8SubgroupsSpecialLinearGroupGeneric",
+      "method": "form",
+      "sections": "5,8,9",
+      "witnesses": {
+        "form": [
+          3,
+          3,
+          0,
+          [
+            0,
+            3,
+            3
+          ],
+          true
+        ]
+      },
+      "copies": 990,
+      "local_path": [
+        "IsOddInt(q)",
+        "IsOddInt(n)"
+      ],
+      "arguments": [
+        "0",
+        "n",
+        "q"
+      ]
+    },
+    "L8.413.3": {
+      "type": "L",
+      "category": 8,
+      "constructor": "OrthogonalNormalizerInSL",
+      "line": 413,
+      "function": "C8SubgroupsSpecialLinearGroupGeneric",
+      "method": "form",
+      "sections": "5,8,9",
+      "witnesses": {
+        "form": [
+          4,
+          3,
+          0,
+          [
+            1,
+            4,
+            3
+          ],
+          true
+        ]
+      },
+      "copies": 2584,
+      "local_path": [
+        "IsOddInt(q)",
+        "not (IsOddInt(n))",
+        "for epsilon in [1, -1]"
+      ],
+      "arguments": [
+        "epsilon",
+        "n",
+        "q"
+      ]
+    },
+    "L2.1278.0": {
+      "type": "L",
+      "category": 2,
+      "constructor": "ImprimitivesMeetSL",
+      "line": 1278,
+      "function": "MaximalSubgroupClassRepsSpecialLinearGroup",
+      "method": "blocks",
+      "sections": "5,8,9",
+      "witnesses": {
+        "monomial": [
+          2,
+          4,
+          0,
+          [
+            2,
+            4,
+            2
+          ],
+          true
+        ]
+      },
+      "copies": 28,
+      "local_path": [
+        "2 in [1, 2, 3, 4, 5, 6, 7, 8]",
+        "not (not n in [2, 4])",
+        "n == 2",
+        "not q in [5, 7, 9, 11]"
+      ],
+      "arguments": [
+        "2",
+        "q",
+        "2"
+      ]
+    },
+    "L2.1285.1": {
+      "type": "L",
+      "category": 2,
+      "constructor": "ImprimitivesMeetSL",
+      "line": 1285,
+      "function": "MaximalSubgroupClassRepsSpecialLinearGroup",
+      "method": "blocks",
+      "sections": "5,8,9",
+      "witnesses": {
+        "monomial": [
+          4,
+          7,
+          0,
+          [
+            4,
+            7,
+            4
+          ],
+          true
+        ]
+      },
+      "copies": 30,
+      "local_path": [
+        "2 in [1, 2, 3, 4, 5, 6, 7, 8]",
+        "not (not n in [2, 4])",
+        "not (n == 2)",
+        "q >= 7"
+      ],
+      "arguments": [
+        "4",
+        "q",
+        "4"
+      ]
+    },
+    "L2.1289.2": {
+      "type": "L",
+      "category": 2,
+      "constructor": "ImprimitivesMeetSL",
+      "line": 1289,
+      "function": "MaximalSubgroupClassRepsSpecialLinearGroup",
+      "method": "blocks",
+      "sections": "5,8,9",
+      "witnesses": {
+        "blocks": [
+          4,
+          4,
+          0,
+          [
+            4,
+            4,
+            2
+          ],
+          true
+        ]
+      },
+      "copies": 33,
+      "local_path": [
+        "2 in [1, 2, 3, 4, 5, 6, 7, 8]",
+        "not (not n in [2, 4])",
+        "not (n == 2)",
+        "q > 3"
+      ],
+      "arguments": [
+        "4",
+        "q",
+        "2"
+      ]
+    },
+    "U1.1409.0": {
+      "type": "U",
+      "category": 1,
+      "constructor": "SUStabilizerOfIsotropicSubspace",
+      "line": 1409,
+      "function": "C1SubgroupsSpecialUnitaryGroupGeneric",
+      "method": "subspace",
+      "sections": "6-8,10,13",
+      "witnesses": {
+        "subspace": [
+          3,
+          3,
+          0,
+          [
+            3,
+            3,
+            1
+          ],
+          true
+        ]
+      },
+      "copies": 14555,
+      "local_path": [],
+      "arguments": [
+        "n",
+        "q",
+        "k"
+      ]
+    },
+    "U1.1411.1": {
+      "type": "U",
+      "category": 1,
+      "constructor": "SUStabilizerOfNonDegenerateSubspace",
+      "line": 1411,
+      "function": "C1SubgroupsSpecialUnitaryGroupGeneric",
+      "method": "subspace",
+      "sections": "6-8,10,13",
+      "witnesses": {
+        "subspace": [
+          3,
+          3,
+          0,
+          [
+            3,
+            3,
+            1
+          ],
+          true
+        ]
+      },
+      "copies": 13900,
+      "local_path": [],
+      "arguments": [
+        "n",
+        "q",
+        "k"
+      ]
+    },
+    "U2.1428.0": {
+      "type": "U",
+      "category": 2,
+      "constructor": "SUNonDegenerateImprimitives",
+      "line": 1428,
+      "function": "C2SubgroupsSpecialUnitaryGroupGeneric",
+      "method": "blocks",
+      "sections": "6-8,10,13",
+      "witnesses": {
+        "monomial": [
+          3,
+          3,
+          0,
+          [
+            3,
+            3,
+            3
+          ],
+          true
+        ],
+        "blocks": [
+          4,
+          4,
+          0,
+          [
+            4,
+            4,
+            2
+          ],
+          true
+        ]
+      },
+      "copies": 4048,
+      "local_path": [],
+      "arguments": [
+        "n",
+        "q",
+        "t"
+      ]
+    },
+    "U2.1431.1": {
+      "type": "U",
+      "category": 2,
+      "constructor": "SUIsotropicImprimitives",
+      "line": 1431,
+      "function": "C2SubgroupsSpecialUnitaryGroupGeneric",
+      "method": "dual pair",
+      "sections": "6-8,10,13",
+      "witnesses": {
+        "dual pair": [
+          4,
+          4,
+          0,
+          [
+            4,
+            4
+          ],
+          true
+        ]
+      },
+      "copies": 652,
+      "local_path": [
+        "IsEvenInt(n)"
+      ],
+      "arguments": [
+        "n",
+        "q"
+      ]
+    },
+    "U3.1440.0": {
+      "type": "U",
+      "category": 3,
+      "constructor": "GammaLMeetSU",
+      "line": 1440,
+      "function": "C3SubgroupsSpecialUnitaryGroupGeneric",
+      "method": "extension",
+      "sections": "6-8,10,13",
+      "witnesses": {
+        "soluble": [
+          3,
+          4,
+          0,
+          [
+            3,
+            4,
+            3
+          ],
+          true
+        ],
+        "odd extension": [
+          6,
+          3,
+          0,
+          [
+            6,
+            3,
+            3
+          ],
+          true
+        ]
+      },
+      "copies": 1361,
+      "local_path": [],
+      "arguments": [
+        "n",
+        "q",
+        "s"
+      ]
+    },
+    "U4.1462.0": {
+      "type": "U",
+      "category": 4,
+      "constructor": "TensorProductStabilizerInSU",
+      "line": 1462,
+      "function": "C4SubgroupsSpecialUnitaryGroupGeneric",
+      "method": "tensor",
+      "sections": "6-8,10,13",
+      "witnesses": {
+        "tensor": [
+          6,
+          3,
+          0,
+          [
+            2,
+            3,
+            3
+          ],
+          true
+        ]
+      },
+      "copies": 1695,
+      "local_path": [
+        "for n1 in divisorListOfn"
+      ],
+      "arguments": [
+        "n1",
+        "QuoInt(n, n1)",
+        "q"
+      ]
+    },
+    "U5.1498.0": {
+      "type": "U",
+      "category": 5,
+      "constructor": "UnitarySubfieldSU",
+      "line": 1498,
+      "function": "C5SubgroupsSpecialUnitaryGroupGeneric",
+      "method": "subfield",
+      "sections": "6-8,10,13",
+      "witnesses": {
+        "odd subfield": [
+          3,
+          8,
+          0,
+          [
+            3,
+            2,
+            3,
+            1
+          ],
+          true
+        ]
+      },
+      "copies": 720,
+      "local_path": [
+        "for degreeOfExtension in primeDivisorsOfe"
+      ],
+      "arguments": [
+        "n",
+        "p",
+        "e",
+        "f"
+      ]
+    },
+    "U5.1513.1": {
+      "type": "U",
+      "category": 5,
+      "constructor": "OrthogonalSubfieldSU",
+      "line": 1513,
+      "function": "C5SubgroupsSpecialUnitaryGroupGeneric",
+      "method": "bilinear",
+      "sections": "6-8,10,13",
+      "witnesses": {
+        "bilinear": [
+          3,
+          7,
+          0,
+          [
+            0,
+            3,
+            7
+          ],
+          true
+        ]
+      },
+      "copies": 854,
+      "local_path": [
+        "IsOddInt(q)",
+        "IsOddInt(n)"
+      ],
+      "arguments": [
+        "0",
+        "n",
+        "q"
+      ]
+    },
+    "U5.1532.2": {
+      "type": "U",
+      "category": 5,
+      "constructor": "OrthogonalSubfieldSU",
+      "line": 1532,
+      "function": "C5SubgroupsSpecialUnitaryGroupGeneric",
+      "method": "bilinear",
+      "sections": "6-8,10,13",
+      "witnesses": {
+        "bilinear": [
+          4,
+          3,
+          0,
+          [
+            -1,
+            4,
+            3
+          ],
+          true
+        ]
+      },
+      "copies": 1896,
+      "local_path": [
+        "IsOddInt(q)",
+        "not (IsOddInt(n))",
+        "for epsilon in [-1, 1]"
+      ],
+      "arguments": [
+        "epsilon",
+        "n",
+        "q"
+      ]
+    },
+    "U5.1542.3": {
+      "type": "U",
+      "category": 5,
+      "constructor": "SymplecticSubfieldSU",
+      "line": 1542,
+      "function": "C5SubgroupsSpecialUnitaryGroupGeneric",
+      "method": "bilinear",
+      "sections": "6-8,10,13",
+      "witnesses": {
+        "bilinear": [
+          4,
+          2,
+          0,
+          [
+            4,
+            2
+          ],
+          true
+        ]
+      },
+      "copies": 1671,
+      "local_path": [
+        "IsEvenInt(n)"
+      ],
+      "arguments": [
+        "n",
+        "q"
+      ]
+    },
+    "U6.1581.0": {
+      "type": "U",
+      "category": 6,
+      "constructor": "ExtraspecialNormalizerInSU",
+      "line": 1581,
+      "function": "C6SubgroupsSpecialUnitaryGroupGeneric",
+      "method": "extraspecial",
+      "sections": "6-8,10,13",
+      "witnesses": {
+        "extraspecial": [
+          3,
+          11,
+          0,
+          [
+            3,
+            1,
+            11
+          ],
+          true
+        ]
+      },
+      "copies": 259,
+      "local_path": [
+        "IsOddInt(r)",
+        "2 * e == OrderMod(p, r)"
+      ],
+      "arguments": [
+        "r",
+        "m",
+        "q"
+      ]
+    },
+    "U6.1598.1": {
+      "type": "U",
+      "category": 6,
+      "constructor": "ExtraspecialNormalizerInSU",
+      "line": 1598,
+      "function": "C6SubgroupsSpecialUnitaryGroupGeneric",
+      "method": "extraspecial",
+      "sections": "6-8,10,13",
+      "witnesses": {
+        "extraspecial": [
+          4,
+          3,
+          0,
+          [
+            2,
+            2,
+            3
+          ],
+          true
+        ]
+      },
+      "copies": 166,
+      "local_path": [
+        "not (IsOddInt(r))",
+        "m >= 2",
+        "e == 1 and 2 * e == OrderMod(p, 4)"
+      ],
+      "arguments": [
+        "2",
+        "m",
+        "q"
+      ]
+    },
+    "U7.1642.0": {
+      "type": "U",
+      "category": 7,
+      "constructor": "TensorInducedDecompositionStabilizerInSU",
+      "line": 1642,
+      "function": "C7SubgroupsSpecialUnitaryGroupGeneric",
+      "method": "tensor power",
+      "sections": "6-8,10,13",
+      "witnesses": {
+        "tensor power": [
+          9,
+          3,
+          0,
+          [
+            3,
+            2,
+            3
+          ],
+          true
+        ]
+      },
+      "copies": 389,
+      "local_path": [
+        "for t in Select(divisorsHighestPowern, Range(2, Length(divisorsHighestPowern)))"
+      ],
+      "arguments": [
+        "m",
+        "t",
+        "q"
+      ]
+    },
+    "U2.2481.0": {
+      "type": "U",
+      "category": 2,
+      "constructor": "SUNonDegenerateImprimitives",
+      "line": 2481,
+      "function": "MaximalSubgroupClassRepsSpecialUnitaryGroup",
+      "method": "blocks",
+      "sections": "6-8,10,13",
+      "witnesses": {
+        "blocks": [
+          4,
+          3,
+          0,
+          [
+            4,
+            3,
+            2
+          ],
+          true
+        ]
+      },
+      "copies": 1,
+      "local_path": [
+        "2 in [1, 2, 3, 4, 5, 6, 7, 8]",
+        "not (not (n == 3 and q == 5) and (not (n == 4 and q <= 3)) and (not (n == 6 and q == 2)))",
+        "n == 4 and q <= 3",
+        "q == 3"
+      ],
+      "arguments": [
+        "n",
+        "q",
+        "2"
+      ]
+    },
+    "U2.2484.1": {
+      "type": "U",
+      "category": 2,
+      "constructor": "SUNonDegenerateImprimitives",
+      "line": 2484,
+      "function": "MaximalSubgroupClassRepsSpecialUnitaryGroup",
+      "method": "blocks",
+      "sections": "6-8,10,13",
+      "witnesses": {
+        "monomial": [
+          4,
+          2,
+          0,
+          [
+            4,
+            2,
+            4
+          ],
+          true
+        ]
+      },
+      "copies": 1,
+      "local_path": [
+        "2 in [1, 2, 3, 4, 5, 6, 7, 8]",
+        "not (not (n == 3 and q == 5) and (not (n == 4 and q <= 3)) and (not (n == 6 and q == 2)))",
+        "n == 4 and q <= 3",
+        "not (q == 3)"
+      ],
+      "arguments": [
+        "n",
+        "q",
+        "4"
+      ]
+    },
+    "U2.2488.2": {
+      "type": "U",
+      "category": 2,
+      "constructor": "SUNonDegenerateImprimitives",
+      "line": 2488,
+      "function": "MaximalSubgroupClassRepsSpecialUnitaryGroup",
+      "method": "blocks",
+      "sections": "6-8,10,13",
+      "witnesses": {
+        "blocks": [
+          6,
+          2,
+          0,
+          [
+            6,
+            2,
+            2
+          ],
+          true
+        ]
+      },
+      "copies": 1,
+      "local_path": [
+        "2 in [1, 2, 3, 4, 5, 6, 7, 8]",
+        "not (not (n == 3 and q == 5) and (not (n == 4 and q <= 3)) and (not (n == 6 and q == 2)))",
+        "not (n == 4 and q <= 3)",
+        "n == 6 and q == 2"
+      ],
+      "arguments": [
+        "n",
+        "q",
+        "2"
+      ]
+    },
+    "U2.2489.3": {
+      "type": "U",
+      "category": 2,
+      "constructor": "SUIsotropicImprimitives",
+      "line": 2489,
+      "function": "MaximalSubgroupClassRepsSpecialUnitaryGroup",
+      "method": "dual pair",
+      "sections": "6-8,10,13",
+      "witnesses": {
+        "dual pair": [
+          6,
+          2,
+          0,
+          [
+            6,
+            2
+          ],
+          true
+        ]
+      },
+      "copies": 1,
+      "local_path": [
+        "2 in [1, 2, 3, 4, 5, 6, 7, 8]",
+        "not (not (n == 3 and q == 5) and (not (n == 4 and q <= 3)) and (not (n == 6 and q == 2)))",
+        "not (n == 4 and q <= 3)",
+        "n == 6 and q == 2"
+      ],
+      "arguments": [
+        "n",
+        "q"
+      ]
+    },
+    "S1.2595.0": {
+      "type": "S",
+      "category": 1,
+      "constructor": "SpStabilizerOfIsotropicSubspace",
+      "line": 2595,
+      "function": "C1SubgroupsSymplecticGroupGeneric",
+      "method": "subspace",
+      "sections": "6-7,11,14,16-19",
+      "witnesses": {
+        "subspace": [
+          4,
+          4,
+          0,
+          [
+            4,
+            4,
+            1
+          ],
+          false
+        ]
+      },
+      "copies": 1,
+      "local_path": [
+        "n == 4 and IsEvenInt(q) and (not all)"
+      ],
+      "arguments": [
+        "n",
+        "q",
+        "1"
+      ]
+    },
+    "S1.2597.1": {
+      "type": "S",
+      "category": 1,
+      "constructor": "SpStabilizerOfIsotropicSubspace",
+      "line": 2597,
+      "function": "C1SubgroupsSymplecticGroupGeneric",
+      "method": "subspace",
+      "sections": "6-7,11,14,16-19",
+      "witnesses": {
+        "subspace": [
+          4,
+          3,
+          0,
+          [
+            4,
+            3,
+            1
+          ],
+          true
+        ]
+      },
+      "copies": 7908,
+      "local_path": [],
+      "arguments": [
+        "n",
+        "q",
+        "k"
+      ]
+    },
+    "S1.2600.2": {
+      "type": "S",
+      "category": 1,
+      "constructor": "SpStabilizerOfNonDegenerateSubspace",
+      "line": 2600,
+      "function": "C1SubgroupsSymplecticGroupGeneric",
+      "method": "subspace",
+      "sections": "6-7,11,14,16-19",
+      "witnesses": {
+        "subspace": [
+          6,
+          2,
+          0,
+          [
+            6,
+            2,
+            1
+          ],
+          true
+        ]
+      },
+      "copies": 3453,
+      "local_path": [],
+      "arguments": [
+        "n",
+        "q",
+        "k"
+      ]
+    },
+    "S2.2621.0": {
+      "type": "S",
+      "category": 2,
+      "constructor": "SpNonDegenerateImprimitives",
+      "line": 2621,
+      "function": "C2SubgroupsSymplecticGroupGeneric",
+      "method": "blocks",
+      "sections": "6-7,11,14,16-19",
+      "witnesses": {
+        "blocks": [
+          4,
+          4,
+          0,
+          [
+            4,
+            4,
+            2
+          ],
+          true
+        ]
+      },
+      "copies": 1614,
+      "local_path": [
+        "for t in divisorListOfn",
+        "IsEvenInt(QuoInt(n, t))"
+      ],
+      "arguments": [
+        "n",
+        "q",
+        "t"
+      ]
+    },
+    "S2.2627.1": {
+      "type": "S",
+      "category": 2,
+      "constructor": "SpIsotropicImprimitives",
+      "line": 2627,
+      "function": "C2SubgroupsSymplecticGroupGeneric",
+      "method": "dual pair",
+      "sections": "6-7,11,14,16-19",
+      "witnesses": {
+        "dual pair": [
+          4,
+          5,
+          0,
+          [
+            4,
+            5
+          ],
+          true
+        ]
+      },
+      "copies": 461,
+      "local_path": [
+        "IsOddInt(q)"
+      ],
+      "arguments": [
+        "n",
+        "q"
+      ]
+    },
+    "S3.2643.0": {
+      "type": "S",
+      "category": 3,
+      "constructor": "SymplecticSemilinearSp",
+      "line": 2643,
+      "function": "C3SubgroupsSymplecticGroupGeneric",
+      "method": "extension",
+      "sections": "6-7,11,14,16-19",
+      "witnesses": {
+        "bilinear extension": [
+          4,
+          4,
+          0,
+          [
+            4,
+            4,
+            2
+          ],
+          true
+        ],
+        "odd extension": [
+          6,
+          2,
+          0,
+          [
+            6,
+            2,
+            3
+          ],
+          true
+        ]
+      },
+      "copies": 895,
+      "local_path": [
+        "for s in primeDivisorsOfn",
+        "IsEvenInt(n / s)"
+      ],
+      "arguments": [
+        "n",
+        "q",
+        "s"
+      ]
+    },
+    "S3.2649.1": {
+      "type": "S",
+      "category": 3,
+      "constructor": "UnitarySemilinearSp",
+      "line": 2649,
+      "function": "C3SubgroupsSymplecticGroupGeneric",
+      "method": "unitary",
+      "sections": "6-7,11,14,16-19",
+      "witnesses": {
+        "unitary": [
+          4,
+          5,
+          0,
+          [
+            4,
+            5
+          ],
+          true
+        ]
+      },
+      "copies": 461,
+      "local_path": [
+        "IsOddInt(q)"
+      ],
+      "arguments": [
+        "n",
+        "q"
+      ]
+    },
+    "S4.2679.0": {
+      "type": "S",
+      "category": 4,
+      "constructor": "TensorProductStabilizerInSp",
+      "line": 2679,
+      "function": "C4SubgroupsSymplecticGroupGeneric",
+      "method": "tensor",
+      "sections": "6-7,11,14,16-19",
+      "witnesses": {
+        "tensor": [
+          6,
+          5,
+          0,
+          [
+            0,
+            2,
+            3,
+            5
+          ],
+          true
+        ]
+      },
+      "copies": 455,
+      "local_path": [
+        "for n_1 in 2 * halfOfEvenFactorsOfn",
+        "IsOddInt(n_2)"
+      ],
+      "arguments": [
+        "0",
+        "n_1",
+        "n_2",
+        "q"
+      ]
+    },
+    "S4.2681.1": {
+      "type": "S",
+      "category": 4,
+      "constructor": "TensorProductStabilizerInSp",
+      "line": 2681,
+      "function": "C4SubgroupsSymplecticGroupGeneric",
+      "method": "tensor",
+      "sections": "6-7,11,14,16-19",
+      "witnesses": {
+        "tensor": [
+          8,
+          3,
+          0,
+          [
+            -1,
+            2,
+            4,
+            3
+          ],
+          true
+        ]
+      },
+      "copies": 24,
+      "local_path": [
+        "for n_1 in 2 * halfOfEvenFactorsOfn",
+        "not (IsOddInt(n_2))",
+        "n == 8"
+      ],
+      "arguments": [
+        "-1",
+        "n_1",
+        "n_2",
+        "q"
+      ]
+    },
+    "S4.2683.2": {
+      "type": "S",
+      "category": 4,
+      "constructor": "TensorProductStabilizerInSp",
+      "line": 2683,
+      "function": "C4SubgroupsSymplecticGroupGeneric",
+      "method": "tensor",
+      "sections": "6-7,11,14,16-19",
+      "witnesses": {
+        "tensor": [
+          12,
+          3,
+          0,
+          [
+            1,
+            2,
+            6,
+            3
+          ],
+          true
+        ]
+      },
+      "copies": 418,
+      "local_path": [
+        "for n_1 in 2 * halfOfEvenFactorsOfn",
+        "not (IsOddInt(n_2))",
+        "not (n == 8)"
+      ],
+      "arguments": [
+        "1",
+        "n_1",
+        "n_2",
+        "q"
+      ]
+    },
+    "S4.2684.3": {
+      "type": "S",
+      "category": 4,
+      "constructor": "TensorProductStabilizerInSp",
+      "line": 2684,
+      "function": "C4SubgroupsSymplecticGroupGeneric",
+      "method": "tensor",
+      "sections": "6-7,11,14,16-19",
+      "witnesses": {
+        "tensor": [
+          12,
+          3,
+          0,
+          [
+            -1,
+            2,
+            6,
+            3
+          ],
+          true
+        ]
+      },
+      "copies": 418,
+      "local_path": [
+        "for n_1 in 2 * halfOfEvenFactorsOfn",
+        "not (IsOddInt(n_2))",
+        "not (n == 8)"
+      ],
+      "arguments": [
+        "-1",
+        "n_1",
+        "n_2",
+        "q"
+      ]
+    },
+    "S5.2708.0": {
+      "type": "S",
+      "category": 5,
+      "constructor": "SubfieldSp",
+      "line": 2708,
+      "function": "C5SubgroupsSymplecticGroupGeneric",
+      "method": "subfield",
+      "sections": "6-7,11,14,16-19",
+      "witnesses": {
+        "square subfield": [
+          4,
+          4,
+          0,
+          [
+            4,
+            2,
+            2,
+            1
+          ],
+          true
+        ],
+        "odd subfield": [
+          4,
+          8,
+          0,
+          [
+            4,
+            2,
+            3,
+            1
+          ],
+          true
+        ]
+      },
+      "copies": 650,
+      "local_path": [
+        "for r in PrimeDivisors(e)"
+      ],
+      "arguments": [
+        "n",
+        "p",
+        "e",
+        "QuoInt(e, r)"
+      ]
+    },
+    "S6.2750.0": {
+      "type": "S",
+      "category": 6,
+      "constructor": "ExtraspecialNormalizerInSp",
+      "line": 2750,
+      "function": "C6SubgroupsSymplecticGroupGeneric",
+      "method": "extraspecial",
+      "sections": "6-7,11,14,16-19",
+      "witnesses": {
+        "extraspecial": [
+          4,
+          3,
+          0,
+          [
+            2,
+            3
+          ],
+          true
+        ]
+      },
+      "copies": 72,
+      "local_path": [
+        "r == 2 and e == 1"
+      ],
+      "arguments": [
+        "m",
+        "q"
+      ]
+    },
+    "S7.2786.0": {
+      "type": "S",
+      "category": 7,
+      "constructor": "TensorInducedDecompositionStabilizerInSp",
+      "line": 2786,
+      "function": "C7SubgroupsSymplecticGroupGeneric",
+      "method": "tensor power",
+      "sections": "6-7,11,14,16-19",
+      "witnesses": {
+        "tensor power": [
+          8,
+          5,
+          0,
+          [
+            2,
+            3,
+            5
+          ],
+          true
+        ]
+      },
+      "copies": 48,
+      "local_path": [],
+      "arguments": [
+        "primeDivs[0] ** QuoInt(primeDivs[1], t)",
+        "t",
+        "q"
+      ]
+    },
+    "S8.2797.0": {
+      "type": "S",
+      "category": 8,
+      "constructor": "OrthogonalInSp",
+      "line": 2797,
+      "function": "C8SubgroupsSymplecticGroupGeneric",
+      "method": "quadratic form",
+      "sections": "6-7,11,14,16-19",
+      "witnesses": {
+        "quadratic form": [
+          4,
+          4,
+          0,
+          [
+            1,
+            4,
+            4
+          ],
+          true
+        ]
+      },
+      "copies": 192,
+      "local_path": [],
+      "arguments": [
+        "1",
+        "n",
+        "q"
+      ]
+    },
+    "S8.2797.1": {
+      "type": "S",
+      "category": 8,
+      "constructor": "OrthogonalInSp",
+      "line": 2797,
+      "function": "C8SubgroupsSymplecticGroupGeneric",
+      "method": "quadratic form",
+      "sections": "6-7,11,14,16-19",
+      "witnesses": {
+        "quadratic form": [
+          4,
+          4,
+          0,
+          [
+            -1,
+            4,
+            4
+          ],
+          true
+        ]
+      },
+      "copies": 192,
+      "local_path": [],
+      "arguments": [
+        "-1",
+        "n",
+        "q"
+      ]
+    },
+    "S2.3412.0": {
+      "type": "S",
+      "category": 2,
+      "constructor": "SpNonDegenerateImprimitives",
+      "line": 3412,
+      "function": "MaximalSubgroupClassRepsSymplecticGroup",
+      "method": "blocks",
+      "sections": "6-7,11,14,16-19",
+      "witnesses": {
+        "blocks": [
+          4,
+          3,
+          0,
+          [
+            4,
+            3,
+            2
+          ],
+          true
+        ]
+      },
+      "copies": 1,
+      "local_path": [
+        "2 in [1, 2, 3, 4, 5, 6, 7, 8]",
+        "not (not (n == 4 and q == 3))"
+      ],
+      "arguments": [
+        "n",
+        "q",
+        "2"
+      ]
+    },
+    "S3.3423.1": {
+      "type": "S",
+      "category": 3,
+      "constructor": "SymplecticSemilinearSp",
+      "line": 3423,
+      "function": "MaximalSubgroupClassRepsSymplecticGroup",
+      "method": "extension",
+      "sections": "6-7,11,14,16-19",
+      "witnesses": {
+        "bilinear extension": [
+          4,
+          3,
+          0,
+          [
+            4,
+            3,
+            2
+          ],
+          true
+        ]
+      },
+      "copies": 1,
+      "local_path": [
+        "3 in [1, 2, 3, 4, 5, 6, 7, 8]",
+        "not (not (n == 4 and q == 3))"
+      ],
+      "arguments": [
+        "n",
+        "q",
+        "2"
+      ]
+    },
+    "O1.3592.0": {
+      "type": "O",
+      "category": 1,
+      "constructor": "OmegaStabilizerOfIsotropicSubspace",
+      "line": 3592,
+      "function": "C1SubgroupsOrthogonalGroupGeneric",
+      "method": "subspace",
+      "sections": "12,15-19",
+      "witnesses": {
+        "subspace": [
+          7,
+          3,
+          0,
+          [
+            0,
+            7,
+            3,
+            1
+          ],
+          true
+        ]
+      },
+      "copies": 18710,
+      "local_path": [
+        "for k in Range(1, m)"
+      ],
+      "arguments": [
+        "epsilon",
+        "n",
+        "q",
+        "k"
+      ]
+    },
+    "O1.3608.1": {
+      "type": "O",
+      "category": 1,
+      "constructor": "OmegaStabilizerOfNonDegenerateSubspace",
+      "line": 3608,
+      "function": "C1SubgroupsOrthogonalGroupGeneric",
+      "method": "subspace",
+      "sections": "12,15-19",
+      "witnesses": {
+        "subspace": [
+          7,
+          3,
+          0,
+          [
+            0,
+            7,
+            3,
+            1,
+            3
+          ],
+          true
+        ]
+      },
+      "copies": 4594,
+      "local_path": [
+        "epsilon == 0",
+        "for i in 2 * Range(1, m)",
+        "(i > 2 or q >= 5) and (n > 3 or q > 11)"
+      ],
+      "arguments": [
+        "epsilon",
+        "n",
+        "q",
+        "1",
+        "n - i"
+      ]
+    },
+    "O1.3611.2": {
+      "type": "O",
+      "category": 1,
+      "constructor": "OmegaStabilizerOfNonDegenerateSubspace",
+      "line": 3611,
+      "function": "C1SubgroupsOrthogonalGroupGeneric",
+      "method": "subspace",
+      "sections": "12,15-19",
+      "witnesses": {
+        "subspace": [
+          7,
+          3,
+          0,
+          [
+            0,
+            7,
+            3,
+            -1,
+            5
+          ],
+          true
+        ]
+      },
+      "copies": 4612,
+      "local_path": [
+        "epsilon == 0",
+        "for i in 2 * Range(1, m)",
+        "(i > 2 or q >= 5 or n != 5) and (n > 3 or not q in [7, 9])"
+      ],
+      "arguments": [
+        "epsilon",
+        "n",
+        "q",
+        "-1",
+        "n - i"
+      ]
+    },
+    "O1.3622.3": {
+      "type": "O",
+      "category": 1,
+      "constructor": "OmegaStabilizerOfNonDegenerateSubspace",
+      "line": 3622,
+      "function": "C1SubgroupsOrthogonalGroupGeneric",
+      "method": "subspace",
+      "sections": "12,15-19",
+      "witnesses": {
+        "subspace": [
+          8,
+          4,
+          1,
+          [
+            1,
+            8,
+            4,
+            1,
+            2
+          ],
+          true
+        ]
+      },
+      "copies": 3382,
+      "local_path": [
+        "not (epsilon == 0)",
+        "for i in Range(1, m)",
+        "IsEvenInt(i)",
+        "epsilon == 1",
+        "i < m",
+        "i > 2 or q > 3"
+      ],
+      "arguments": [
+        "epsilon",
+        "n",
+        "q",
+        "1",
+        "i"
+      ]
+    },
+    "O1.3627.4": {
+      "type": "O",
+      "category": 1,
+      "constructor": "OmegaStabilizerOfNonDegenerateSubspace",
+      "line": 3627,
+      "function": "C1SubgroupsOrthogonalGroupGeneric",
+      "method": "subspace",
+      "sections": "12,15-19",
+      "witnesses": {
+        "subspace": [
+          8,
+          2,
+          1,
+          [
+            1,
+            8,
+            2,
+            -1,
+            2
+          ],
+          true
+        ]
+      },
+      "copies": 3419,
+      "local_path": [
+        "not (epsilon == 0)",
+        "for i in Range(1, m)",
+        "IsEvenInt(i)",
+        "epsilon == 1",
+        "i < m",
+        "n != 8 or i > 2 or all"
+      ],
+      "arguments": [
+        "epsilon",
+        "n",
+        "q",
+        "-1",
+        "i"
+      ]
+    },
+    "O1.3632.5": {
+      "type": "O",
+      "category": 1,
+      "constructor": "OmegaStabilizerOfNonDegenerateSubspace",
+      "line": 3632,
+      "function": "C1SubgroupsOrthogonalGroupGeneric",
+      "method": "subspace",
+      "sections": "12,15-19",
+      "witnesses": {
+        "subspace": [
+          8,
+          2,
+          -1,
+          [
+            -1,
+            8,
+            2,
+            1,
+            4
+          ],
+          true
+        ]
+      },
+      "copies": 3298,
+      "local_path": [
+        "not (epsilon == 0)",
+        "for i in Range(1, m)",
+        "IsEvenInt(i)",
+        "not (epsilon == 1)",
+        "(i > 2 or q > 3) and (not (n == 4 and q == 2))"
+      ],
+      "arguments": [
+        "epsilon",
+        "n",
+        "q",
+        "1",
+        "i"
+      ]
+    },
+    "O1.3635.6": {
+      "type": "O",
+      "category": 1,
+      "constructor": "OmegaStabilizerOfNonDegenerateSubspace",
+      "line": 3635,
+      "function": "C1SubgroupsOrthogonalGroupGeneric",
+      "method": "subspace",
+      "sections": "12,15-19",
+      "witnesses": {
+        "subspace": [
+          8,
+          2,
+          -1,
+          [
+            -1,
+            8,
+            2,
+            -1,
+            2
+          ],
+          true
+        ]
+      },
+      "copies": 3026,
+      "local_path": [
+        "not (epsilon == 0)",
+        "for i in Range(1, m)",
+        "IsEvenInt(i)",
+        "not (epsilon == 1)",
+        "i < m and (n != 6 or q != 2)"
+      ],
+      "arguments": [
+        "epsilon",
+        "n",
+        "q",
+        "-1",
+        "i"
+      ]
+    },
+    "O1.3642.7": {
+      "type": "O",
+      "category": 1,
+      "constructor": "OmegaStabilizerOfNonDegenerateSubspace",
+      "line": 3642,
+      "function": "C1SubgroupsOrthogonalGroupGeneric",
+      "method": "subspace",
+      "sections": "12,15-19",
+      "witnesses": {
+        "subspace": [
+          8,
+          3,
+          1,
+          [
+            1,
+            8,
+            3,
+            0,
+            1
+          ],
+          true
+        ]
+      },
+      "copies": 9944,
+      "local_path": [
+        "not (epsilon == 0)",
+        "for i in Range(1, m)",
+        "not (IsEvenInt(i))",
+        "i < m and IsOddInt(q)"
+      ],
+      "arguments": [
+        "epsilon",
+        "n",
+        "q",
+        "0",
+        "i"
+      ]
+    },
+    "O1.3656.8": {
+      "type": "O",
+      "category": 1,
+      "constructor": "OmegaStabilizerOfNonSingularVector",
+      "line": 3656,
+      "function": "C1SubgroupsOrthogonalGroupGeneric",
+      "method": "subspace",
+      "sections": "12,15-19",
+      "witnesses": {
+        "subspace": [
+          8,
+          2,
+          1,
+          [
+            1,
+            8,
+            2
+          ],
+          true
+        ]
+      },
+      "copies": 343,
+      "local_path": [
+        "IsEvenInt(q)"
+      ],
+      "arguments": [
+        "epsilon",
+        "n",
+        "q"
+      ]
+    },
+    "O2.3687.0": {
+      "type": "O",
+      "category": 2,
+      "constructor": "OmegaNonDegenerateImprimitives",
+      "line": 3687,
+      "function": "C2SubgroupsOrthogonalGroupGeneric",
+      "method": "blocks",
+      "sections": "12,15-19",
+      "witnesses": {
+        "blocks": [
+          8,
+          3,
+          1,
+          [
+            1,
+            8,
+            3,
+            1,
+            2
+          ],
+          true
+        ]
+      },
+      "copies": 1482,
+      "local_path": [
+        "for m in listOfms",
+        "IsEvenInt(m)",
+        "epsilon == 1 and (m != 2 or q > 5) and (m != 4 or q != 2)"
+      ],
+      "arguments": [
+        "epsilon",
+        "n",
+        "q",
+        "1",
+        "t"
+      ]
+    },
+    "O2.3690.1": {
+      "type": "O",
+      "category": 2,
+      "constructor": "OmegaNonDegenerateImprimitives",
+      "line": 3690,
+      "function": "C2SubgroupsOrthogonalGroupGeneric",
+      "method": "blocks",
+      "sections": "12,15-19",
+      "witnesses": {
+        "blocks": [
+          8,
+          2,
+          1,
+          [
+            1,
+            8,
+            2,
+            -1,
+            4
+          ],
+          true
+        ]
+      },
+      "copies": 1536,
+      "local_path": [
+        "for m in listOfms",
+        "IsEvenInt(m)",
+        "(-1) ** t == epsilon and (m != 2 or q != 3)"
+      ],
+      "arguments": [
+        "epsilon",
+        "n",
+        "q",
+        "-1",
+        "t"
+      ]
+    },
+    "O2.3706.2": {
+      "type": "O",
+      "category": 2,
+      "constructor": "OmegaNonDegenerateImprimitives",
+      "line": 3706,
+      "function": "C2SubgroupsOrthogonalGroupGeneric",
+      "method": "blocks",
+      "sections": "12,15-19",
+      "witnesses": {
+        "monomial": [
+          8,
+          7,
+          1,
+          [
+            1,
+            8,
+            7,
+            0,
+            8
+          ],
+          true
+        ],
+        "blocks": [
+          10,
+          3,
+          -1,
+          [
+            -1,
+            10,
+            3,
+            0,
+            2
+          ],
+          true
+        ]
+      },
+      "copies": 1440,
+      "local_path": [
+        "for m in listOfms",
+        "not (IsEvenInt(m))",
+        "IsEvenInt(t)",
+        "squareDiscriminant"
+      ],
+      "arguments": [
+        "epsilon",
+        "n",
+        "q",
+        "0",
+        "t"
+      ]
+    },
+    "O2.3724.3": {
+      "type": "O",
+      "category": 2,
+      "constructor": "OmegaNonDegenerateImprimitives",
+      "line": 3724,
+      "function": "C2SubgroupsOrthogonalGroupGeneric",
+      "method": "blocks",
+      "sections": "12,15-19",
+      "witnesses": {
+        "monomial": [
+          7,
+          3,
+          0,
+          [
+            0,
+            7,
+            3,
+            0,
+            7
+          ],
+          true
+        ],
+        "blocks": [
+          9,
+          5,
+          0,
+          [
+            0,
+            9,
+            5,
+            0,
+            3
+          ],
+          true
+        ]
+      },
+      "copies": 625,
+      "local_path": [
+        "for m in listOfms",
+        "not (IsEvenInt(m))",
+        "not (IsEvenInt(t))"
+      ],
+      "arguments": [
+        "epsilon",
+        "n",
+        "q",
+        "0",
+        "t"
+      ]
+    },
+    "O2.3740.4": {
+      "type": "O",
+      "category": 2,
+      "constructor": "OmegaIsotropicImprimitives",
+      "line": 3740,
+      "function": "C2SubgroupsOrthogonalGroupGeneric",
+      "method": "dual pair",
+      "sections": "12,15-19",
+      "witnesses": {
+        "dual pair": [
+          8,
+          4,
+          1,
+          [
+            8,
+            4
+          ],
+          true
+        ]
+      },
+      "copies": 626,
+      "local_path": [
+        "IsEvenInt(n)",
+        "epsilon == 1 and n % 4 == 0 and (n != 8 or q > 3)"
+      ],
+      "arguments": [
+        "n",
+        "q"
+      ]
+    },
+    "O2.3752.5": {
+      "type": "O",
+      "category": 2,
+      "constructor": "OmegaNonIsometricImprimitives",
+      "line": 3752,
+      "function": "C2SubgroupsOrthogonalGroupGeneric",
+      "method": "subspace",
+      "sections": "12,15-19",
+      "witnesses": {
+        "subspace": [
+          10,
+          3,
+          1,
+          [
+            1,
+            10,
+            3
+          ],
+          true
+        ]
+      },
+      "copies": 192,
+      "local_path": [
+        "IsEvenInt(n)",
+        "not squareDiscriminant and IsOddInt(q * QuoInt(n, 2))"
+      ],
+      "arguments": [
+        "epsilon",
+        "n",
+        "q"
+      ]
+    },
+    "O3.3789.0": {
+      "type": "O",
+      "category": 3,
+      "constructor": "OrthogonalSemilinearOmega",
+      "line": 3789,
+      "function": "C3SubgroupsOrthogonalGroupGeneric",
+      "method": "bilinear extension",
+      "sections": "12,15-19",
+      "witnesses": {
+        "bilinear extension": [
+          8,
+          2,
+          1,
+          [
+            1,
+            1,
+            8,
+            2
+          ],
+          true
+        ]
+      },
+      "copies": 936,
+      "local_path": [
+        "for s in primeDivisorsOfn",
+        "s == 2",
+        "not (not n % 4 == 0 or (not all and n == 8 and (epsilon == 1)))"
+      ],
+      "arguments": [
+        "epsilon",
+        "epsilon",
+        "n",
+        "q"
+      ]
+    },
+    "O3.3798.1": {
+      "type": "O",
+      "category": 3,
+      "constructor": "GammaLMeetOmega",
+      "line": 3798,
+      "function": "C3SubgroupsOrthogonalGroupGeneric",
+      "method": "extension",
+      "sections": "12,15-19",
+      "witnesses": {
+        "odd extension": [
+          9,
+          3,
+          0,
+          [
+            0,
+            9,
+            3,
+            3
+          ],
+          true
+        ]
+      },
+      "copies": 929,
+      "local_path": [
+        "for s in primeDivisorsOfn",
+        "not (s == 2)"
+      ],
+      "arguments": [
+        "epsilon",
+        "n",
+        "q",
+        "s"
+      ]
+    },
+    "O3.3805.2": {
+      "type": "O",
+      "category": 3,
+      "constructor": "OrthogonalSemilinearOmega",
+      "line": 3805,
+      "function": "C3SubgroupsOrthogonalGroupGeneric",
+      "method": "bilinear extension",
+      "sections": "12,15-19",
+      "witnesses": {
+        "bilinear extension": [
+          10,
+          3,
+          1,
+          [
+            1,
+            0,
+            10,
+            3
+          ],
+          true
+        ]
+      },
+      "copies": 576,
+      "local_path": [
+        "n % 4 == 2 and IsOddInt(q)"
+      ],
+      "arguments": [
+        "epsilon",
+        "0",
+        "n",
+        "q"
+      ]
+    },
+    "O3.3818.3": {
+      "type": "O",
+      "category": 3,
+      "constructor": "UnitarySemilinearOmega",
+      "line": 3818,
+      "function": "C3SubgroupsOrthogonalGroupGeneric",
+      "method": "unitary",
+      "sections": "12,15-19",
+      "witnesses": {
+        "unitary": [
+          8,
+          2,
+          1,
+          [
+            8,
+            2
+          ],
+          true
+        ]
+      },
+      "copies": 902,
+      "local_path": [
+        "n % 4 == 2 and epsilon == -1 or (n % 4 == 0 and epsilon == 1 and (all or n != 8))"
+      ],
+      "arguments": [
+        "n",
+        "q"
+      ]
+    },
+    "O4.3852.0": {
+      "type": "O",
+      "category": 4,
+      "constructor": "SymplecticTensorProductStabilizerInOmega",
+      "line": 3852,
+      "function": "C4SubgroupsOrthogonalGroupGeneric",
+      "method": "tensor",
+      "sections": "12,15-19",
+      "witnesses": {
+        "tensor": [
+          8,
+          3,
+          1,
+          [
+            2,
+            4,
+            3
+          ],
+          true
+        ]
+      },
+      "copies": 1254,
+      "local_path": [
+        "for n1 in listOfn1s",
+        "epsilon == 1 and IsEvenInt(n1) and IsEvenInt(n2) and (n1 < n2)"
+      ],
+      "arguments": [
+        "n1",
+        "n2",
+        "q"
+      ]
+    },
+    "O4.3871.1": {
+      "type": "O",
+      "category": 4,
+      "constructor": "OrthogonalTensorProductStabilizerInOmega",
+      "line": 3871,
+      "function": "C4SubgroupsOrthogonalGroupGeneric",
+      "method": "tensor",
+      "sections": "12,15-19",
+      "witnesses": {
+        "tensor": [
+          15,
+          5,
+          0,
+          [
+            0,
+            0,
+            0,
+            3,
+            5,
+            5
+          ],
+          true
+        ]
+      },
+      "copies": 141,
+      "local_path": [
+        "for n1 in listOfn1s",
+        "IsOddInt(n1) and IsOddInt(n2) and (n1 < n2)"
+      ],
+      "arguments": [
+        "0",
+        "0",
+        "0",
+        "n1",
+        "n2",
+        "q"
+      ]
+    },
+    "O4.3878.2": {
+      "type": "O",
+      "category": 4,
+      "constructor": "OrthogonalTensorProductStabilizerInOmega",
+      "line": 3878,
+      "function": "C4SubgroupsOrthogonalGroupGeneric",
+      "method": "tensor",
+      "sections": "12,15-19",
+      "witnesses": {
+        "tensor": [
+          12,
+          5,
+          -1,
+          [
+            -1,
+            -1,
+            0,
+            4,
+            3,
+            5
+          ],
+          true
+        ]
+      },
+      "copies": 306,
+      "local_path": [
+        "for n1 in listOfn1s",
+        "not (IsOddInt(n1) and IsOddInt(n2) and (n1 < n2))",
+        "IsOddInt(n1) and IsEvenInt(n2)"
+      ],
+      "arguments": [
+        "epsilon",
+        "epsilon",
+        "0",
+        "n2",
+        "n1",
+        "q"
+      ]
+    },
+    "O4.3883.3": {
+      "type": "O",
+      "category": 4,
+      "constructor": "OrthogonalTensorProductStabilizerInOmega",
+      "line": 3883,
+      "function": "C4SubgroupsOrthogonalGroupGeneric",
+      "method": "tensor",
+      "sections": "12,15-19",
+      "witnesses": {
+        "tensor": [
+          20,
+          3,
+          -1,
+          [
+            -1,
+            -1,
+            0,
+            4,
+            5,
+            3
+          ],
+          true
+        ]
+      },
+      "copies": 74,
+      "local_path": [
+        "for n1 in listOfn1s",
+        "not (IsOddInt(n1) and IsOddInt(n2) and (n1 < n2))",
+        "not (IsOddInt(n1) and IsEvenInt(n2))",
+        "IsEvenInt(n1) and IsOddInt(n2)"
+      ],
+      "arguments": [
+        "epsilon",
+        "epsilon",
+        "0",
+        "n1",
+        "n2",
+        "q"
+      ]
+    },
+    "O4.3890.4": {
+      "type": "O",
+      "category": 4,
+      "constructor": "OrthogonalTensorProductStabilizerInOmega",
+      "line": 3890,
+      "function": "C4SubgroupsOrthogonalGroupGeneric",
+      "method": "tensor",
+      "sections": "12,15-19",
+      "witnesses": {
+        "tensor": [
+          24,
+          3,
+          1,
+          [
+            1,
+            -1,
+            -1,
+            4,
+            6,
+            3
+          ],
+          true
+        ]
+      },
+      "copies": 168,
+      "local_path": [
+        "for n1 in listOfn1s",
+        "not (IsOddInt(n1) and IsOddInt(n2) and (n1 < n2))",
+        "not (IsOddInt(n1) and IsEvenInt(n2))",
+        "not (IsEvenInt(n1) and IsOddInt(n2))",
+        "epsilon == 1",
+        "n1 < n2"
+      ],
+      "arguments": [
+        "1",
+        "-1",
+        "-1",
+        "n1",
+        "n2",
+        "q"
+      ]
+    },
+    "O4.3897.5": {
+      "type": "O",
+      "category": 4,
+      "constructor": "OrthogonalTensorProductStabilizerInOmega",
+      "line": 3897,
+      "function": "C4SubgroupsOrthogonalGroupGeneric",
+      "method": "tensor",
+      "sections": "12,15-19",
+      "witnesses": {
+        "tensor": [
+          24,
+          5,
+          1,
+          [
+            1,
+            1,
+            1,
+            4,
+            6,
+            5
+          ],
+          true
+        ]
+      },
+      "copies": 256,
+      "local_path": [
+        "for n1 in listOfn1s",
+        "not (IsOddInt(n1) and IsOddInt(n2) and (n1 < n2))",
+        "not (IsOddInt(n1) and IsEvenInt(n2))",
+        "not (IsEvenInt(n1) and IsOddInt(n2))",
+        "epsilon == 1",
+        "n1 < n2"
+      ],
+      "arguments": [
+        "1",
+        "1",
+        "1",
+        "n1",
+        "n2",
+        "q"
+      ]
+    },
+    "O4.3919.6": {
+      "type": "O",
+      "category": 4,
+      "constructor": "OrthogonalTensorProductStabilizerInOmega",
+      "line": 3919,
+      "function": "C4SubgroupsOrthogonalGroupGeneric",
+      "method": "tensor",
+      "sections": "12,15-19",
+      "witnesses": {
+        "tensor": [
+          24,
+          3,
+          1,
+          [
+            1,
+            1,
+            -1,
+            4,
+            6,
+            3
+          ],
+          true
+        ]
+      },
+      "copies": 146,
+      "local_path": [
+        "for n1 in listOfn1s",
+        "not (IsOddInt(n1) and IsOddInt(n2) and (n1 < n2))",
+        "not (IsOddInt(n1) and IsEvenInt(n2))",
+        "not (IsEvenInt(n1) and IsOddInt(n2))",
+        "epsilon == 1"
+      ],
+      "arguments": [
+        "epsilon",
+        "1",
+        "-1",
+        "n1",
+        "n2",
+        "q"
+      ]
+    },
+    "O4.3937.7": {
+      "type": "O",
+      "category": 4,
+      "constructor": "OrthogonalTensorProductStabilizerInOmega",
+      "line": 3937,
+      "function": "C4SubgroupsOrthogonalGroupGeneric",
+      "method": "tensor",
+      "sections": "12,15-19",
+      "witnesses": {
+        "tensor": [
+          24,
+          3,
+          1,
+          [
+            1,
+            1,
+            -1,
+            6,
+            4,
+            3
+          ],
+          true
+        ]
+      },
+      "copies": 170,
+      "local_path": [
+        "for n1 in listOfn1s",
+        "not (IsOddInt(n1) and IsOddInt(n2) and (n1 < n2))",
+        "not (IsOddInt(n1) and IsEvenInt(n2))",
+        "not (IsEvenInt(n1) and IsOddInt(n2))",
+        "epsilon == 1",
+        "n1 < n2"
+      ],
+      "arguments": [
+        "epsilon",
+        "1",
+        "-1",
+        "n2",
+        "n1",
+        "q"
+      ]
+    },
+    "O5.3980.0": {
+      "type": "O",
+      "category": 5,
+      "constructor": "SubfieldOmega",
+      "line": 3980,
+      "function": "C5SubgroupsOrthogonalGroupGeneric",
+      "method": "subfield",
+      "sections": "12,15-19",
+      "witnesses": {
+        "square subfield": [
+          7,
+          9,
+          0,
+          [
+            0,
+            7,
+            3,
+            2,
+            1,
+            0
+          ],
+          true
+        ]
+      },
+      "copies": 272,
+      "local_path": [
+        "epsilon == 0",
+        "2 in listOfrs"
+      ],
+      "arguments": [
+        "0",
+        "n",
+        "p",
+        "e",
+        "QuoInt(e, 2)",
+        "0"
+      ]
+    },
+    "O5.4008.1": {
+      "type": "O",
+      "category": 5,
+      "constructor": "SubfieldOmega",
+      "line": 4008,
+      "function": "C5SubgroupsOrthogonalGroupGeneric",
+      "method": "subfield",
+      "sections": "12,15-19",
+      "witnesses": {
+        "square subfield": [
+          8,
+          4,
+          1,
+          [
+            1,
+            8,
+            2,
+            2,
+            1,
+            1
+          ],
+          true
+        ]
+      },
+      "copies": 582,
+      "local_path": [
+        "not (epsilon == 0)",
+        "2 in listOfrs",
+        "epsilon == 1"
+      ],
+      "arguments": [
+        "1",
+        "n",
+        "p",
+        "e",
+        "QuoInt(e, 2)",
+        "1"
+      ]
+    },
+    "O5.4010.2": {
+      "type": "O",
+      "category": 5,
+      "constructor": "SubfieldOmega",
+      "line": 4010,
+      "function": "C5SubgroupsOrthogonalGroupGeneric",
+      "method": "subfield",
+      "sections": "12,15-19",
+      "witnesses": {
+        "square subfield": [
+          8,
+          4,
+          1,
+          [
+            1,
+            8,
+            2,
+            2,
+            1,
+            -1
+          ],
+          true
+        ]
+      },
+      "copies": 438,
+      "local_path": [
+        "not (epsilon == 0)",
+        "2 in listOfrs",
+        "epsilon == 1"
+      ],
+      "arguments": [
+        "1",
+        "n",
+        "p",
+        "e",
+        "QuoInt(e, 2)",
+        "-1"
+      ]
+    },
+    "O5.4022.3": {
+      "type": "O",
+      "category": 5,
+      "constructor": "SubfieldOmega",
+      "line": 4022,
+      "function": "C5SubgroupsOrthogonalGroupGeneric",
+      "method": "subfield",
+      "sections": "12,15-19",
+      "witnesses": {
+        "odd subfield": [
+          7,
+          27,
+          0,
+          [
+            0,
+            7,
+            3,
+            3,
+            1,
+            0
+          ],
+          true
+        ]
+      },
+      "copies": 496,
+      "local_path": [
+        "for r in listOfrs"
+      ],
+      "arguments": [
+        "epsilon",
+        "n",
+        "p",
+        "e",
+        "QuoInt(e, r)",
+        "epsilon"
+      ]
+    },
+    "O6.4056.0": {
+      "type": "O",
+      "category": 6,
+      "constructor": "ExtraspecialNormalizerInOmega",
+      "line": 4056,
+      "function": "C6SubgroupsOrthogonalGroupGeneric",
+      "method": "extraspecial",
+      "sections": "12,15-19",
+      "witnesses": {
+        "extraspecial": [
+          8,
+          7,
+          1,
+          [
+            3,
+            7
+          ],
+          true
+        ]
+      },
+      "copies": 192,
+      "local_path": [
+        "epsilon == 1 and r == 2 and (e == 1)"
+      ],
+      "arguments": [
+        "m",
+        "q"
+      ]
+    },
+    "O7.4100.0": {
+      "type": "O",
+      "category": 7,
+      "constructor": "OrthogonalOddTensorInducedDecompositionStabilizerInOmega",
+      "line": 4100,
+      "function": "C7SubgroupsOrthogonalGroupGeneric",
+      "method": "tensor power",
+      "sections": "12,15-19",
+      "witnesses": {
+        "tensor power": [
+          9,
+          5,
+          0,
+          [
+            3,
+            2,
+            5
+          ],
+          true
+        ]
+      },
+      "copies": 72,
+      "local_path": [
+        "IsOddInt(n)",
+        "for t in listOfts"
+      ],
+      "arguments": [
+        "m",
+        "t",
+        "q"
+      ]
+    },
+    "O7.4123.1": {
+      "type": "O",
+      "category": 7,
+      "constructor": "OrthogonalEvenTensorInducedDecompositionStabilizerInOmega",
+      "line": 4123,
+      "function": "C7SubgroupsOrthogonalGroupGeneric",
+      "method": "tensor power",
+      "sections": "12,15-19",
+      "witnesses": {
+        "tensor power": [
+          64,
+          3,
+          1,
+          [
+            1,
+            8,
+            2,
+            3
+          ],
+          true
+        ]
+      },
+      "copies": 16,
+      "local_path": [
+        "not (IsOddInt(n))",
+        "epsilon == 1",
+        "for t in listOfts",
+        "m >= 6"
+      ],
+      "arguments": [
+        "1",
+        "m",
+        "t",
+        "q"
+      ]
+    },
+    "O7.4141.2": {
+      "type": "O",
+      "category": 7,
+      "constructor": "OrthogonalEvenTensorInducedDecompositionStabilizerInOmega",
+      "line": 4141,
+      "function": "C7SubgroupsOrthogonalGroupGeneric",
+      "method": "tensor power",
+      "sections": "12,15-19",
+      "witnesses": {
+        "tensor power": [
+          16,
+          3,
+          1,
+          [
+            -1,
+            4,
+            2,
+            3
+          ],
+          true
+        ]
+      },
+      "copies": 72,
+      "local_path": [
+        "not (IsOddInt(n))",
+        "epsilon == 1",
+        "for t in listOfts",
+        "m >= 4"
+      ],
+      "arguments": [
+        "-1",
+        "m",
+        "t",
+        "q"
+      ]
+    },
+    "O7.4167.3": {
+      "type": "O",
+      "category": 7,
+      "constructor": "SymplecticTensorInducedDecompositionStabilizerInOmega",
+      "line": 4167,
+      "function": "C7SubgroupsOrthogonalGroupGeneric",
+      "method": "tensor power",
+      "sections": "12,15-19",
+      "witnesses": {
+        "tensor power": [
+          16,
+          3,
+          1,
+          [
+            4,
+            2,
+            3
+          ],
+          true
+        ]
+      },
+      "copies": 224,
+      "local_path": [
+        "not (IsOddInt(n))",
+        "epsilon == 1",
+        "for t in listOfts",
+        "IsEvenInt(q * t) and IsEvenInt(m) and (IsOddInt(q) or m > 4)"
+      ],
+      "arguments": [
+        "m",
+        "t",
+        "q"
+      ]
+    }
+  },
+  "programs": {
+    "C1SubgroupsSpecialLinearGroupGeneric": {
+      "calls": [
+        "L1.139.0",
+        "L1.141.1"
+      ],
+      "program": "def C1SubgroupsSpecialLinearGroupGeneric(n,q,opts=None):\n    if all :\n        return List(Range(1,n-1), lambda k: emit1(n, q, k))\n    else:\n        return List(Range(1,QuoInt(n, 2)), lambda k: emit2(n, q, k))"
+    },
+    "C2SubgroupsSpecialLinearGroupGeneric": {
+      "calls": [
+        "L2.157.0"
+      ],
+      "program": "def C2SubgroupsSpecialLinearGroupGeneric(n,q,opts=None):\n    divisors = List(DivisorsInt(n))\n    RemoveSet(divisors, 1)\n    result = []\n    for t in divisors :\n        if (n > 2 and t == n and q <= 4) or (t == n / 2 and q == 2) :\n            continue\n        Add(result, emit3(n, q, t))\n    return result"
+    },
+    "C3SubgroupsSpecialLinearGroupGeneric": {
+      "calls": [
+        "L3.164.0"
+      ],
+      "program": "def C3SubgroupsSpecialLinearGroupGeneric(n,q,opts=None):\n    return List(PrimeDivisors(n), lambda s: emit4(n, q, s))"
+    },
+    "C4SubgroupsSpecialLinearGroupGeneric": {
+      "calls": [
+        "L4.186.0"
+      ],
+      "program": "def C4SubgroupsSpecialLinearGroupGeneric(n,q,opts=None):\n    divisorListOfn = List(DivisorsInt(n))\n    Remove(divisorListOfn, 1)\n    divisorListOfn = Filtered(divisorListOfn, lambda x: x < n / x)\n    if q == 2 and 2 in divisorListOfn :\n        RemoveSet(divisorListOfn, 2)\n    result = []\n    generatorGLMinusSL = GLMinusSL(n, q)\n    for n1 in divisorListOfn :\n        tensorProductSubgroup = emit5(n1, QuoInt(n, n1), q)\n        if all :\n            numberOfConjugates = Gcd([q - 1, n1, QuoInt(n, n1)])\n        else:\n            numberOfConjugates = 1\n        Append(result, ConjugatesInGeneralGroup(tensorProductSubgroup, generatorGLMinusSL, numberOfConjugates))\n    return result"
+    },
+    "C5SubgroupsSpecialLinearGroupGeneric": {
+      "calls": [
+        "L5.218.0"
+      ],
+      "program": "def C5SubgroupsSpecialLinearGroupGeneric(n,q,opts=None):\n    factorisation = PrimePowersInt(q)\n    p = factorisation[0]\n    e = factorisation[1]\n    generatorGLMinusSL = GLMinusSL(n, q)\n    primeDivisorsOfe = PrimeDivisors(e)\n    result = []\n    for degreeOfExtension in primeDivisorsOfe :\n        f = QuoInt(e, degreeOfExtension)\n        subfieldGroup = emit6(n, p, e, f)\n        if all :\n            numberOfConjugates = Gcd(n, QuoInt(q - 1, p ** f - 1))\n        else:\n            numberOfConjugates = 1\n        Append(result, ConjugatesInGeneralGroup(subfieldGroup, generatorGLMinusSL, numberOfConjugates))\n    return result"
+    },
+    "C6SubgroupsSpecialLinearGroupGeneric": {
+      "calls": [
+        "L6.258.0",
+        "L6.275.1",
+        "L6.292.2",
+        "L6.300.3"
+      ],
+      "program": "def C6SubgroupsSpecialLinearGroupGeneric(n,q,opts=None):\n    result = []\n    if not IsPrimePowerInt(n) :\n        return result\n    factorisationOfq = PrimePowersInt(q)\n    p = factorisationOfq[0]\n    e = factorisationOfq[1]\n    factorisationOfn = PrimePowersInt(n)\n    r = factorisationOfn[0]\n    m = factorisationOfn[1]\n    generatorGLMinusSL = GLMinusSL(n, q)\n    if IsOddInt(r) :\n        if IsOddInt(e) and e == OrderMod(p, r) :\n            extraspecialNormalizerSubgroup = emit7(r, m, q)\n            if all :\n                numberOfConjugates = Gcd(n, q - 1)\n                if n == 3 and ((q - 4) % 9 == 0 or (q - 7) % 9 == 0) :\n                    numberOfConjugates = 1\n            else:\n                numberOfConjugates = 1\n            Append(result, ConjugatesInGeneralGroup(extraspecialNormalizerSubgroup, generatorGLMinusSL, numberOfConjugates))\n    elif m >= 2 :\n        if e == 1 and (q - 1) % 4 == 0 :\n            extraspecialNormalizerSubgroup = emit8(2, m, q)\n            if all :\n                numberOfConjugates = Gcd(n, q - 1)\n                if n == 4 and (q - 5) % 8 == 0 :\n                    numberOfConjugates = 2\n            else:\n                numberOfConjugates = 1\n            Append(result, ConjugatesInGeneralGroup(extraspecialNormalizerSubgroup, generatorGLMinusSL, numberOfConjugates))\n    else:\n        if e == 1 and (q - 1) % 2 == 0 :\n            extraspecialNormalizerSubgroup = emit9(2, 1, q)\n            if all and ((q - 1) % 8 == 0 or (q - 7) % 8 == 0) :\n                numberOfConjugates = Gcd(n, q - 1)\n                Append(result, ConjugatesInGeneralGroup(extraspecialNormalizerSubgroup, generatorGLMinusSL, numberOfConjugates))\n            else:\n                Add(result, emit10(2, 1, q))\n    return result"
+    },
+    "C7SubgroupsSpecialLinearGroupGeneric": {
+      "calls": [
+        "L7.334.0"
+      ],
+      "program": "def C7SubgroupsSpecialLinearGroupGeneric(n,q,opts=None):\n    result = []\n    generatorGLMinusSL = GLMinusSL(n, q)\n    factorisationOfn = PrimePowersInt(n)\n    factorisationOfnExponents = Select(factorisationOfn,Filtered(Range(1,Length(factorisationOfn)), IsEvenInt))\n    highestPowern = Gcd(factorisationOfnExponents)\n    divisorsHighestPowern = DivisorsInt(highestPowern)\n    for t in Select(divisorsHighestPowern,Range(2,Length(divisorsHighestPowern))) :\n        m = RootInt(n, t)\n        if m < 3 :\n            continue\n        tensorInducedSubgroup = emit11(m, t, q)\n        if all :\n            numberOfConjugates = Gcd(q - 1, m ** (t - 1))\n            if m % 4 == 2 and t == 2 and q % 4 == 3 :\n                numberOfConjugates = Gcd(q - 1, m) / 2\n        else:\n            numberOfConjugates = 1\n        Append(result, ConjugatesInGeneralGroup(tensorInducedSubgroup, generatorGLMinusSL, numberOfConjugates))\n    return result"
+    },
+    "C8SubgroupsSpecialLinearGroupGeneric": {
+      "calls": [
+        "L8.368.0",
+        "L8.381.1",
+        "L8.395.2",
+        "L8.413.3"
+      ],
+      "program": "def C8SubgroupsSpecialLinearGroupGeneric(n,q,opts=None):\n    result = []\n    factorisation = PrimePowersInt(q)\n    p = factorisation[0]\n    e = factorisation[1]\n    generatorGLMinusSL = GLMinusSL(n, q)\n    if IsEvenInt(n) :\n        symplecticSubgroup = emit12(n, q)\n        if all :\n            numberOfConjugatesSymplectic = Gcd(q - 1, QuoInt(n, 2))\n        else:\n            numberOfConjugatesSymplectic = 1\n        Append(result, ConjugatesInGeneralGroup(symplecticSubgroup, generatorGLMinusSL, numberOfConjugatesSymplectic))\n    if IsEvenInt(e) :\n        unitarySubgroup = emit13(n, q)\n        if all :\n            numberOfConjugatesUnitary = Gcd(p ** QuoInt(e, 2) - 1, n)\n        else:\n            numberOfConjugatesUnitary = 1\n        Append(result, ConjugatesInGeneralGroup(unitarySubgroup, generatorGLMinusSL, numberOfConjugatesUnitary))\n    if IsOddInt(q) :\n        if IsOddInt(n) :\n            orthogonalSubgroup = emit14(0, n, q)\n            if all :\n                numberOfConjugatesOrthogonal = Gcd(q - 1, n)\n            else:\n                numberOfConjugatesOrthogonal = 1\n            Append(result, ConjugatesInGeneralGroup(orthogonalSubgroup, generatorGLMinusSL, numberOfConjugatesOrthogonal))\n        else:\n            if all :\n                numberOfConjugatesOrthogonal = QuoInt(Gcd(q - 1, n), 2)\n            else:\n                numberOfConjugatesOrthogonal = 1\n            for epsilon in [1, -1] :\n                orthogonalSubgroup = emit15(epsilon, n, q)\n                Append(result, ConjugatesInGeneralGroup(orthogonalSubgroup, generatorGLMinusSL, numberOfConjugatesOrthogonal))\n    return result"
+    },
+    "MaximalSubgroupClassRepsSpecialLinearGroup": {
+      "calls": [
+        "L2.1278.0",
+        "L2.1285.1",
+        "L2.1289.2"
+      ],
+      "program": "def MaximalSubgroupClassRepsSpecialLinearGroup(n,q,opts=None):\n    maximalSubgroups = []\n    if (n == 2 and q <= 3) :\n        Error(\"SL(2, 2) and SL(2, 3) are soluble\")\n    factorisation = PrimePowersInt(q)\n    p = factorisation[0]\n    e = factorisation[1]\n    if 1 in [1,2,3,4,5,6,7,8] :\n        Append(maximalSubgroups, C1SubgroupsSpecialLinearGroupGeneric(n, q, opts))\n    if 2 in [1,2,3,4,5,6,7,8] :\n        if not n in [2, 4] :\n            Append(maximalSubgroups, C2SubgroupsSpecialLinearGroupGeneric(n, q, opts))\n        elif n == 2 :\n            if not q in [5, 7, 9, 11] :\n                Add(maximalSubgroups, emit16(2, q, 2))\n        else:\n            if q >= 7 :\n                Add(maximalSubgroups, emit17(4, q, 4))\n            if q > 3 :\n                Add(maximalSubgroups, emit18(4, q, 2))\n    if 3 in [1,2,3,4,5,6,7,8] :\n        if not n in [2, 3] :\n            Append(maximalSubgroups, C3SubgroupsSpecialLinearGroupGeneric(n, q, opts))\n        elif n == 2 :\n            if not q in [7, 9] :\n                Append(maximalSubgroups, C3SubgroupsSpecialLinearGroupGeneric(2, q, opts))\n        else:\n            if q != 4 :\n                Append(maximalSubgroups, C3SubgroupsSpecialLinearGroupGeneric(3, q, opts))\n    if 4 in [1,2,3,4,5,6,7,8] :\n        Append(maximalSubgroups, C4SubgroupsSpecialLinearGroupGeneric(n, q, opts))\n    if 5 in [1,2,3,4,5,6,7,8] :\n        if n != 2 :\n            Append(maximalSubgroups, C5SubgroupsSpecialLinearGroupGeneric(n, q, opts))\n        else:\n            if p != 2 or not IsPrimeInt(e) :\n                Append(maximalSubgroups, C5SubgroupsSpecialLinearGroupGeneric(2, q, opts))\n    if 6 in [1,2,3,4,5,6,7,8] :\n        if n != 2 or not q % 40 in [11, 19, 21, 29] :\n            Append(maximalSubgroups, C6SubgroupsSpecialLinearGroupGeneric(n, q, opts))\n    if 7 in [1,2,3,4,5,6,7,8] :\n        Append(maximalSubgroups, C7SubgroupsSpecialLinearGroupGeneric(n, q, opts))\n    if 8 in [1,2,3,4,5,6,7,8] :\n        if n != 2 :\n            Append(maximalSubgroups, C8SubgroupsSpecialLinearGroupGeneric(n, q, opts))\n    return maximalSubgroups"
+    },
+    "C1SubgroupsSpecialUnitaryGroupGeneric": {
+      "calls": [
+        "U1.1409.0",
+        "U1.1411.1"
+      ],
+      "program": "def C1SubgroupsSpecialUnitaryGroupGeneric(n,q,opts=None):\n    result = List(Range(1,QuoInt(n, 2)), lambda k: emit19(n, q, k))\n    Append(result, List(Range(1,QuoCeil(n, 2) - 1), lambda k: emit20(n, q, k)))\n    return result"
+    },
+    "C2SubgroupsSpecialUnitaryGroupGeneric": {
+      "calls": [
+        "U2.1428.0",
+        "U2.1431.1"
+      ],
+      "program": "def C2SubgroupsSpecialUnitaryGroupGeneric(n,q,opts=None):\n    divisorListOfn = List(DivisorsInt(n))\n    Remove(divisorListOfn, 1)\n    if q == 2 and IsEvenInt(n) :\n        RemoveSet(divisorListOfn, n / 2)\n    result = List(divisorListOfn, lambda t: emit21(n, q, t))\n    if IsEvenInt(n) :\n        Add(result, emit22(n, q))\n    return result"
+    },
+    "C3SubgroupsSpecialUnitaryGroupGeneric": {
+      "calls": [
+        "U3.1440.0"
+      ],
+      "program": "def C3SubgroupsSpecialUnitaryGroupGeneric(n,q,opts=None):\n    return List(Filtered(PrimeDivisors(n), IsOddInt), lambda s: emit23(n, q, s))"
+    },
+    "C4SubgroupsSpecialUnitaryGroupGeneric": {
+      "calls": [
+        "U4.1462.0"
+      ],
+      "program": "def C4SubgroupsSpecialUnitaryGroupGeneric(n,q,opts=None):\n    divisorListOfn = List(DivisorsInt(n))\n    Remove(divisorListOfn, 1)\n    divisorListOfn = Filtered(divisorListOfn, lambda x: x < n / x)\n    if q == 2 and 2 in divisorListOfn :\n        RemoveSet(divisorListOfn, 2)\n    result = []\n    generatorGUMinusSU = GUMinusSU(n, q)\n    for n1 in divisorListOfn :\n        tensorProductSubgroup = emit24(n1, QuoInt(n, n1), q)\n        if all :\n            numberOfConjugates = Gcd([q + 1, n1, QuoInt(n, n1)])\n        else:\n            numberOfConjugates = 1\n        Append(result, ConjugatesInGeneralGroup(tensorProductSubgroup, generatorGUMinusSU, numberOfConjugates))\n    return result"
+    },
+    "C5SubgroupsSpecialUnitaryGroupGeneric": {
+      "calls": [
+        "U5.1498.0",
+        "U5.1513.1",
+        "U5.1532.2",
+        "U5.1542.3"
+      ],
+      "program": "def C5SubgroupsSpecialUnitaryGroupGeneric(n,q,opts=None):\n    factorisation = PrimePowersInt(q)\n    p = factorisation[0]\n    e = factorisation[1]\n    generatorGUMinusSU = GUMinusSU(n, q)\n    primeDivisorsOfe = PrimeDivisors(e)\n    result = []\n    for degreeOfExtension in primeDivisorsOfe :\n        if IsEvenInt(degreeOfExtension) :\n            continue\n        f = QuoInt(e, degreeOfExtension)\n        subfieldGroup = emit25(n, p, e, f)\n        if all :\n            numberOfConjugates = Gcd(n, QuoInt(q + 1, p ** f + 1))\n        else:\n            numberOfConjugates = 1\n        Append(result, ConjugatesInGeneralGroup(subfieldGroup, generatorGUMinusSU, numberOfConjugates))\n    if IsOddInt(q) :\n        if IsOddInt(n) :\n            subfieldGroup = emit26(0, n, q)\n            if all :\n                numberOfConjugates = Gcd(n, q + 1)\n            else:\n                numberOfConjugates = 1\n            Append(result, ConjugatesInGeneralGroup(subfieldGroup, generatorGUMinusSU, numberOfConjugates))\n        else:\n            if all :\n                numberOfConjugates = QuoInt(Gcd(q + 1, n), 2)\n            else:\n                numberOfConjugates = 1\n            for epsilon in [-1, 1] :\n                if n == 4 and q == 3 and epsilon == 1 :\n                    continue\n                subfieldGroup = emit27(epsilon, n, q)\n                Append(result, ConjugatesInGeneralGroup(subfieldGroup, generatorGUMinusSU, numberOfConjugates))\n    if IsEvenInt(n) :\n        subfieldGroup = emit28(n, q)\n        if all :\n            numberOfConjugates = Gcd(QuoInt(n, 2), q + 1)\n        else:\n            numberOfConjugates = 1\n        Append(result, ConjugatesInGeneralGroup(subfieldGroup, generatorGUMinusSU, numberOfConjugates))\n    return result"
+    },
+    "C6SubgroupsSpecialUnitaryGroupGeneric": {
+      "calls": [
+        "U6.1581.0",
+        "U6.1598.1"
+      ],
+      "program": "def C6SubgroupsSpecialUnitaryGroupGeneric(n,q,opts=None):\n    result = []\n    if not IsPrimePowerInt(n) :\n        return result\n    factorisationOfq = PrimePowersInt(q)\n    p = factorisationOfq[0]\n    e = factorisationOfq[1]\n    factorisationOfn = PrimePowersInt(n)\n    r = factorisationOfn[0]\n    m = factorisationOfn[1]\n    generatorGUMinusSU = GUMinusSU(n, q)\n    if IsOddInt(r) :\n        if 2 * e == OrderMod(p, r) :\n            extraspecialNormalizerSubgroup = emit29(r, m, q)\n            if all :\n                numberOfConjugates = Gcd(n, q + 1)\n                if n == 3 and ((q - 2) % 9 == 0 or (q - 5) % 9 == 0) :\n                    numberOfConjugates = 1\n            else:\n                numberOfConjugates = 1\n            Append(result, ConjugatesInGeneralGroup(extraspecialNormalizerSubgroup, generatorGUMinusSU, numberOfConjugates))\n    elif m >= 2 :\n        if e == 1 and 2 * e == OrderMod(p, 4) :\n            extraspecialNormalizerSubgroup = emit30(2, m, q)\n            if all :\n                numberOfConjugates = Gcd(n, q + 1)\n                if n == 4 and (q - 3) % 8 == 0 :\n                    numberOfConjugates = 2\n            else:\n                numberOfConjugates = 1\n            Append(result, ConjugatesInGeneralGroup(extraspecialNormalizerSubgroup, generatorGUMinusSU, numberOfConjugates))\n    return result"
+    },
+    "C7SubgroupsSpecialUnitaryGroupGeneric": {
+      "calls": [
+        "U7.1642.0"
+      ],
+      "program": "def C7SubgroupsSpecialUnitaryGroupGeneric(n,q,opts=None):\n    result = []\n    generatorGUMinusSU = GUMinusSU(n, q)\n    factorisationOfn = PrimePowersInt(n)\n    factorisationOfnExponents = Select(factorisationOfn,Filtered(Range(1,Length(factorisationOfn)), IsEvenInt))\n    highestPowern = Gcd(factorisationOfnExponents)\n    divisorsHighestPowern = DivisorsInt(highestPowern)\n    for t in Select(divisorsHighestPowern,Range(2,Length(divisorsHighestPowern))) :\n        m = RootInt(n, t)\n        if (m == 3 and q == 2) or m < 3 :\n            continue\n        tensorInducedSubgroup = emit31(m, t, q)\n        if all :\n            numberOfConjugates = Gcd(q + 1, m ** (t - 1))\n            if m % 4 == 2 and t == 2 and q % 4 == 1 :\n                numberOfConjugates = Gcd(q + 1, m) / 2\n        else:\n            numberOfConjugates = 1\n        Append(result, ConjugatesInGeneralGroup(tensorInducedSubgroup, generatorGUMinusSU, numberOfConjugates))\n    return result"
+    },
+    "MaximalSubgroupClassRepsSpecialUnitaryGroup": {
+      "calls": [
+        "U2.2481.0",
+        "U2.2484.1",
+        "U2.2488.2",
+        "U2.2489.3"
+      ],
+      "program": "def MaximalSubgroupClassRepsSpecialUnitaryGroup(n,q,opts=None):\n    maximalSubgroups = []\n    if 1 in [1,2,3,4,5,6,7,8] :\n        Append(maximalSubgroups, C1SubgroupsSpecialUnitaryGroupGeneric(n, q, opts))\n    if 2 in [1,2,3,4,5,6,7,8] :\n        if not (n == 3 and q == 5) and not (n == 4 and q <= 3) and not (n == 6 and q == 2) :\n            Append(maximalSubgroups, C2SubgroupsSpecialUnitaryGroupGeneric(n, q, opts))\n        elif n == 4 and q <= 3 :\n            if q == 3 :\n                Add(maximalSubgroups, emit32(n, q, 2))\n            else:\n                Add(maximalSubgroups, emit33(n, q, 4))\n        elif n == 6 and q == 2 :\n            Add(maximalSubgroups, emit34(n, q, 2))\n            Add(maximalSubgroups, emit35(n, q))\n    if 3 in [1,2,3,4,5,6,7,8] :\n        if not (n == 6 and q == 2) and not (n == 3 and q == 5) and not (n == 3 and q == 3) and not (n == 5 and q == 2) :\n            Append(maximalSubgroups, C3SubgroupsSpecialUnitaryGroupGeneric(n, q, opts))\n    if 4 in [1,2,3,4,5,6,7,8] :\n        Append(maximalSubgroups, C4SubgroupsSpecialUnitaryGroupGeneric(n, q, opts))\n    if 5 in [1,2,3,4,5,6,7,8] :\n        if not (n == 3 and q == 3) and not (n == 3 and q == 5) :\n            Append(maximalSubgroups, C5SubgroupsSpecialUnitaryGroupGeneric(n, q, opts))\n    if 6 in [1,2,3,4,5,6,7,8] :\n        if not (n == 3 and q == 5) :\n            Append(maximalSubgroups, C6SubgroupsSpecialUnitaryGroupGeneric(n, q, opts))\n    if 7 in [1,2,3,4,5,6,7,8] :\n        Append(maximalSubgroups, C7SubgroupsSpecialUnitaryGroupGeneric(n, q, opts))\n    return maximalSubgroups"
+    },
+    "C1SubgroupsSymplecticGroupGeneric": {
+      "calls": [
+        "S1.2595.0",
+        "S1.2597.1",
+        "S1.2600.2"
+      ],
+      "program": "def C1SubgroupsSymplecticGroupGeneric(n,q,opts=None):\n    if n == 4 and IsEvenInt(q) and not all :\n        return [emit36(n, q, 1)]\n    result = List(Range(1,QuoInt(n, 2)), lambda k: emit37(n, q, k))\n    Append(result, List(Range(1,QuoInt(n - 2, 4)), lambda k: emit38(n, q, k)))\n    return result"
+    },
+    "C2SubgroupsSymplecticGroupGeneric": {
+      "calls": [
+        "S2.2621.0",
+        "S2.2627.1"
+      ],
+      "program": "def C2SubgroupsSymplecticGroupGeneric(n,q,opts=None):\n    result = []\n    divisorListOfn = List(DivisorsInt(n))\n    Remove(divisorListOfn, 1)\n    if q == 2 :\n        RemoveSet(divisorListOfn, QuoInt(n, 2))\n    for t in divisorListOfn :\n        if IsEvenInt(QuoInt(n, t)) :\n            Add(result, emit39(n, q, t))\n    if IsOddInt(q) :\n        Add(result, emit40(n, q))\n    return result"
+    },
+    "C3SubgroupsSymplecticGroupGeneric": {
+      "calls": [
+        "S3.2643.0",
+        "S3.2649.1"
+      ],
+      "program": "def C3SubgroupsSymplecticGroupGeneric(n,q,opts=None):\n    primeDivisorsOfn = PrimeDivisors(n)\n    result = []\n    for s in primeDivisorsOfn :\n        if IsEvenInt(n / s) :\n            Add(result, emit41(n, q, s))\n    if IsOddInt(q) :\n        Add(result, emit42(n, q))\n    return result"
+    },
+    "C4SubgroupsSymplecticGroupGeneric": {
+      "calls": [
+        "S4.2679.0",
+        "S4.2681.1",
+        "S4.2683.2",
+        "S4.2684.3"
+      ],
+      "program": "def C4SubgroupsSymplecticGroupGeneric(n,q,opts=None):\n    if IsEvenInt(q) :\n        return []\n    result = []\n    l = QuoInt(n, 2)\n    halfOfEvenFactorsOfn = List(DivisorsInt(l))\n    RemoveSet(halfOfEvenFactorsOfn, l)\n    RemoveSet(halfOfEvenFactorsOfn, l / 2)\n    for n_1 in 2 * halfOfEvenFactorsOfn :\n        n_2 = QuoInt(n, n_1)\n        if IsOddInt(n_2) :\n            if q == 3 and n_2 == 3 :\n                continue\n            Add(result, emit43(0, n_1, n_2, q))\n        elif n == 8 :\n            Add(result, emit44(-1, n_1, n_2, q))\n        else:\n            Add(result, emit45(1, n_1, n_2, q))\n            Add(result, emit46(-1, n_1, n_2, q))\n    return result"
+    },
+    "C5SubgroupsSymplecticGroupGeneric": {
+      "calls": [
+        "S5.2708.0"
+      ],
+      "program": "def C5SubgroupsSymplecticGroupGeneric(n,q,opts=None):\n    factorisation = PrimePowersInt(q)\n    p = factorisation[0]\n    e = factorisation[1]\n    result = []\n    generatorNormSpMinusSp = NormSpMinusSp(n, q)\n    for r in PrimeDivisors(e) :\n        G = emit47(n, p, e, QuoInt(e, r))\n        if all :\n            numberOfConjugates = Gcd(2, q - 1, r)\n        else:\n            numberOfConjugates = 1\n        Append(result, ConjugatesInGeneralGroup(G, generatorNormSpMinusSp, numberOfConjugates))\n    return result"
+    },
+    "C6SubgroupsSymplecticGroupGeneric": {
+      "calls": [
+        "S6.2750.0"
+      ],
+      "program": "def C6SubgroupsSymplecticGroupGeneric(n,q,opts=None):\n    if IsEvenInt(q) :\n        return []\n    if not IsPrimePowerInt(n) :\n        return []\n    result = []\n    factorisationOfq = PrimePowersInt(q)\n    p = factorisationOfq[0]\n    e = factorisationOfq[1]\n    factorisationOfn = PrimePowersInt(n)\n    r = factorisationOfn[0]\n    m = factorisationOfn[1]\n    generatorNormSpMinusSp = NormSpMinusSp(n, q)\n    if r == 2 and e == 1 :\n        extraspecialNormalizerSubgroup = emit48(m, q)\n        if all and ((q - 1) % 8 == 0 or (q - 7) % 8 == 0) :\n            numberOfConjugates = 2\n        else:\n            numberOfConjugates = 1\n        result = ConjugatesInGeneralGroup(extraspecialNormalizerSubgroup, generatorNormSpMinusSp, numberOfConjugates)\n    return result"
+    },
+    "C7SubgroupsSymplecticGroupGeneric": {
+      "calls": [
+        "S7.2786.0"
+      ],
+      "program": "def C7SubgroupsSymplecticGroupGeneric(n,q,opts=None):\n    if IsEvenInt(q) :\n        return []\n    primeDivs = PrimePowersInt(n)\n    if Length(primeDivs) != 2 :\n        return []\n    listOfts = Filtered(DivisorsInt(primeDivs[1]), IsOddInt)\n    RemoveSet(listOfts, 1)\n    if q == 3 :\n        RemoveSet(listOfts, primeDivs[1])\n    return List(listOfts, lambda t: emit49(primeDivs[0] ** QuoInt(primeDivs[1], t), t, q))"
+    },
+    "C8SubgroupsSymplecticGroupGeneric": {
+      "calls": [
+        "S8.2797.0",
+        "S8.2797.1"
+      ],
+      "program": "def C8SubgroupsSymplecticGroupGeneric(n,q,opts=None):\n    if n == 4 and not all :\n        return []\n    return [emit50(1, n, q), emit51(-1, n, q)]"
+    },
+    "MaximalSubgroupClassRepsSymplecticGroup": {
+      "calls": [
+        "S2.3412.0",
+        "S3.3423.1"
+      ],
+      "program": "def MaximalSubgroupClassRepsSymplecticGroup(n,q,opts=None):\n    maximalSubgroups = []\n    if 1 in [1,2,3,4,5,6,7,8] :\n        Append(maximalSubgroups, C1SubgroupsSymplecticGroupGeneric(n, q, opts))\n    if 2 in [1,2,3,4,5,6,7,8] :\n        if not (n == 4 and q == 3) :\n            Append(maximalSubgroups, C2SubgroupsSymplecticGroupGeneric(n, q, opts))\n        else:\n            Add(maximalSubgroups, emit52(n, q, 2))\n    if 3 in [1,2,3,4,5,6,7,8] :\n        if not (n == 4 and q == 3) :\n            Append(maximalSubgroups, C3SubgroupsSymplecticGroupGeneric(n, q, opts))\n        else:\n            Add(maximalSubgroups, emit53(n, q, 2))\n    if 4 in [1,2,3,4,5,6,7,8] :\n        Append(maximalSubgroups, C4SubgroupsSymplecticGroupGeneric(n, q, opts))\n    if 5 in [1,2,3,4,5,6,7,8] :\n        Append(maximalSubgroups, C5SubgroupsSymplecticGroupGeneric(n, q, opts))\n    if 6 in [1,2,3,4,5,6,7,8] :\n        Append(maximalSubgroups, C6SubgroupsSymplecticGroupGeneric(n, q, opts))\n    if 7 in [1,2,3,4,5,6,7,8] :\n        Append(maximalSubgroups, C7SubgroupsSymplecticGroupGeneric(n, q, opts))\n    if 8 in [1,2,3,4,5,6,7,8] :\n        if IsEvenInt(q) :\n            Append(maximalSubgroups, C8SubgroupsSymplecticGroupGeneric(n, q, opts))\n    return maximalSubgroups"
+    },
+    "C1SubgroupsOrthogonalGroupGeneric": {
+      "calls": [
+        "O1.3592.0",
+        "O1.3608.1",
+        "O1.3611.2",
+        "O1.3622.3",
+        "O1.3627.4",
+        "O1.3632.5",
+        "O1.3635.6",
+        "O1.3642.7",
+        "O1.3656.8"
+      ],
+      "program": "def C1SubgroupsOrthogonalGroupGeneric(epsilon,n,q,opts=None):\n    result = []\n    m = QuoInt(n, 2)\n    for k in Range(1,m) :\n        if (epsilon == 1 and k == m - 1) or (epsilon == -1 and k == m) :\n            continue\n        G = emit54(epsilon, n, q, k)\n        if epsilon == 1 and k == m and all :\n            Append(result, ConjugateSubgroupOmega(epsilon, n, q, G, 2))\n        else:\n            Add(result, G)\n    if epsilon == 0 :\n        for i in 2 * Range(1,m) :\n            if (i > 2 or q >= 5) and (n > 3 or q > 11) :\n                Add(result, emit55(epsilon, n, q, 1, n - i))\n            if (i > 2 or q >= 5 or n != 5) and (n > 3 or not q in [7, 9]) :\n                Add(result, emit56(epsilon, n, q, -1, n - i))\n    else:\n        for i in Range(1,m) :\n            if IsEvenInt(i) :\n                if epsilon == 1 :\n                    if i < m :\n                        if i > 2 or q > 3 :\n                            Add(result, emit57(epsilon, n, q, 1, i))\n                        if n != 8 or i > 2 or all :\n                            Add(result, emit58(epsilon, n, q, -1, i))\n                else:\n                    if (i > 2 or q > 3) and not (n == 4 and q == 2) :\n                        Add(result, emit59(epsilon, n, q, 1, i))\n                    if i < m and (n != 6 or q != 2) :\n                        Add(result, emit60(epsilon, n, q, -1, i))\n            else:\n                if i < m and IsOddInt(q) :\n                    G = emit61(epsilon, n, q, 0, i)\n                    if all :\n                        Append(result, ConjugatesBySubsetsOfGenerators(G, [NormGOMinusGO(epsilon, n, q)]))\n                    else:\n                        Add(result, G)\n    if IsEvenInt(q) :\n        Add(result, emit62(epsilon, n, q))\n    return result"
+    },
+    "C2SubgroupsOrthogonalGroupGeneric": {
+      "calls": [
+        "O2.3687.0",
+        "O2.3690.1",
+        "O2.3706.2",
+        "O2.3724.3",
+        "O2.3740.4",
+        "O2.3752.5"
+      ],
+      "program": "def C2SubgroupsOrthogonalGroupGeneric(epsilon,n,q,opts=None):\n    result = []\n    factorisation = PrimePowersInt(q)\n    p = factorisation[0]\n    e = factorisation[1]\n    squareDiscriminant = epsilon == (-1) ** QuoInt((q - 1) * n, 4)\n    listOfms = Difference(DivisorsInt(n), [n])\n    for m in listOfms :\n        t = QuoInt(n, m)\n        if IsEvenInt(m) :\n            if epsilon == 1 and (m != 2 or q > 5) and (m != 4 or q != 2) :\n                Add(result, emit63(epsilon, n, q, 1, t))\n            if (-1) ** t == epsilon and (m != 2 or q != 3) :\n                Add(result, emit64(epsilon, n, q, -1, t))\n        else:\n            if IsEvenInt(q) :\n                continue\n            if m == 1 and (e != 1 or n == 3 and p % 5 in [1, 4] and p % 8 in [3, 5]) :\n                continue\n            if q == 3 and m == 3 :\n                continue\n            if m == 1 and n == 8 and q % 8 in [3, 5] :\n                continue\n            if IsEvenInt(t) :\n                if squareDiscriminant :\n                    G = emit65(epsilon, n, q, 0, t)\n                    if not all :\n                        Add(result, G)\n                    elif m == 1 and q % 8 in [1, 7] :\n                        Append(result, ConjugatesBySubsetsOfGenerators(G, [SOMinusOmega(epsilon, n, q), NormGOMinusGO(epsilon, n, q)]))\n                    else:\n                        Append(result, ConjugatesBySubsetsOfGenerators(G, [NormGOMinusGO(epsilon, n, q)]))\n            else:\n                G = emit66(epsilon, n, q, 0, t)\n                if all and m == 1 and q % 8 in [1, 7] :\n                    Append(result, ConjugateSubgroupOmega(epsilon, n, q, G, 2))\n                else:\n                    Add(result, G)\n    if IsEvenInt(n) :\n        if epsilon == 1 and n % 4 == 0 and (n != 8 or q > 3) :\n            G = emit67(n, q)\n            if all :\n                Append(result, ConjugateSubgroupOmega(epsilon, n, q, G, 2))\n            else:\n                Add(result, G)\n        if not squareDiscriminant and IsOddInt(q * QuoInt(n, 2)) :\n            Add(result, emit68(epsilon, n, q))\n    return result"
+    },
+    "C3SubgroupsOrthogonalGroupGeneric": {
+      "calls": [
+        "O3.3789.0",
+        "O3.3798.1",
+        "O3.3805.2",
+        "O3.3818.3"
+      ],
+      "program": "def C3SubgroupsOrthogonalGroupGeneric(epsilon,n,q,opts=None):\n    result = []\n    primeDivisorsOfn = PrimeDivisors(n)\n    for s in primeDivisorsOfn :\n        if not n / s > 2 and (n != 4 or epsilon != -1 or q == 3) :\n            continue\n        if s == 2 :\n            if not n % 4 == 0 or not all and n == 8 and epsilon == 1 :\n                continue\n            else:\n                orthogonalTypeSubgroup = emit69(epsilon, epsilon, n, q)\n                if all and epsilon == 1 :\n                    Append(result, ConjugateSubgroupOmega(epsilon, n, q, orthogonalTypeSubgroup, 2))\n                else:\n                    Add(result, orthogonalTypeSubgroup)\n        else:\n            orthogonalTypeSubgroup = emit70(epsilon, n, q, s)\n            Add(result, orthogonalTypeSubgroup)\n    if n % 4 == 2 and IsOddInt(q) :\n        orthogonalTypeSubgroup = emit71(epsilon, 0, n, q)\n        if q % 4 == 2 + epsilon or not all :\n            Add(result, orthogonalTypeSubgroup)\n        else:\n            Append(result, ConjugateSubgroupOmega(epsilon, n, q, orthogonalTypeSubgroup, 2))\n    if (n % 4 == 2 and epsilon == -1) or (n % 4 == 0 and epsilon == 1 and (all or n != 8)) :\n        unitaryTypeSubgroup = emit72(n, q)\n        if all and epsilon == 1 :\n            Append(result, ConjugateSubgroupOmega(epsilon, n, q, unitaryTypeSubgroup, 2))\n        else:\n            Add(result, unitaryTypeSubgroup)\n    return result"
+    },
+    "C4SubgroupsOrthogonalGroupGeneric": {
+      "calls": [
+        "O4.3852.0",
+        "O4.3871.1",
+        "O4.3878.2",
+        "O4.3883.3",
+        "O4.3890.4",
+        "O4.3897.5",
+        "O4.3919.6",
+        "O4.3937.7"
+      ],
+      "program": "def C4SubgroupsOrthogonalGroupGeneric(epsilon,n,q,opts=None):\n    result = []\n    listOfn1s = Filtered(DivisorsInt(n), lambda n1: n1 <= QuoInt(n, n1))\n    RemoveSet(listOfn1s, 1)\n    for n1 in listOfn1s :\n        n2 = QuoInt(n, n1)\n        if epsilon == 1 and IsEvenInt(n1) and IsEvenInt(n2) and n1 < n2 :\n            if q == 2 and n1 == 2 :\n                continue\n            if n1 == 2 and n2 == 4 and (not all or IsEvenInt(q)) :\n                continue\n            G = emit73(n1, n2, q)\n            if not all :\n                Add(result, G)\n            elif IsOddInt(q) and n % 8 == 0 :\n                Append(result, ConjugateSubgroupOmega(epsilon, n, q, G, 4))\n            else:\n                Append(result, ConjugateSubgroupOmega(epsilon, n, q, G, 2))\n        if IsEvenInt(q) or n1 <= 2 :\n            continue\n        if IsOddInt(n1) and IsOddInt(n2) and n1 < n2 :\n            if n1 == 3 and q == 3 :\n                continue\n            Add(result, emit74(0, 0, 0, n1, n2, q))\n        elif IsOddInt(n1) and IsEvenInt(n2) :\n            if n1 == 3 and q == 3 :\n                continue\n            if n2 == 4 and epsilon == 1 :\n                continue\n            Add(result, emit75(epsilon, epsilon, 0, n2, n1, q))\n        elif IsEvenInt(n1) and IsOddInt(n2) :\n            if n1 == 4 and epsilon == 1 :\n                continue\n            Add(result, emit76(epsilon, epsilon, 0, n1, n2, q))\n        elif epsilon == 1 :\n            if n1 < n2 :\n                G = emit77(1, -1, -1, n1, n2, q)\n                if all :\n                    Append(result, ConjugateSubgroupOmega(1, n, q, G, 2))\n                else:\n                    Add(result, G)\n                G = emit78(1, 1, 1, n1, n2, q)\n                if q % 4 == 3 and (n1 % 4 == 2 or n2 % 4 == 2) or n % 8 == 4 :\n                    if n1 > 4 :\n                        if all :\n                            Append(result, ConjugateSubgroupOmega(1, n, q, G, 2))\n                        else:\n                            Add(result, G)\n                else:\n                    if all :\n                        Append(result, ConjugateSubgroupOmega(1, n, q, G, 4))\n                    else:\n                        Add(result, G)\n            G = emit79(epsilon, 1, -1, n1, n2, q)\n            if q % 4 == 3 and n1 % 4 == 0 and n2 % 4 == 2 :\n                if all :\n                    Append(result, ConjugateSubgroupOmega(1, n, q, G, 4))\n                else:\n                    Add(result, G)\n            else:\n                if n1 > 4 :\n                    if all :\n                        Append(result, ConjugateSubgroupOmega(1, n, q, G, 2))\n                    else:\n                        Add(result, G)\n            if n1 < n2 :\n                G = emit80(epsilon, 1, -1, n2, n1, q)\n                if not all :\n                    Add(result, G)\n                elif q % 4 == 3 and n2 % 4 == 0 and n1 % 4 == 2 :\n                    Append(result, ConjugateSubgroupOmega(1, n, q, G, 4))\n                else:\n                    Append(result, ConjugateSubgroupOmega(1, n, q, G, 2))\n    return result"
+    },
+    "C5SubgroupsOrthogonalGroupGeneric": {
+      "calls": [
+        "O5.3980.0",
+        "O5.4008.1",
+        "O5.4010.2",
+        "O5.4022.3"
+      ],
+      "program": "def C5SubgroupsOrthogonalGroupGeneric(epsilon,n,q,opts=None):\n    factorisationOfq = PrimePowersInt(q)\n    p = factorisationOfq[0]\n    e = factorisationOfq[1]\n    listOfrs = PrimeDivisors(e)\n    result = []\n    def C5Conjugators(numberOfConjugates) :\n        if numberOfConjugates == 1 :\n            return []\n        elif numberOfConjugates == 2 :\n            return [NormGOMinusGO(epsilon, n, q)]\n        return [SOMinusOmega(epsilon, n, q), NormGOMinusGO(epsilon, n, q)]\n    if epsilon == 0 :\n        if 2 in listOfrs :\n            G = emit81(0, n, p, e, QuoInt(e, 2), 0)\n            if all :\n                Append(result, ConjugateSubgroupOmega(epsilon, n, q, G, 2))\n            else:\n                Add(result, G)\n            listOfrs = Difference(listOfrs, [2])\n    else:\n        if 2 in listOfrs :\n            if epsilon == 1 :\n                if not all or IsEvenInt(q) :\n                    numberOfConjugatesPlus = 1\n                    numberOfConjugatesMinus = 1\n                elif n % 4 == 2 and p ** QuoInt(e, 2) % 4 == 1 :\n                    numberOfConjugatesPlus = 2\n                    numberOfConjugatesMinus = 4\n                else:\n                    numberOfConjugatesPlus = 4\n                    numberOfConjugatesMinus = 2\n                G = emit82(1, n, p, e, QuoInt(e, 2), 1)\n                Append(result, ConjugatesBySubsetsOfGenerators(G, C5Conjugators(numberOfConjugatesPlus)))\n                G = emit83(1, n, p, e, QuoInt(e, 2), -1)\n                Append(result, ConjugatesBySubsetsOfGenerators(G, C5Conjugators(numberOfConjugatesMinus)))\n            listOfrs = Difference(listOfrs, [2])\n    for r in listOfrs :\n        Add(result, emit84(epsilon, n, p, e, QuoInt(e, r), epsilon))\n    return result"
+    },
+    "C6SubgroupsOrthogonalGroupGeneric": {
+      "calls": [
+        "O6.4056.0"
+      ],
+      "program": "def C6SubgroupsOrthogonalGroupGeneric(epsilon,n,q,opts=None):\n    if IsEvenInt(q) :\n        return []\n    if not IsPrimePowerInt(n) :\n        return []\n    result = []\n    factorisationOfq = PrimePowersInt(q)\n    p = factorisationOfq[0]\n    e = factorisationOfq[1]\n    factorisationOfn = PrimePowersInt(n)\n    r = factorisationOfn[0]\n    m = factorisationOfn[1]\n    if epsilon == 1 and r == 2 and e == 1 :\n        if n == 8 and q % 8 in [3, 5] :\n            return result\n        extraspecialNormalizerSubgroup = emit85(m, q)\n        if not all :\n            numberOfConjugates = 1\n        elif (q - 1) % 8 == 0 or (q - 7) % 8 == 0 :\n            numberOfConjugates = 8\n        else:\n            numberOfConjugates = 4\n        result = ConjugateSubgroupOmega(epsilon, n, q, extraspecialNormalizerSubgroup, numberOfConjugates)\n    return result"
+    },
+    "C7SubgroupsOrthogonalGroupGeneric": {
+      "calls": [
+        "O7.4100.0",
+        "O7.4123.1",
+        "O7.4141.2",
+        "O7.4167.3"
+      ],
+      "program": "def C7SubgroupsOrthogonalGroupGeneric(epsilon,n,q,opts=None):\n    primeDivs = PrimePowersInt(n)\n    if Length(primeDivs) != 2 :\n        return []\n    result = []\n    listOfts = DivisorsInt(primeDivs[1])\n    listOfts = Difference(listOfts, [1])\n    if IsOddInt(n) :\n        if q == 3 and primeDivs[0] == 3 :\n            RemoveSet(listOfts, primeDivs[1])\n        for t in listOfts :\n            m = primeDivs[0] ** QuoInt(primeDivs[1], t)\n            Add(result, emit86(m, t, q))\n    elif epsilon == 1 :\n        for t in listOfts :\n            if IsEvenInt(q) :\n                break\n            m = primeDivs[0] ** QuoInt(primeDivs[1], t)\n            if m >= 6 :\n                if t == 2 and m % 4 == 2 or not all :\n                    numberOfConjugates = 1\n                elif t == 3 and m % 4 == 2 and q % 4 == 3 :\n                    numberOfConjugates = 2\n                else:\n                    numberOfConjugates = 4\n                G = emit87(1, m, t, q)\n                Append(result, ConjugateSubgroupOmega(1, n, q, G, numberOfConjugates))\n            if m >= 4 :\n                if t == 2 and m % 4 == 2 or not all :\n                    numberOfConjugates = 1\n                elif t == 2 and m % 4 == 0 :\n                    numberOfConjugates = 2\n                elif t == 3 and m % 4 == 2 and q % 4 == 1 :\n                    numberOfConjugates = 2\n                else:\n                    numberOfConjugates = 4\n                G = emit88(-1, m, t, q)\n                Append(result, ConjugateSubgroupOmega(1, n, q, G, numberOfConjugates))\n        if q in [2, 3] and primeDivs[0] == 2 :\n            RemoveSet(listOfts, primeDivs[1])\n        gcd = Gcd(2, q - 1)\n        for t in listOfts :\n            m = primeDivs[0] ** QuoInt(primeDivs[1], t)\n            if IsEvenInt(q * t) and IsEvenInt(m) and (IsOddInt(q) or m > 4) :\n                if t == 2 and m % 4 == 2 or not all :\n                    numberOfConjugates = 1\n                else:\n                    numberOfConjugates = 2 * gcd\n                G = emit89(m, t, q)\n                Append(result, ConjugateSubgroupOmega(1, n, q, G, numberOfConjugates))\n    return result"
+    },
+    "MaximalSubgroupClassRepsOrthogonalGroup": {
+      "calls": [],
+      "program": "def MaximalSubgroupClassRepsOrthogonalGroup(epsilon,n,q,opts=None):\n    maximalSubgroups = []\n    if 1 in [1,2,3,4,5,6,7,8] :\n        Append(maximalSubgroups, C1SubgroupsOrthogonalGroupGeneric(epsilon, n, q, opts))\n    if 2 in [1,2,3,4,5,6,7,8] :\n        Append(maximalSubgroups, C2SubgroupsOrthogonalGroupGeneric(epsilon, n, q, opts))\n    if 3 in [1,2,3,4,5,6,7,8] :\n        Append(maximalSubgroups, C3SubgroupsOrthogonalGroupGeneric(epsilon, n, q, opts))\n    if 4 in [1,2,3,4,5,6,7,8] :\n        Append(maximalSubgroups, C4SubgroupsOrthogonalGroupGeneric(epsilon, n, q, opts))\n    if 5 in [1,2,3,4,5,6,7,8] :\n        Append(maximalSubgroups, C5SubgroupsOrthogonalGroupGeneric(epsilon, n, q, opts))\n    if 6 in [1,2,3,4,5,6,7,8] :\n        Append(maximalSubgroups, C6SubgroupsOrthogonalGroupGeneric(epsilon, n, q, opts))\n    if 7 in [1,2,3,4,5,6,7,8] :\n        Append(maximalSubgroups, C7SubgroupsOrthogonalGroupGeneric(epsilon, n, q, opts))\n    return maximalSubgroups"
+    },
+    "D4C9": {
+      "program": "def D4C9(q,p,e):\n    result = []\n    if novelties :\n        return result\n    if (e == 1 and p >= 3) :\n        S = \"2o8+2d8.g\"\n        if not special and not general and not normaliser :\n            size = 0\n        if all :\n            elementsToConjugate = [generatorSOMinusOmega, generatorNormGOMinusGO]\n        else:\n            elementsToConjugate = []\n        Append(result, ConjugatesBySubsetsOfGenerators(S, elementsToConjugate))\n    if q == 2 :\n        S = \"a9d8.g\"\n        if not special and not general and not normaliser :\n            size = 0\n        Add(result, S)\n        S = \"2a9d8.g\"\n        if not special and not general and not normaliser :\n            size = 0\n        if all :\n            Append(result, ConjugatesBySubsetsOfGenerators(S, [generatorSOMinusOmega]))\n        else:\n            Add(result, S)\n    if q == 5 :\n        S = \"a10d9.g\"\n        if not special and not general and not normaliser :\n            size = 0\n        if all :\n            elementsToConjugate = [generatorSOMinusOmega, generatorNormGOMinusGO]\n        else:\n            elementsToConjugate = []\n        Append(result, ConjugatesBySubsetsOfGenerators(S, elementsToConjugate))\n        S = \"2a10d16.g\"\n        if not special and not general and not normaliser :\n            size = 0\n        if all :\n            elementsToConjugate = [generatorSOMinusOmega, generatorGOMinusSO, generatorNormGOMinusGO]\n        else:\n            elementsToConjugate = []\n        Append(result, ConjugatesBySubsetsOfGenerators(S, elementsToConjugate))\n        S = \"2sz8d8f5.g\"\n        if normaliser :\n            S = S\n        if not special and not general and not normaliser :\n            size = 0\n        if all :\n            elementsToConjugate = [generatorSOMinusOmega, generatorGOMinusSO, generatorNormGOMinusGO]\n        else:\n            elementsToConjugate = []\n        Append(result, ConjugatesBySubsetsOfGenerators(S, elementsToConjugate))\n    if (q != 2 and p != 3) :\n        if q % 3 == 1 :\n            S = \"l3qdim8\"\n        else:\n            S = \"u3qdim8\"\n        if not special and not general and not normaliser :\n            if q % 3 == 1 :\n                size = 0\n            else:\n                size = 0\n        if all and IsOddInt(q) :\n            elementsToConjugate = [generatorSOMinusOmega, generatorNormGOMinusGO]\n        else:\n            elementsToConjugate = []\n        Append(result, ConjugatesBySubsetsOfGenerators(S, elementsToConjugate))\n    if e % 3 == 0 :\n        S = \"trial\"\n        S = S\n        if not special and not general and not normaliser :\n            size = 0\n        if all :\n            if p == 2 :\n                elementsToConjugate = [generatorSOMinusOmega]\n            else:\n                elementsToConjugate = [generatorSOMinusOmega, generatorGOMinusSO, generatorNormGOMinusGO]\n            Append(result, ConjugatesBySubsetsOfGenerators(S, elementsToConjugate))\n        else:\n            Add(result, S)\n    if normaliser and p != 2 :\n        S = \"TwoO72\"\n    else:\n        S = \"TwoO7\"\n    if normaliser and p == 2 :\n        S = S\n    if not special and not general and not normaliser :\n        if p == 2 :\n            size = 0\n        else:\n            size = 0\n    if all :\n        if p == 2 :\n            elementsToConjugate = [generatorSOMinusOmega]\n        else:\n            elementsToConjugate = [generatorSOMinusOmega, generatorGOMinusSO]\n        Append(result, ConjugatesBySubsetsOfGenerators(S, elementsToConjugate))\n    else:\n        Add(result, S)\n    if IsEvenInt(e) :\n        if normaliser and p != 2 :\n            S = \"TwoOminus82\"\n        else:\n            S = \"TwoOminus8\"\n        if normaliser and p == 2 :\n            S = S\n        if not special and not general and not normaliser :\n            if p == 2 :\n                size = 0\n            else:\n                size = 0\n        if all :\n            if p == 2 :\n                elementsToConjugate = [generatorSOMinusOmega]\n            else:\n                elementsToConjugate = [generatorSOMinusOmega, generatorGOMinusSO]\n            Append(result, ConjugatesBySubsetsOfGenerators(S, elementsToConjugate))\n        else:\n            Add(result, S)\n    return result"
+    }
+  },
+  "triality": {
+    "2": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "plane-": 1,
+      "line": 1,
+      "2-": 1,
+      "4-": 1,
+      "4+@2": 2,
+      "SU4": 2,
+      "a9d8.g": 1,
+      "2a9d8.g": 2,
+      "TwoO7": 2
+    },
+    "3": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane-": 1,
+      "3+5": 2,
+      "4+": 1,
+      "4-": 1,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "2o8+2d8.g": 4,
+      "TwoO7": 4
+    },
+    "4": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "line": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "sub+2": 1,
+      "sub-2": 1,
+      "l3qdim8": 1,
+      "TwoO7": 2,
+      "TwoOminus8": 2
+    },
+    "5": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "2o8+2d8.g": 4,
+      "a10d9.g": 4,
+      "2a10d16.g": 8,
+      "2sz8d8f5.g": 8,
+      "u3qdim8": 4,
+      "TwoO7": 4
+    },
+    "7": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "monomial": 4,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "extraspecial": 8,
+      "2o8+2d8.g": 4,
+      "l3qdim8": 4,
+      "TwoO7": 4
+    },
+    "8": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "line": 1,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "sub+3": 1,
+      "u3qdim8": 1,
+      "trial": 2,
+      "TwoO7": 2
+    },
+    "9": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "11": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "2o8+2d8.g": 4,
+      "u3qdim8": 4,
+      "TwoO7": 4
+    },
+    "13": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "2o8+2d8.g": 4,
+      "l3qdim8": 4,
+      "TwoO7": 4
+    },
+    "16": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "line": 1,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "sub+2": 1,
+      "sub-2": 1,
+      "l3qdim8": 1,
+      "TwoO7": 2,
+      "TwoOminus8": 2
+    },
+    "17": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "monomial": 4,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "extraspecial": 8,
+      "2o8+2d8.g": 4,
+      "u3qdim8": 4,
+      "TwoO7": 4
+    },
+    "19": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "2o8+2d8.g": 4,
+      "l3qdim8": 4,
+      "TwoO7": 4
+    },
+    "23": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "monomial": 4,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "extraspecial": 8,
+      "2o8+2d8.g": 4,
+      "u3qdim8": 4,
+      "TwoO7": 4
+    },
+    "25": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "l3qdim8": 4,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "27": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+3": 1,
+      "trial": 8,
+      "TwoO7": 4
+    },
+    "29": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "2o8+2d8.g": 4,
+      "u3qdim8": 4,
+      "TwoO7": 4
+    },
+    "31": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "monomial": 4,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "extraspecial": 8,
+      "2o8+2d8.g": 4,
+      "l3qdim8": 4,
+      "TwoO7": 4
+    },
+    "32": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "line": 1,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "sub+5": 1,
+      "u3qdim8": 1,
+      "TwoO7": 2
+    },
+    "37": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "2o8+2d8.g": 4,
+      "l3qdim8": 4,
+      "TwoO7": 4
+    },
+    "41": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "monomial": 4,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "extraspecial": 8,
+      "2o8+2d8.g": 4,
+      "u3qdim8": 4,
+      "TwoO7": 4
+    },
+    "49": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "l3qdim8": 4,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "64": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "line": 1,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "sub+2": 1,
+      "sub-2": 1,
+      "sub+3": 1,
+      "l3qdim8": 1,
+      "trial": 2,
+      "TwoO7": 2,
+      "TwoOminus8": 2
+    },
+    "73": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "monomial": 4,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "extraspecial": 8,
+      "2o8+2d8.g": 4,
+      "l3qdim8": 4,
+      "TwoO7": 4
+    },
+    "81": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "121": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "l3qdim8": 4,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "125": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+3": 1,
+      "u3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4
+    },
+    "128": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "line": 1,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "sub+7": 1,
+      "u3qdim8": 1,
+      "TwoO7": 2
+    },
+    "169": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "l3qdim8": 4,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "243": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+5": 1,
+      "TwoO7": 4
+    },
+    "256": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "line": 1,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "sub+2": 1,
+      "sub-2": 1,
+      "l3qdim8": 1,
+      "TwoO7": 2,
+      "TwoOminus8": 2
+    },
+    "289": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "l3qdim8": 4,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "343": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+3": 1,
+      "l3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4
+    },
+    "361": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "l3qdim8": 4,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "512": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "line": 1,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "sub+3": 1,
+      "u3qdim8": 1,
+      "trial": 2,
+      "TwoO7": 2
+    },
+    "529": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "l3qdim8": 4,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "625": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "l3qdim8": 4,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "729": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "sub+3": 1,
+      "trial": 8,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "1024": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "line": 1,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "sub+2": 1,
+      "sub-2": 1,
+      "sub+5": 1,
+      "l3qdim8": 1,
+      "TwoO7": 2,
+      "TwoOminus8": 2
+    },
+    "1331": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+3": 1,
+      "u3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4
+    },
+    "2197": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+3": 1,
+      "l3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4
+    },
+    "2401": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "l3qdim8": 4,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "3125": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+5": 1,
+      "u3qdim8": 4,
+      "TwoO7": 4
+    },
+    "4096": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "line": 1,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "sub+2": 1,
+      "sub-2": 1,
+      "sub+3": 1,
+      "l3qdim8": 1,
+      "trial": 2,
+      "TwoO7": 2,
+      "TwoOminus8": 2
+    },
+    "4913": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+3": 1,
+      "u3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4
+    },
+    "6859": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+3": 1,
+      "l3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4
+    },
+    "12167": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+3": 1,
+      "u3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4
+    },
+    "14641": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "l3qdim8": 4,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "15625": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "sub+3": 1,
+      "l3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "16807": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+5": 1,
+      "l3qdim8": 4,
+      "TwoO7": 4
+    },
+    "19683": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+3": 1,
+      "trial": 8,
+      "TwoO7": 4
+    },
+    "28561": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "l3qdim8": 4,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "32768": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "line": 1,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "sub+3": 1,
+      "sub+5": 1,
+      "u3qdim8": 1,
+      "trial": 2,
+      "TwoO7": 2
+    },
+    "59049": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "sub+5": 1,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "83521": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "l3qdim8": 4,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "117649": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "sub+3": 1,
+      "l3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "130321": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "l3qdim8": 4,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "161051": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+5": 1,
+      "u3qdim8": 4,
+      "TwoO7": 4
+    },
+    "279841": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "l3qdim8": 4,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "371293": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+5": 1,
+      "l3qdim8": 4,
+      "TwoO7": 4
+    },
+    "389017": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+3": 1,
+      "l3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4
+    },
+    "531441": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "sub+3": 1,
+      "trial": 8,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "1419857": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+5": 1,
+      "u3qdim8": 4,
+      "TwoO7": 4
+    },
+    "1771561": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "sub+3": 1,
+      "l3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "1953125": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+3": 1,
+      "u3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4
+    },
+    "2476099": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+5": 1,
+      "l3qdim8": 4,
+      "TwoO7": 4
+    },
+    "4826809": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "sub+3": 1,
+      "l3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "6436343": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+5": 1,
+      "u3qdim8": 4,
+      "TwoO7": 4
+    },
+    "9765625": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "sub+5": 1,
+      "l3qdim8": 4,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "14348907": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+3": 1,
+      "sub+5": 1,
+      "trial": 8,
+      "TwoO7": 4
+    },
+    "24137569": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "sub+3": 1,
+      "l3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "40353607": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+3": 1,
+      "l3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4
+    },
+    "47045881": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "sub+3": 1,
+      "l3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "148035889": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "sub+3": 1,
+      "l3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "244140625": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "sub+3": 1,
+      "l3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "282475249": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "sub+5": 1,
+      "l3qdim8": 4,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "1073741824": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "line": 1,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "sub+2": 1,
+      "sub-2": 1,
+      "sub+3": 1,
+      "sub+5": 1,
+      "l3qdim8": 1,
+      "trial": 2,
+      "TwoO7": 2,
+      "TwoOminus8": 2
+    },
+    "2073071593": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+5": 1,
+      "l3qdim8": 4,
+      "TwoO7": 4
+    },
+    "2357947691": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+3": 1,
+      "u3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4
+    },
+    "10604499373": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+3": 1,
+      "l3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4
+    },
+    "13841287201": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "sub+3": 1,
+      "l3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "25937424601": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "sub+5": 1,
+      "l3qdim8": 4,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "30517578125": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+3": 1,
+      "sub+5": 1,
+      "u3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4
+    },
+    "118587876497": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+3": 1,
+      "u3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4
+    },
+    "137858491849": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "sub+5": 1,
+      "l3qdim8": 4,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "322687697779": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+3": 1,
+      "l3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4
+    },
+    "1801152661463": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+3": 1,
+      "u3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4
+    },
+    "2015993900449": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "sub+5": 1,
+      "l3qdim8": 4,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "3138428376721": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "sub+3": 1,
+      "l3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "4747561509943": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+3": 1,
+      "sub+5": 1,
+      "l3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4
+    },
+    "6131066257801": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "sub+5": 1,
+      "l3qdim8": 4,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "23298085122481": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "sub+3": 1,
+      "l3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "41426511213649": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "sub+5": 1,
+      "l3qdim8": 4,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "205891132094649": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "sub+3": 1,
+      "sub+5": 1,
+      "trial": 8,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "582622237229761": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "sub+3": 1,
+      "l3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "2213314919066161": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "sub+3": 1,
+      "l3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "4177248169415651": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+3": 1,
+      "sub+5": 1,
+      "u3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4
+    },
+    "21914624432020321": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "sub+3": 1,
+      "l3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "51185893014090757": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+3": 1,
+      "sub+5": 1,
+      "l3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4
+    },
+    "2862423051509815793": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+3": 1,
+      "sub+5": 1,
+      "u3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4
+    },
+    "15181127029874798299": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+3": 1,
+      "sub+5": 1,
+      "l3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4
+    },
+    "266635235464391245607": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+3": 1,
+      "sub+5": 1,
+      "u3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4
+    },
+    "931322574615478515625": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "sub+3": 1,
+      "sub+5": 1,
+      "l3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "22539340290692258087863249": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "sub+3": 1,
+      "sub+5": 1,
+      "l3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "17449402268886407318558803753801": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "sub+3": 1,
+      "sub+5": 1,
+      "l3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "2619995643649944960380551432833049": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "sub+3": 1,
+      "sub+5": 1,
+      "l3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "8193465725814765556554001028792218849": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "sub+3": 1,
+      "sub+5": 1,
+      "l3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "230466617897195215045509519405933293401": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "sub+3": 1,
+      "sub+5": 1,
+      "l3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    },
+    "71094348791151363024389554286420996798449": {
+      "P1": 1,
+      "P2": 1,
+      "P4": 2,
+      "line": 2,
+      "plane+": 1,
+      "plane-": 1,
+      "3+5": 2,
+      "2+": 1,
+      "2-": 1,
+      "4+": 1,
+      "4-": 1,
+      "pair": 2,
+      "4+@2": 2,
+      "SU4": 2,
+      "2x4": 4,
+      "sub+2": 4,
+      "sub-2": 2,
+      "sub+3": 1,
+      "sub+5": 1,
+      "l3qdim8": 4,
+      "trial": 8,
+      "TwoO7": 4,
+      "TwoOminus8": 4
+    }
+  },
+  "bounds": {
+    "U4/odd": "2/7",
+    "U5/odd": "36/77",
+    "U6/boundary": "86/231",
+    "U6/even": "21/55",
+    "U6/ext3": "21/55",
+    "U7/odd": "52/165",
+    "U8/odd": "52/165",
+    "U9/odd": "1318/3135",
+    "U9/ext3": "211/495",
+    "U10/boundary": "1204/3135",
+    "U10/even": "299/855",
+    "U10/ext5": "2948/5985",
+    "U11/odd": "2134/6555",
+    "U12/odd": "2134/6555",
+    "U12/ext3": "4808/11385",
+    "U13/odd": "23576/58995",
+    "U14/boundary": "157166/412965",
+    "U14/even": "52645/153387",
+    "U14/ext7": "919955/1687257",
+    "U15/odd": "121000/365769",
+    "U15/ext3": "14677/34155",
+    "U15/ext5": "399569/766935",
+    "U16/odd": "121000/365769",
+    "U4.5/C6": "2/7",
+    "U9.2/C6": "52/165",
+    "S5/long": "239/693",
+    "S5/2/blocks": "917/3069",
+    "S5/2/pair": "31/99",
+    "S5/2/ext5": "398/1071",
+    "S5/odd/ext5": "2/7",
+    "S6/long": "359/1287",
+    "S6/2/ext3": "1770/5797",
+    "S6/odd/ext3": "29/99",
+    "S6/Sp@2": "98/297",
+    "S7/long": "2224/6435",
+    "S7/2/ext7": "537142466/763030125",
+    "S7/odd/ext7": "21/55",
+    "S8/long": "10696/36465",
+    "S8/Sp@2": "52/165",
+    "S9/long": "239689/692835",
+    "S9/2/ext3": "2019587346/4461653383",
+    "S10/long": "44481/146965",
+    "S10/2/ext5": "108543542810396/197463449819961",
+    "S10/Sp@2": "21193/75240",
+    "S11/long": "1170028/3380195",
+    "S11/2/ext11": "2990562136282406666523356962/3377482671330259697166609375",
+    "S12/long": "402008/1300075",
+    "S12/2/ext3": "30469249900512/76649504603111",
+    "S12/Sp@2": "68018161/218045520",
+    "S13/long": "12154291/35102025",
+    "S13/2/ext13": "52156366076494055753520910413329233477706/56721827083075385449609952727711334453125",
+    "S14/long": "319712549/1017958725",
+    "S14/2/ext7": "1148439526273336241322695131490897069/1435765955830631022585974552361229005",
+    "S14/Sp@2": "14438477/43609104",
+    "S15/long": "10929047744/31556720475",
+    "S15/2/ext3": "823345590267943717841440/1996767526019695084343621",
+    "S15/2/ext5": "164900539490357434541377231904379082049/218010827117259418091137017716813130551",
+    "S16/long": "6489375152/20419054425",
+    "S16/Sp@2": "3585586421581/10544681347200",
+    "S17/long": "7072776707/20419054425",
+    "S17/2/ext17": "593701801544325873299434076393989587516008823571888778048511999482098/631749849406223546086631103224738101002422815235233169354044634765625",
+    "S18/long": "12755177411/39763421775",
+    "S18/2/ext3": "44838179960765900242241590881047300594/94086635992629236922603625403288758807",
+    "S18/Sp@2": "22479129420661/63268088083200",
+    "S8/C6": "2298133/8168160",
+    "S/C8/2": "363829/1296000",
+    "S/C8/4+": "329/900",
+    "S3/L": "17/35",
+    "S3/o2": "2/7",
+    "S3/u2": "12/35",
+    "S3/gl2": "12/35",
+    "B3/L": "17/35",
+    "B3/gl2": "12/35",
+    "S4/L": "48/119",
+    "S4/o2": "2/7",
+    "S4/u2": "977/2380",
+    "S4/gl2": "977/2380",
+    "B4/L": "48/119",
+    "B4/gl2": "977/2380",
+    "B4/odd3": "25/68",
+    "+4/L": "2/7",
+    "+4/o2": "2/7",
+    "-4/L": "62/119",
+    "-4/o2": "2/7",
+    "-4/u2": "45/119",
+    "-4/gl2": "45/119",
+    "B5/L": "766/1309",
+    "B5/gl2": "460/1309",
+    "+5/L": "579/1309",
+    "+5/o2": "302/693",
+    "+5/u2": "579/1309",
+    "+5/gl2": "341/1020",
+    "+5/odd5": "398/1071",
+    "-5/L": "579/1309",
+    "-5/o2": "302/693",
+    "-5/u2": "841/2380",
+    "-5/gl2": "691/1683",
+    "-5/odd5": "398/1071",
+    "B6/L": "915/2431",
+    "B6/gl2": "694/2431",
+    "+6/L": "56/187",
+    "+6/o2": "730/2079",
+    "+6/u2": "4243/11220",
+    "+6/gl2": "36691/100980",
+    "+6/odd3": "56/187",
+    "-6/L": "1102/2431",
+    "-6/o2": "40/99",
+    "-6/u2": "881/2431",
+    "-6/gl2": "881/2431",
+    "-6/odd3": "56/187",
+    "B7/L": "36259/70499",
+    "B7/gl2": "24988/70499",
+    "B7/odd3": "2372/5423",
+    "B7/odd5": "2131/6409",
+    "+7/L": "36259/70499",
+    "+7/o2": "102/319",
+    "+7/u2": "29850/70499",
+    "+7/gl2": "694/2431",
+    "+7/odd7": "915/2431",
+    "-7/L": "36259/70499",
+    "-7/o2": "102/319",
+    "-7/u2": "694/2431",
+    "-7/gl2": "29850/70499",
+    "-7/odd7": "915/2431",
+    "B8/L": "32112/70499",
+    "B8/gl2": "20841/70499",
+    "+8/L": "1645/4147",
+    "+8/o2": "102/319",
+    "+8/u2": "213235949/473753280",
+    "+8/gl2": "266737699/609111360",
+    "-8/L": "36259/70499",
+    "-8/o2": "102/319",
+    "-8/u2": "24988/70499",
+    "-8/gl2": "24988/70499",
+    "B9/L": "751126/1339481",
+    "B9/gl2": "466478/1339481",
+    "+9/L": "751126/1339481",
+    "+9/o2": "2576/6061",
+    "+9/u2": "536977/1339481",
+    "+9/gl2": "20841/70499",
+    "+9/odd3": "2053/5423",
+    "-9/L": "751126/1339481",
+    "-9/o2": "2576/6061",
+    "-9/u2": "20841/70499",
+    "-9/gl2": "536977/1339481",
+    "-9/odd3": "2053/5423",
+    "B10/L": "2135446/4992611",
+    "B10/gl2": "1528359/4992611",
+    "B10/odd3": "82756478699/125223577600",
+    "B10/odd7": "49890/172159",
+    "+10/L": "46144/121771",
+    "+10/o2": "8511046/17182935",
+    "+10/u2": "27024515431/54007873920",
+    "+10/gl2": "34168603873/69438695040",
+    "+10/odd5": "46144/121771",
+    "-10/L": "2378988/4992611",
+    "-10/o2": "19474102/37802457",
+    "-10/u2": "1771901/4992611",
+    "-10/gl2": "1771901/4992611",
+    "-10/odd5": "46144/121771",
+    "B11/L": "59100480/114830053",
+    "B11/gl2": "40144868/114830053",
+    "+11/L": "59100480/114830053",
+    "+11/o2": "4184/12673",
+    "+11/u2": "45137479/114830053",
+    "+11/gl2": "1528359/4992611",
+    "+11/odd11": "2135446/4992611",
+    "-11/L": "59100480/114830053",
+    "-11/o2": "4184/12673",
+    "-11/u2": "1528359/4992611",
+    "-11/gl2": "45137479/114830053",
+    "-11/odd11": "2135446/4992611",
+    "B12/L": "308770022/644814913",
+    "B12/gl2": "202326970/644814913",
+    "B12/odd5": "6763796/15727193",
+    "+12/L": "3866723/8833081",
+    "+12/o2": "4184/12673",
+    "+12/u2": "678687468881050171/1246752326608588800",
+    "+12/gl2": "859518902047397077/1602967277068185600",
+    "+12/odd3": "154575/464899",
+    "-12/L": "335269265/644814913",
+    "-12/o2": "4184/12673",
+    "-12/u2": "228826213/644814913",
+    "-12/gl2": "228826213/644814913",
+    "-12/odd3": "154575/464899",
+    "B13/L": "18944070818/34175190389",
+    "B13/gl2": "12012959236/34175190389",
+    "B13/odd3": "10052071/24639647",
+    "+13/L": "18944070818/34175190389",
+    "+13/o2": "272444/671669",
+    "+13/u2": "13302589062/34175190389",
+    "+13/gl2": "202326970/644814913",
+    "+13/odd13": "308770022/644814913",
+    "-13/L": "18944070818/34175190389",
+    "-13/o2": "272444/671669",
+    "-13/u2": "202326970/644814913",
+    "-13/gl2": "13302589062/34175190389",
+    "-13/odd13": "308770022/644814913",
+    "B14/L": "15408706295/34175190389",
+    "B14/gl2": "10834504395/34175190389",
+    "+14/L": "490698326/1178454841",
+    "+14/o2": "4839219276173/8294615114940",
+    "+14/u2": "332967226/1178454841",
+    "+14/gl2": "332967226/1178454841",
+    "+14/odd7": "490698326/1178454841",
+    "-14/L": "16587161136/34175190389",
+    "-14/o2": "142788969387817/240543838333260",
+    "-14/u2": "12012959236/34175190389",
+    "-14/gl2": "12012959236/34175190389",
+    "-14/odd7": "490698326/1178454841",
+    "B15/L": "546020275923/1059430902059",
+    "B15/gl2": "370044826634/1059430902059",
+    "+15/L": "546020275923/1059430902059",
+    "+15/o2": "238522/717991",
+    "+15/u2": "404220017023/1059430902059",
+    "+15/gl2": "10834504395/34175190389",
+    "+15/odd3": "7503142/24639647",
+    "+15/odd5": "335161557/833541229",
+    "-15/L": "546020275923/1059430902059",
+    "-15/o2": "238522/717991",
+    "-15/u2": "10834504395/34175190389",
+    "-15/gl2": "404220017023/1059430902059",
+    "-15/odd3": "7503142/24639647",
+    "-15/odd5": "335161557/833541229",
+    "B16/L": "2946898316617/6044988088219",
+    "B16/gl2": "1942803105968/6044988088219",
+    "B16/odd3": "38890164/140590927",
+    "B16/odd11": "105271616457/262825569053",
+    "+16/L": "28452988888/62319464827",
+    "+16/o2": "238522/717991",
+    "+16/u2": "18101491871/62319464827",
+    "+16/gl2": "18101491871/62319464827",
+    "-16/L": "3133856711098/6044988088219",
+    "-16/o2": "238522/717991",
+    "-16/u2": "2129761500449/6044988088219",
+    "-16/gl2": "2129761500449/6044988088219",
+    "B17/L": "339800455140865/622633773086557",
+    "B17/gl2": "218243684179361/622633773086557",
+    "B17/odd5": "211847486327/489877083467",
+    "B17/odd7": "10976907759808/21470130106433",
+    "+17/L": "339800455140865/622633773086557",
+    "+17/o2": "28875712/73953073",
+    "+17/u2": "236378648444018/622633773086557",
+    "+17/gl2": "1942803105968/6044988088219",
+    "+17/odd17": "2946898316617/6044988088219",
+    "-17/L": "339800455140865/622633773086557",
+    "-17/o2": "28875712/73953073",
+    "-17/u2": "1942803105968/6044988088219",
+    "-17/gl2": "236378648444018/622633773086557",
+    "-17/odd17": "2946898316617/6044988088219",
+    "B18/L": "566855574637860/1212497347589611",
+    "B18/gl2": "393955407375437/1212497347589611",
+    "+18/L": "14434739893361/32770198583503",
+    "+18/o2": "1110062/3892267",
+    "+18/u2": "9761762399782/32770198583503",
+    "+18/gl2": "9761762399782/32770198583503",
+    "+18/odd3": "4849232454/14480865481",
+    "-18/L": "599625773221363/1212497347589611",
+    "-18/o2": "1110062/3892267",
+    "-18/u2": "426725605958940/1212497347589611",
+    "-18/gl2": "426725605958940/1212497347589611",
+    "-18/odd3": "4849232454/14480865481",
+    "B19/L": "120394388231727370/231586993389615701",
+    "B19/gl2": "81307969546656522/231586993389615701",
+    "B19/odd3": "1071012053524/2765845306871",
+    "B19/odd13": "1941813671314734/4369565913011617",
+    "+19/L": "120394388231727370/231586993389615701",
+    "+19/o2": "250944512/743422997",
+    "+19/u2": "87370456284604577/231586993389615701",
+    "+19/gl2": "393955407375437/1212497347589611",
+    "+19/odd19": "566855574637860/1212497347589611",
+    "-19/L": "120394388231727370/231586993389615701",
+    "-19/o2": "250944512/743422997",
+    "-19/u2": "393955407375437/1212497347589611",
+    "-19/gl2": "87370456284604577/231586993389615701",
+    "-19/odd19": "566855574637860/1212497347589611",
+    "+18/C7/O+6^2": "14434739893361/32770198583503",
+    "+18/C7/O-6^2": "14434739893361/32770198583503",
+    "+18/C7/Sp6^2": "14434739893361/32770198583503",
+    "D4/quadratic": "230/819",
+    "D4/trial": "27/91"
+  }
+}
