@@ -1,6 +1,7 @@
 # Kourovka Notebook Problem 21.28 (T. C. Burness & M. Fusari)
 
 - **Author:** Bohao Xue (Zhejiang University)
+- **Zenodo Preprint DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25688724.svg)](https://doi.org/10.5281/zenodo.25688724) ([https://zenodo.org/records/25688724](https://zenodo.org/records/25688724))
 - **PDF Preprint & arXiv Source:** [`preprint/kourovka_21_28_preprint.pdf`](preprint/kourovka_21_28_preprint.pdf) | [`preprint/kourovka_21_28_arxiv_src.tar.gz`](preprint/kourovka_21_28_arxiv_src.tar.gz)
 
 ## Problem Statement
