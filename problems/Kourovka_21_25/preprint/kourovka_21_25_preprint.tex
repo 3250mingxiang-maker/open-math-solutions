@@ -73,7 +73,7 @@ The structural appendix (\hyperref[app:reductive]{Appendix~L}) supplies the conv
 
 \begin{center}
 \footnotesize
-\begin{longtable}{p{0.31\textwidth}p{0.52\textwidth}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}}
 \toprule
 \textbf{Family} & \textbf{Deduction} \\
 \midrule
@@ -120,7 +120,7 @@ There are 174 dimension and family rows for the explicit inequalities below dime
 
 \begin{center}
 \footnotesize
-\begin{longtable}{p{0.49\textwidth}rrr}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.49\textwidth}rrr}
 \toprule
 \textbf{Distinct stored witness cases} & \textbf{Models} & \textbf{Unordered pairs} & \textbf{Equal primes} \\
 \midrule
@@ -162,7 +162,7 @@ is prime to \(p\).
 The point is to separate the Steinberg twists from \emph{all} other summands in the class multiplication formula. We first give the numerical inequality that makes this possible.
 
 
-\subsubsection{1.1. Distributing multiplicities}
+\subsubsection{Distributing multiplicities}
 
 For a list \(m\) put \(B(m)=\sum_i\binom{m_i}{2}\), and use the same notation for all entries of a matrix. Let \(w\) be a nonnegative integer matrix of total sum \(n\), with row sums \(m_i\le n/2\) and positive column sums \(c_j\). Then
 \[
@@ -178,7 +178,7 @@ For a single column \(u\), let \(v=m-u\), with sums \(a,b\) respectively. We nee
 The case of a heavy entry in \(v\) is symmetric. Otherwise \(2u_i\le a\) and \(2v_i\le b\) everywhere. Summing \(2u_iv_i\le av_i\) proves the result. When \(ab>0\), equality in this and the symmetric estimate forces identical supports of size two, with both vectors split equally. Sum over columns and divide by two to get (1). This is \texttt{SylowTransport.transport}.
 
 
-\subsubsection{1.2. Character input and the valuation bound}
+\subsubsection{Character input and the valuation bound}
 
 Fix a valuation \(v\) above \(p\) on an algebraic closure of the rationals, normalized by \(v(q)=1\), with \(v(0)=+\infty\). We record the character-theory steps in detail to specify the signs and the scope of the induction used below. For the parametrization, tori, centralizers and formulas see \href{https://arxiv.org/pdf/2509.02725}{Lewis and Vinroot, \S\S1.8--1.10, equation (1.6) and Proposition 1.9}. Signs of modulus one can be discarded in the valuation estimates.
 
@@ -215,7 +215,7 @@ Use these individual copies as columns of \(w\), with rows indexed by the eigenv
 When \(c\) has at least two columns and \(h\) has at least three distinct eigenvalues under the cap, the inequality is strict. Indeed (1) is strict if \(c'\) has at least two columns. If it has only one, then \(B(c')>B(c)\). A finite sum preserves this strict lower bound, including when it vanishes.
 
 
-\subsubsection{1.3. Class multiplication}
+\subsubsection{Class multiplication}
 
 The number in the lemma is
 \[
@@ -259,12 +259,12 @@ Both & 5, 6, 7 & \(q=2\) \\
 Here and below, the Singer overgroup results are \href{https://www.cambridge.org/core/journals/forum-of-mathematics-sigma/article/on-derangements-in-simple-permutation-groups/789C0F1DA9E6D0C08D9C930CFA5771AD}{On derangements in simple permutation groups, \S5, (5.6)--(5.7)}, using Bereczky and Breuer--Guralnick--Kantor.
 
 
-\subsubsection{2.1. Dimension two}
+\subsubsection{Dimension two}
 
 For \(\mathrm{PSL}_2(q)\) use a nonsplit torus of order \(l=(q+1)/\gcd(2,q-1)\). Only its dihedral normalizer is maximal over a generator. Choose classes of elements of orders \(r,s\). These are regular semisimple, and each class meets the torus at most twice, since the eigenvalue ratio determines a conjugate up to inversion in that torus. Thus at most four products inside the torus need avoidance. There are more than four generators since \(l>12\) and the integers with \(\varphi(l)\le4\) are \(1,2,3,4,5,6,8,10,12\). Choose a generator avoiding them. By \href{https://arxiv.org/pdf/1009.6183}{Gow's product theorem, as recalled by Guralnick and Malle, \S1}, it is a product from the two classes. Both factors have odd order, so in the dihedral normalizer both would lie in the torus. Hence these factors generate. The abstract implication for the two intersections and the overgroup condition is also proved in \texttt{Referee.torusAvoidance} in \texttt{AuditCore.lean}.
 
 
-\subsubsection{2.2. Choosing the classes in dimension at least three}
+\subsubsection{Choosing the classes in dimension at least three}
 
 Put \(Q=\epsilon q\). For \(r\) set \(e_r=\operatorname{ord}_r(Q)\le n\), by the group order. Choose a primitive \(r\)-th root \(\alpha\). Semisimple classes in \(D\) are described by multisets stable under the \(Q\)-power map. A single orbit of length \(e_r\) occurs on a nondegenerate block in the unitary case. This also follows from the torus of type \((e_r)\) and the semisimple parametrization in \href{https://arxiv.org/pdf/2509.02725}{Lewis and Vinroot, \S1}.
 
@@ -276,7 +276,7 @@ Put \(Q=\epsilon q\). For \(r\) set \(e_r=\operatorname{ord}_r(Q)\le n\), by the
 This gives \(x\in S\) of order \(r\), and similarly \(y\) of order \(s\). Both have at least three distinct eigenvalues and satisfy the cap. We give separate choices for two cases below.
 
 
-\subsubsection{2.3. Even unitary dimension}
+\subsubsection{Even unitary dimension}
 
 Here \(n\ge4\) is even. On a nondegenerate \((n-1)\)-space take a generator of the cyclic torus of order \(q^{n-1}+1\) and on its orthogonal line take the inverse determinant. This gives a regular semisimple \(z\in S\) whose line eigenvalue has order \(q+1\). Indeed the determinant on the odd-dimensional torus is the field norm and is onto the norm-one scalars. The long block is irreducible over \(\mathbb F_{q^2}\), hence there is just one invariant line \(L\).
 
@@ -287,7 +287,7 @@ When \(q\) is odd the two odd-order factors furnished by the product lemma canno
 If both resulting factors \(X,Y\) stabilize \(L\), one of the two nondegenerate eigenspaces of \(X\) contains \(L\). We can add an order-\(r\) element commuting with \(X\) and moving \(L\). In that eigenspace take an orthonormal basis in which \(L\) is spanned by a vector with at least two nonzero coordinates. For \(q>2\) such a nonsingular vector exists already in two coordinates, by surjectivity of the norm and a choice of two nonzero norms with nonzero sum. For \(q=2\) we have \(n\ge8\) and three coordinates equal to one work. Unitary isometries are transitive on nonsingular lines by orthogonal completion. Use diagonal entries \(\alpha,\alpha^{-1}\) on two such coordinates and one elsewhere. Together with \(X\) this generates an abelian \(r\)-group. Its join with \(\langle Y\rangle\) contains \(z\) and escapes the only possible maximal overgroup.
 
 
-\subsubsection{2.4. Linear groups and odd-dimensional unitary groups}
+\subsubsection{Linear groups and odd-dimensional unitary groups}
 
 Now \(n\ge3\), and \(n\) is odd if \(\epsilon=-1\). Set
 \[
@@ -322,7 +322,7 @@ The element \(u\) has determinant one and commutes with \(X\). It thus enlarges 
 
 
 
-\subsubsection{2.5. The remaining prime-dimensional case}
+\subsubsection{The remaining prime-dimensional case}
 
 Suppose \(r=s=n\) is an odd prime distinct from \(p\). Use for both classes the permutation matrix \(x\) of an \(n\)-cycle in an orthonormal basis in the unitary case, or the standard basis in the linear case. This matrix has determinant one, order \(n\) and distinct eigenvalues, including one. The only possible maximal overgroup of the projective Singer element lifts to a subgroup of size at most \(nl\), since the linear part is \(T\). With \(z\) fixed, \(X\) determines \(Y\). We show that (4) exceeds \(nl\).
 
@@ -494,7 +494,7 @@ Then the Sylow generation conclusion holds for
 We only consider simple groups. Use \(V=A\oplus A^*\) over \(\mathbb F_q\), with \(\dim A=m\). The form in the symplectic case is \(F((x,f),(y,g))=g(x)-f(y)\). In the orthogonal case take \(Q(x,f)=f(x)\), with \(F\) its polar form. Both groups contain the subgroup \(L=\mathrm{SL}(A)\) acting naturally and contragrediently. In the orthogonal case this subgroup lies in \(\Omega\) by perfectness. Each prime divides \(|L|\), using the factor \(q^2-1\) for order one. The type A result gives Sylows \(P,R\) for \(r,s\) generating \(L\). Indeed the images may be chosen to generate the projective quotient. Then \(\langle P,R\rangle Z(L)=L\) implies \(\langle P,R\rangle=L\) by perfectness. We can prescribe \(P\) by conjugacy.
 
 
-\subsubsection{3.1. An enlargement of the first Sylow}
+\subsubsection{An enlargement of the first Sylow}
 
 Put \(e=2k\), \(K=\mathbb F_{q^{2k}}\), \(\bar x=x^{q^k}\). Take \(j=\lfloor m/e\rfloor\) blocks \(K\) in \(A\), with a remaining trivial space. Use a Sylow \(r\)-subgroup of \(K^\times\) independently on each block, together with a Sylow \(r\)-subgroup of the permutations of the \(j\) blocks. This lies in \(L\) since \(r\nmid q-1\). Its order is the full \(r\)-part of \(|L|\), as the only contributing indices are \(ei\) and \(v_r(q^{ei}-1)=v_r(q^e-1)+v_r(i)\). The multipliers have norm one over \(\mathbb F_{q^k}\).
 
@@ -510,7 +510,7 @@ The conjugates of \(u\) by \(P\) act this way on individual pairs of blocks and 
 The ratio \(\mu/\lambda\) ranges over the norm-one group of order \(q^k+1>3\), and only \(1,\alpha,\alpha^{-1}\) need avoidance. In the odd symplectic case specifically take \(\bar\lambda=-\lambda\), which works since \(\alpha\) has odd order greater than one.
 
 
-\subsubsection{3.2. Extracting the two unipotent radicals}
+\subsubsection{Extracting the two unipotent radicals}
 
 For \(a\in A\), \(f\in A^*\) with \(f(a)=0\), the elementary transformations in \(L\) include
 \[
@@ -553,7 +553,7 @@ There is a different argument in the opposite range. It needs neither the type A
 Then the conclusion holds for \(\mathrm{PSp}_{2m}(q)\), both \(\mathrm{P}\Omega^\pm_{2m}(q)\), and \(\mathrm{P}\Omega_{2m+1}(q)\) for odd \(q\). This includes \(r=s\). The conservative rank cutoff keeps the argument outside all exceptional tables used below.
 
 
-\subsubsection{4.1. Ingredients and target choices}
+\subsubsection{Ingredients and target choices}
 
 Call the type of the prime negative if \(\operatorname{ord}_r(q)=2m\), and positive if \(\operatorname{ord}_r(q)=m\), in which case \(m\) is odd. A negative block of rank \(j\) is obtained from the norm-one multipliers on \(\mathbb F_{q^{2j}}\) over \(\mathbb F_{q^j}\). It has torus order \(q^j+1\). It preserves a minus-type quadratic form
 \[
@@ -577,7 +577,7 @@ Use these targets \(z\).
 By \href{https://arxiv.org/pdf/1009.6183}{Gow's class product theorem, as recalled in \S1 of Guralnick--Malle}, the image of \(z\) in the simple group is a product of elements of the projective classes of \(x,y\). Let \(H\) be the full preimage of the subgroup generated by these two factors in the natural special symplectic or derived orthogonal group. It contains \(z\) and conjugates \(X,Y\) of the specified lifts. We prove that \(H\) is the full natural group.
 
 
-\subsubsection{4.2. Applying the large primitive divisor theorem}
+\subsubsection{Applying the large primitive divisor theorem}
 
 First \(H\) is irreducible. In even dimension a negative factor suffices, while a positive factor allows only dimension \(m\) for a proper nonzero invariant subspace. The target has no such subspace since the long block has dimension \(>m\) and its complement has smaller dimension. In odd dimension the long block has dimension \(>m+1\) and excludes both \(m\) and \(m+1\). The only remaining possibilities for common proper nonzero subspaces are a line or a hyperplane, by the decomposition of the factors. Taking perpendiculars reduces this to a line. Each factor has just one invariant line and fixes it pointwise. Since the projective kernel in odd dimension is trivial, a common invariant line would therefore be fixed pointwise by \(z\). The target has just one \textbf{fixed} line, even when its short plane action is \(-I\). The opposed complement signs now exclude this possibility.
 
@@ -590,7 +590,7 @@ In even dimension \(\gcd(2m,e)=2\), including the \(j=m-2\) choice because there
 If both factors are negative, \(j=m-1\). Let \(E\) be the commuting field of order \(q^2\) in the endomorphism algebra. The centralizer algebra of \(X\) is the field of order \(q^{2m}\). Adjoint with respect to the preserved nondegenerate bilinear form acts there as the \(q^m\)-power map, since it sends the generating multiplier \(X\) to \(X^{-1}\). In particular it preserves \(E\). The long block of the order-\(R\) element is the image of that element minus identity. It is nondegenerate and stable under \(E\). Restriction embeds \(E\) into its centralizer field and respects adjoints. But on this block adjoint is the \(q^{m-1}\)-power map, by the same inverse-multiplier calculation. Its action on \(E\) differs from the \(q^m\)-power map, a contradiction.
 
 
-\subsubsection{4.3. The classical alternative}
+\subsubsection{The classical alternative}
 
 There remains the alternative that \(H\) contains a full classical group in the natural representation. The special linear group is too large. For a square field the natural special unitary group preserves no nonzero bilinear form over the scalar field, by the norm-one diagonal matrices in the dimension bounds, \S4 (\hyperref[app:rank-bounds]{Appendix~E}). In odd characteristic the natural symplectic and orthogonal groups cannot preserve each other's forms. Their natural modules are absolutely irreducible, so invariant bilinear forms are unique up to scalar, and a nonzero alternating form cannot be symmetric. In even dimension the two orthogonal derived groups have distinct orders with ratio less than two, so neither can contain the other. In even characteristic a symplectic group is too large to be contained in the orthogonal group. Thus it suffices to address a subgroup of a symplectic group in even characteristic containing \(\Omega(Q)\) for a quadratic form \(Q\). Its polar form can be taken to be the given alternating form by uniqueness up to scalar.
 
@@ -1308,7 +1308,7 @@ For BHRD Tables 8.12--8.14 see also lines 2722--2763 and 2818--2876. In addition
 
 \begin{center}
 \footnotesize
-\begin{longtable}{p{0.38\textwidth}lrr}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.38\textwidth}lrr}
 \toprule
 \textbf{Condition} & \textbf{Additional row} & \textbf{Classes} & \textbf{Order} \\
 \midrule
@@ -1337,7 +1337,7 @@ Here are all the constant rows in \(\mathrm{Sp}_6(q)\), from BHRD 8.28--8.29 and
 
 \begin{center}
 \footnotesize
-\begin{longtable}{lp{0.52\textwidth}p{0.14\textwidth}r}
+\begin{longtable}{l>{\raggedright\arraybackslash}p{0.52\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}r}
 \toprule
 \textbf{Socle} & \textbf{Condition} & \textbf{Classes} & \textbf{Order in the cover} \\
 \midrule
@@ -1379,7 +1379,7 @@ For plus type use the default branches at lines 3662--3950, 4028--4177 and 4461-
 
 \begin{center}
 \footnotesize
-\begin{longtable}{lp{0.52\textwidth}p{0.24\textwidth}}
+\begin{longtable}{l>{\raggedright\arraybackslash}p{0.52\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}}
 \toprule
 \textbf{Family} & \textbf{Condition and structure} & \textbf{Number of classes} \\
 \midrule
@@ -1645,7 +1645,7 @@ For \(q=3,4,5\) take the two parabolic orders, \(q^2(q^2-1)^2\), and \(2q^3(q^3\
 
 \begin{center}
 \footnotesize
-\begin{longtable}{rp{0.24\textwidth}p{0.38\textwidth}r}
+\begin{longtable}{r>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}r}
 \toprule
 \textbf{\(q\)} & \textbf{Additional orders} & \textbf{Prime giving largest diagonal bound} & \textbf{Upper bound} \\
 \midrule
@@ -2027,7 +2027,7 @@ The following pairs \((m_J,b_J)\) come directly from deleting one node, or a dia
 
 \begin{center}
 \footnotesize
-\begin{longtable}{lp{0.52\textwidth}}
+\begin{longtable}{l>{\raggedright\arraybackslash}p{0.52\textwidth}}
 \toprule
 \textbf{Type} & \textbf{Pairs} \\
 \midrule
@@ -2211,7 +2211,7 @@ To combine the two arguments, suppose infinitely many pairwise nonisomorphic sim
 \subsection{Permutation and binary certificates}
 
 
-\subsubsection{2.1. Witnesses in 174 models}
+\subsubsection{Witnesses in 174 models}
 
 The replay of \texttt{grid.jsonl} checked \textbf{3,014 unordered prime pairs in 174 group models}, with no missing pairs. Of these, 909 pairs had equal primes. There were 1,622 pairs of odd primes both different from the field characteristic, including 615 equal pairs. Isomorphic groups in different representations are counted as separate models. The ranges are by family and field size.
 
@@ -2219,7 +2219,7 @@ Each entry below uses all prime powers \(q\) up to the indicated bound, excludin
 
 \begin{center}
 \footnotesize
-\begin{longtable}{p{0.24\textwidth}p{0.52\textwidth}r}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}r}
 \toprule
 \textbf{Projective family} & \textbf{Dimensions and field bounds} & \textbf{Models} \\
 \midrule
@@ -2249,7 +2249,7 @@ The largest order was \(6441762292785762141878919881400879415296000\) for \(\mat
 Every positive result requires an exact orbit calculation. Given \(H=\langle S\rangle\) on a finite set, breadth-first traversal gives the orbit of a base point \(b\) and words \(t_x\) with \(t_x b=x\). The permutations \(t_{g x}^{-1}g t_x\) belong to \(H_b\). Using only a sample of these as generators for the next level can only \textbf{decrease} the resulting lower bound. Inductively, the product of the orbit lengths divides \(|H|\). The replay requires that product to equal the known ambient order, recomputes the orders of the side generators and their commutation, and checks complete coverage of the prime pairs. \texttt{audit.py} also refactors all ambient orders by trial division. No statistical inference enters a successful witness.
 
 
-\subsubsection{2.2. Exhaustive check on 23 small models}
+\subsubsection{Exhaustive check on 23 small models}
 
 \texttt{enumerate\_small.py} uses the same input permutations and a different, exhaustive subgroup calculation. It enumerates the group, computes every nonidentity conjugacy class and checks that it generates the full group. This proves simplicity of the actual permutation groups directly. For each prime it constructs a Sylow subgroup by adjoining normalizing elements whose \(p\)-th powers are in the current subgroup, checking each order increase and the final order. It enumerates all conjugates and checks the normalizer index.
 
@@ -2259,7 +2259,7 @@ The 23 models are \(\mathrm{PSL}_2(q)\) for prime powers \(4\le q\le32\), togeth
 
 \begin{center}
 \footnotesize
-\begin{longtable}{lp{0.52\textwidth}r}
+\begin{longtable}{l>{\raggedright\arraybackslash}p{0.52\textwidth}r}
 \toprule
 \textbf{Pair} & \textbf{Generated subgroup order and number of second Sylows} & \textbf{Success} \\
 \midrule
@@ -2279,7 +2279,7 @@ The 23 models are \(\mathrm{PSL}_2(q)\) for prime powers \(4\le q\le32\), togeth
 In particular many failed choices can coexist with a valid witness. Full distributions are in \texttt{counts.jsonl}.
 
 
-\subsubsection{2.3. Higher ranks over the binary field}
+\subsubsection{Higher ranks over the binary field}
 
 The binary search covers every odd-prime pair for \(\mathrm{Sp}_{2m}(2)\) in ranks \(7\le m\le40\), beyond the range of the projective permutation grid. The search produced \textbf{40,411 certificates} in 34 additional groups, including 1,446 equal-prime cases. In 13,331 cases both multiplicative orders for 4 are strictly between \(m/2\) and \(m\), a range outside several of the supplementary constructions. The largest representation has dimension 80. Pairs involving 2 are covered by the published reduction (\hyperref[sec:main]{the main text}).
 
@@ -2308,7 +2308,7 @@ For a commutative simple group, a nontrivial Sylow is normal and must be top. \t
 \subsection{Additional constructions}
 
 
-\subsubsection{4.1. General linear and unitary groups}
+\subsubsection{General linear and unitary groups}
 
 The detailed type A argument (\hyperref[app:type-a]{Appendix~A}) gives an affirmative argument for all simple \(\mathrm{PSL}_n(q)\) and \(\mathrm{PSU}_n(q)\). It includes the exceptional parameters handled by the grid. The key lemma states that when \(x,y\) are semisimple of determinant one, no eigenvalue of either has multiplicity above \(n/2\), and one factor has at least three distinct eigenvalues, the number of factorizations of \textbf{each} regular semisimple determinant-one target into elements of the two full isometry-group classes is prime to the defining characteristic.
 
@@ -2322,7 +2322,7 @@ When there are at least two columns it is strict for nonuniform positive row siz
 As a check distinct from the Sylow search, \texttt{class\_products.py} counted the class products in \(\mathrm{SL}_3(3),\mathrm{SL}_4(2),\mathrm{SU}_3(3),\mathrm{SU}_3(4),\mathrm{SU}_4(2)\). For these five groups the center of the special group is trivial and the full group is its product with the scalar group. Thus full-group classes within the special group are exactly special-group classes. For semisimple elements the \(q\)-valuation of the centralizer order is \(\sum_i\binom{m_i}2\), distinguishing all needed multiplicity patterns in dimensions 3 and 4. The program fixes one representative \(z\) per regular semisimple class and looks up the class of \(x^{-1}z\) for every eligible \(x\). All \textbf{2,111 ordered class triples} satisfying the half-multiplicity lemma had a count prime to the characteristic. Of eight excluded triples with both factors of type \((2,2)\), six had zero count. So this exception has mathematical force.
 
 
-\subsubsection{4.2. Additional classical ranges}
+\subsubsection{Additional classical ranges}
 
 Further classical groups (\hyperref[app:other-classical]{Appendix~C}) gives the following partial results for odd primes away from the field characteristic. Write \(k=\operatorname{ord}_r(q^2)\le h=\operatorname{ord}_s(q^2)\) after ordering the primes by these quantities.
 
@@ -2346,15 +2346,15 @@ The proof (\hyperref[sec:main]{the main text}) uses finite computations together
 
 From this directory, give the runner (\texttt{verify.py}) the checkout path and a log directory outside the proof tree.
 
-\textasciitilde{}\textasciitilde{}\textasciitilde{}powershell
-python -B verify.py E:\textbackslash{}AI\textbackslash{}open-math-hunter\textbackslash{}datasets\textbackslash{}formal-conjectures ..\textbackslash{}logs
-\textasciitilde{}\textasciitilde{}\textasciitilde{}
+\begin{small}\begin{verbatim}
+python -B verify.py E:\AI\open-math-hunter\datasets\formal-conjectures ..\logs
+\end{verbatim}\end{small}
 
 The default runs both stages. Use \texttt{--stage core} or \texttt{--stage sources} to run them separately. Each stage works in a fresh temporary copy. The runner limits the two parallel witness decoders and the independent binary replay to two workers, passes \texttt{-j2} to Lean and restricts numerical library threading. It records input hashes, commands, exit codes, timings and log hashes in \texttt{core\_inputs.json}, \texttt{core\_runs.json}, \texttt{sources\_inputs.json} and \texttt{sources\_runs.json}. The source manifest covers the entire distribution. The core manifest covers its executable inputs and certificates. The temporary copy is discarded after comparison.
 
 \begin{center}
 \footnotesize
-\begin{longtable}{p{0.22\textwidth}p{0.52\textwidth}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}}
 \toprule
 \textbf{Calculation} & \textbf{Executable inputs} \\
 \midrule
@@ -2385,9 +2385,9 @@ The core stage regenerates and compares \texttt{CheckAll.lean} and \texttt{count
 
 The source verifier (\texttt{verify\_bhrd\_atlas.py}) can also be run directly with the Python standard library. No GAP installation or network access is required.
 
-\textasciitilde{}\textasciitilde{}\textasciitilde{}powershell
-python -B verify\_bhrd\_atlas.py
-\textasciitilde{}\textasciitilde{}\textasciitilde{}
+\begin{small}\begin{verbatim}
+python -B verify_bhrd_atlas.py
+\end{verbatim}\end{small}
 
 The default inputs are ClassicalMaximals 1.4 (\texttt{ClassicalMaximals-1.4.zip}) and CTblLib 1.3.11 (\texttt{ctbllib-1.3.11.tar.gz}). Pass \texttt{--classical PATH} for a matching unpacked source tree or the supplied ZIP layout, and \texttt{--ctbllib PATH} for the original tar archive. The program requires the pinned source hashes. The ZIP contains the complete \href{https://github.com/gap-packages/ClassicalMaximals/tree/v1.4}{v1.4 tree} with paths relative to the root of the package. The \href{https://www.math.rwth-aachen.de/~Thomas.Breuer/ctbllib/ctbllib-1.3.11.tar.gz}{CTblLib distribution} is unmodified. Each archive contains its own license and attribution.
 
