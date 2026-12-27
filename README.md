@@ -1,0 +1,14 @@
+# Open Math Solutions
+
+Verified proofs, counterexamples, and reproducible computational / Lean 4 verification suites for open mathematical conjectures from [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures), *The Kourovka Notebook*, *OEIS*, and *Erdős Problems*.
+
+Every entry published here has passed:
+1. Live literature & GitHub PR/Issue deduplication prior to solving and prior to publication.
+2. Deterministic machine verification (Lean 4 kernel checks with `#print axioms` auditing zero `sorry`/custom axioms, and/or zero-shared-code independent exact-arithmetic verification).
+3. Multi-round adversarial referee auditing with full disclosure of verification boundaries and AI assistance.
+
+## Published Entries
+
+| Problem | Source | Answer | Proof & Verification Scope | Audits |
+|---|---|---|---|---|
+| [Kourovka Problem 21.2](problems/Kourovka_21_2/) | Kourovka Notebook (21st ed., M. Amiri, 2026) | **Yes** ($G$ must be simple) | CFSG + computer-assisted proof (two independent Python exact verifiers, GAP CTblLib 1.3.11) + Lean 4.36.0 kernel verification of 9 foundational & order-60 lemmas | 2 independent adversarial referee passes (`fatal_flaws: 0`, `remaining_gaps: 0`) |

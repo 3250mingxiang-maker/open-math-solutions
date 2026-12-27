@@ -1,0 +1,17 @@
+{
+  "problem_id": "Kourovka_21_2",
+  "verdict": "VERIFIED_AFTER_FIXES",
+  "fatal_flaws": [],
+  "fixed_gaps": [
+    "Replaced the false classical coclique bound max(3,m) by max(4,m). The spectrum of PSL_3(4) refutes the original bound.",
+    "Repaired the use of Thompson's theorem in families.md. Excluding an empty intersection with the primes of R suffices to get one simple normal factor and trivial centralizer.",
+    "Corrected both claims that a large field or order forces fD > 6. The bound is needed only in characteristic two, including when the auxiliary exponent bD' is larger.",
+    "Supplied an independent proof of the required coclique and full-multiplicity reduction, avoiding the invalid composition-factor inference in the proof of Gorshkov–Staroletov Lemma 10.",
+    "Clarified the projective order divisors, the Byott symplectic exception and triality typo, normality and Sylow quantifiers, and the torus, outer-order and endpoint estimates."
+  ],
+  "remaining_gaps": [],
+  "citation_audit_passed": false,
+  "code_audit_passed": true,
+  "lean_audit_passed": false,
+  "summary": "The original submission is not publishable as written. With the supplied corrections, I find the affirmative implication established as a computer-assisted proof using CFSG, published structural results and CTblLib data. All eight regenerated JSON outputs matched byte for byte, and the independent audit closed all 86 final distinct pairs. The citation flag reflects the original defects, and Lean verifies only the partial results, not the unrestricted conjecture."
+}

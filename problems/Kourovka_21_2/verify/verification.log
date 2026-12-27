@@ -1,0 +1,59 @@
+$ python -B extract_tables.py
+direct records 1591 simple identifiers 156 usable 128
+simple read: 2E6(2) 2F4(2)' 2F4(8) 3D4(2) 3D4(3) 3D4(4) A10 A11 A12 A13 A5 A6 A7 A8 A9 B Co1 Co2 Co3 E6(2) F3+ F4(2) F4(3) Fi22 Fi23 G2(3) G2(4) G2(5) G2(7) HN HS He J1 J2 J3 J4 L2(11) L2(13) L2(16) L2(17) L2(19) L2(23) L2(25) L2(27) L2(29) L2(31) L2(32) L2(49) L2(8) L2(81) L3(11) L3(2) L3(3) L3(4) L3(5) L3(7) L3(8) L3(9) L4(3) L4(4) L4(5) L4(9) L5(2) L5(3) L6(2) L7(2) L8(2) Ly M M11 M12 M22 M23 M24 McL O10+(2) O10+(3) O10-(2) O10-(3) O12+(2) O12+(3) O12-(2) O12-(3) O7(3) O7(5) O8+(2) O8+(3) O8+(7) O8-(2) O8-(3) O9(3) ON R(27) Ru S10(2) S12(2) S4(4) S4(5) S4(7) S4(8) S4(9) S6(2) S6(3) S6(4) S6(5) S8(2) S8(3) Suz Sz(32) Sz(8) Th U3(11) U3(3) U3(4) U3(5) U3(7) U3(8) U3(9) U4(2) U4(3) U4(4) U4(5) U5(2) U5(3) U5(4) U6(2) U6(4) U7(2)
+missing: A14 A15 A16 A17 A18 A19 L2(101) L2(103) L2(107) L2(109) L2(113) L2(121) L2(125) L2(37) L2(41) L2(43) L2(47) L2(53) L2(59) L2(61) L2(64) L2(67) L2(71) L2(73) L2(79) L2(83) L2(89) L2(97)
+exit 0
+$ python -B explore.py
+{'targets': 132, 'equal_order': 21, 'product_candidates': 76349, 'product_prime_pruned': 55886, 'simple_quotients': 3073, 'product_profiles': 7}
+possible prime quotients: [('L3(3)', 2), ('U3(3)', 2), ('M11', 2), ('U4(2)', 2), ('M12', 2), ('U3(5)', 2), ('A9', 3), ('L3(5)', 2), ('J2', 2), ('S6(2)', 2), ('A10', 2), ('A10', 3), ('L3(7)', 2), ('G2(3)', 2), ('S4(5)', 2), ('U3(7)', 2), ('L4(3)', 2), ('U5(2)', 2), ('U5(2)', 3), ("2F4(2)'", 2), ('A11', 2), ('L3(9)', 2), ('U3(9)', 2), ('HS', 2), ('U3(11)', 2), ('S4(7)', 2), ('O8+(2)', 2), ('3D4(2)', 2), ('L3(11)', 2), ('A12', 2), ('M24', 2), ('S4(9)', 2), ('A13', 2), ('He', 2), ('O7(3)', 2), ('S6(3)', 2), ('G2(5)', 2), ('U6(2)', 2), ('U4(5)', 2), ('A14', 2), ('S8(2)', 2), ('Ru', 2), ('L5(3)', 2), ('U5(3)', 2), ('ON', 2), ('Co3', 2), ('A15', 2), ('A15', 3), ('G2(7)', 2), ('O8+(3)', 2), ('O8-(3)', 2), ('A16', 2), ('A16', 3), ('3D4(3)', 2), ('Co2', 2), ('L4(9)', 2), ('Fi22', 2), ('A17', 2), ('U7(2)', 2), ('U7(2)', 3), ('O7(5)', 2), ('S6(5)', 2), ('HN', 2), ('A18', 2), ('F4(2)', 2), ('S10(2)', 2), ('Ly', 2), ('A19', 2), ('O9(3)', 2), ('S8(3)', 2), ('Th', 2), ('Th', 3), ('A20', 2), ('Fi23', 2), ('Co1', 2), ('A21', 2), ('A21', 3), ('O12+(2)', 2), ('O12+(2)', 3), ('A22', 2), ('A22', 3), ('O10-(3)', 2), ('O10+(3)', 2), ('A23', 2), ('O8+(7)', 2), ('S12(2)', 2), ('E6(2)', 2), ('A24', 2), ('F4(3)', 2), ('A25', 2), ('A26', 2), ('O12+(3)', 2), ('O12-(3)', 2), ('B', 2), ('M', 2)]
+proper nonabelian simple quotients in sample: [('U3(3)', 'L3(2)')]
+equal-order matches: [('S6(3)', 'O7(3)')] product matches: [] product subspectra: 0
+near misses: [('S6(5)', 'O7(5)', 1137442824000, 228501000000000, [4, 5, 7, 8, 9, 10, 12, 13, 15, 20, 21, 24, 25, 26, 30, 31, 39, 52, 60, 62, 63, 65, 78]), ('S8(3)', 'O9(3)', 1463945506583040, 65784756654489600, [7, 12, 13, 14, 15, 20, 21, 24, 26, 28, 30, 36, 39, 40, 41, 42, 45, 52, 60]), ('O7(5)', 'S6(5)', 29785984200000, 228501000000000, [7, 9, 20, 21, 25, 31, 39, 40, 52, 60, 62, 63, 65, 78, 120, 130]), ('O9(3)', 'S8(3)', 11031706735349760, 65784756654489600, [9, 18, 21, 36, 39, 40, 41, 42, 45, 52, 60, 72, 78, 84, 90]), ('A8', 'L3(4)', 4032, 20160, [4, 5, 7]), ('O7(3)', 'S6(3)', 1027458432, 4585351680, [7, 9, 13, 14, 15, 18, 20, 24, 30, 36])]
+exit 0
+$ python -B sieve.py
+targets 129 with forced primes 129 closed by sieve 129
+{'divisors': 3330, 'indices': 286, 'action': 250, 'cyclic': 36, 'forced_primes': 3178, 'spectrum': 34}
+exit 0
+$ python -B verify_bounds.py
+Sieve replay: 129 targets including all 26 sporadics; {'pairs': 125, 'cyclic automizer': 4}
+CFSG list through 10^12: 1650 nonabelian names, 1554 L2 labels, 74 in sieve, 22 using component orders
+Additional cases requiring the action test: ['U3(27)', 'S4(11)', 'S4(13)']
+13..999: no nonalternating socle passes the large-prime order test; 802 nonalternating entries dividing 999!/2
+28..350: distinct odd primes <=79 suffice with any one omitted
+29..63: alternating socle exceeds the linear action bound
+160..999: totient sums after two omissions exceed 28n
+All finite checks passed.
+exit 0
+$ python -B families.py
+Same characteristic: 234 distinct type pairs, 1026 integer comparisons, maximum first coefficient difference 1
+Finite fields below 1024 L3 189 additional targets
+Finite fields below 1024 U3 189 additional targets
+Finite fields below 1024 S4 190 additional targets
+Finite fields below 1024 Sz 2 additional targets
+Finite fields below 1024 R 1 additional targets
+Finite fields below 1024 G2 192 additional targets
+Finite fields below 1024 3D4 194 additional targets
+Finite fields below 1024 2F4 3 additional targets
+Finite fields below 1024 F4 195 additional targets
+Finite fields below 2048 E6 338 additional targets
+Finite fields below 2048 2E6 338 additional targets
+Finite fields below 64 E7 26 additional targets
+Finite fields below 64 E8 26 additional targets
+All isolated-component checks passed. 1883 additional small fields.
+exit 0
+$ python -B classical.py
+{'names': 3497, 'previous': 44, 'pairs': 3453} open: 0
+exit 0
+$ python -B two_levels.py
+Two-level checks: {'parameters': 546, 'equal_ratio': 3295, 'remaining': 859, 'strict_inputs': 18}
+Maximum prime power in twice a sporadic or Tits order: 140737488355328
+Remaining distinct rows: L_n / D-_n in either direction, U4 / L3.
+exit 0
+$ python -B last_rows.py
+Largest generic threshold: 512 {'rows': 235, 'individual_fields': 471}
+Alternating comparisons: 1316
+Sporadic comparisons: 244
+Same characteristic pairs: 57956 residual: 86
+All remaining row checks passed.
+exit 0
+All eight Python programs completed successfully.

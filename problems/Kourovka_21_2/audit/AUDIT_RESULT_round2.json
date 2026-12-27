@@ -1,0 +1,15 @@
+{
+  "problem_id": "Kourovka_21_2",
+  "verdict": "VERIFIED_AFTER_FIXES",
+  "fatal_flaws": [],
+  "fixed_gaps": [
+    "Corrected large_rank.md line 107. In the cited convention twisted classical types can have field order 2b. The outer order divides 6bz, so the required primitive prime is still excluded.",
+    "Corrected two_levels.md lines 48 and 52. For signed order one and indices starting at 2 the lifting factor uses the prime part of m!, bounded by 2^(m-1). The original factorial of the number of indices was insufficient.",
+    "Replaced the unnecessary full-centralizer assertion by projective torus support, made the spin cover and primitive multiplicities explicit, and supplied precise source locators and supplementary checks."
+  ],
+  "remaining_gaps": [],
+  "citation_audit_passed": true,
+  "code_audit_passed": true,
+  "lean_audit_passed": true,
+  "summary": "The submitted text needs two local mathematical corrections. With those repairs I find the affirmative computer-assisted proof complete under CFSG and the cited group data. The clean replay and independent verification agree, including all 86 final pairs. Lean verified the claimed partial results and the new isolated-prime lemma only."
+}

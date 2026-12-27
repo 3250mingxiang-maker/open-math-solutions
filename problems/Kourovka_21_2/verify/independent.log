@@ -1,0 +1,17 @@
+regressions {'primitive_tests': 196, 'PSL2_fields': 23, 'field_factor': True, 'factorial': True}
+aliases {'A8': 'l4(2)', 'U4(2)': 's4(3)', 'L3(2)': 'l2(7)'}
+GAP {'profiles': 1591, 'simple': 128, 'order_checks': 27}
+sparse_sporadics {'labels': 27, 'non_edges': 29}
+explore {'targets': 132, 'product_candidates': 76349, 'product_prime_pruned': 55886, 'simple_quotients': 3073, 'product_profiles': 7, 'equal_order': 21, 'matches': [['S6(3)', 'O7(3)']], 'quotients': [['U3(3)', 'L3(2)']]}
+exact_sieve {'targets': 129, 'divisors': 3330, 'forced_primes': 3178, 'spectrum': 34, 'indices': 286, 'action': 250, 'cyclic': 36}
+through12 {'previous': 74, 'L2': 1554, 'extra': 22, 'targets': 1650, 'actions': ['U3(27)', 'S4(11)', 'S4(13)']}
+alternating_and_rank {'candidates': 802, 'min_totient_margin': (143, 160), 'subset_omissions': 22}
+low_endpoints {'cross': 13, 'modulus': 3}
+low_congruences {'pairs': 234, 'same_sign_equal_part': 71, 'overinclusive_tests': 2183}
+finite_low {'cases': 1883, 'by_type': {'L3': 189, 'U3': 189, 'S4': 190, 'Sz': 2, 'R': 1, 'G2': 192, '3D4': 194, '2F4': 3, 'F4': 195, 'E6': 338, '2E6': 338, 'E7': 26, 'E8': 26}, 'abelian_exponents': 104849, 'proper_orders': 99317, 'sporadic': 41}
+through60 {'max_q': 12030, 'names': 3497, 'previous': 44, 'pairs': 3453, 'rejects': {'divisors': 79795, 'forced_primes': 79213, 'indices': 2847, 'action': 2847, 'spectrum': 1}}
+primes_above_64_bits [18549205708524448807, 23257928310647227237, 28428728100417777007, 32564717507686012813, 48095468363380957093, 54811417636756749151]
+two_levels {'parameters': 546, 'equal_ratio': 3295, 'remaining': 859, 'strict_inputs': 18, 'max_cross_start': 54}
+last_rows {'pairs': 57956, 'count': 86, 'strict': [('S20', 2, 1), ('S22', 2, 1), ('S24', 2, 1), ('D+12', 2, 1)]}
+last_bounds {'thresholds': {512: 1, 16: 3, 128: 1, 8: 6, 4: 224}, 'smaller_fields': 471, 'alt': 1316, 'sporadic': 244, 'alternating_degrees': 1624}
+All independent checks completed.
