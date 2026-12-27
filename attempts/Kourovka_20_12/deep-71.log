@@ -1,0 +1,5 @@
+index 71 anchors (1, (0, 1), (0, 1)) (1, (0, 2), (0, 2)) base 420 clauses 100647
+stage 0 pivots 32 new clauses 224511 seconds 12.8
+stage 1 pivots 21 new clauses 145827 seconds 19.22
+CaDiCaL UNSAT 71 1277475 52435 466 470.09
+PASS 71 1277475 52435 466 UNSAT x2 610.73

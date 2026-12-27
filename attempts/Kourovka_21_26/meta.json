@@ -1,0 +1,57 @@
+{
+  "problem_id": "Kourovka_21_26",
+  "started_at": "2026-12-27T13:44:06.205554+00:00",
+  "effort": "max",
+  "model": "gpt-6.3-astra",
+  "fast": true,
+  "min_minutes": 60,
+  "max_rounds": 6,
+  "original_lean_path": "E:\\AI\\open-math-hunter\\datasets\\formal-conjectures\\FormalConjectures\\Kourovka\\21_26.lean",
+  "original_lean_sha256": "71a06f2bc81c3b2093bdf51fc9fe7f5fa07426e1c85a56e7c9714830c4104774",
+  "candidate": {
+    "id": "Kourovka_21_26",
+    "lean": {
+      "rel_path": "Kourovka/21_26.lean",
+      "abs_path": "E:\\AI\\open-math-hunter\\datasets\\formal-conjectures\\FormalConjectures\\Kourovka\\21_26.lean",
+      "source_group": "Kourovka",
+      "categories": [
+        "research open, question, AMS 20"
+      ],
+      "has_research_open": true,
+      "has_research_solved": false,
+      "theorems": [
+        "kourovka_21_26"
+      ],
+      "theorem_count": 1,
+      "sorry_count": 1,
+      "line_count": 63,
+      "uses_answer_sorry": false,
+      "computational_hints": [
+        "exist",
+        "exists",
+        "finite",
+        "divisor",
+        "prime"
+      ],
+      "ultra_hard_hints": [],
+      "doc_snippet": "# Conjecture 21.26 by T. C. Burness *Reference:* [The Kourovka Notebook](https://arxiv.org/abs/1401.0300v52), Problem 21.26. - [LS26] F. Lisi and L. Sabatini, *Sylow subgroups for distinct primes and intersection of nilpotent subgroups*, J. Algebra, 693 (2026), 824–837, [arXiv:2505.21222](https://arxiv.org/abs/2505.21222). - [BH25] T. C. Burness and H. Y. Huang, *On the intersections of nilpotent "
+    },
+    "erdos": null,
+    "strict_open": true,
+    "tractability_score": 93.0
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "elapsed_sec": 4035.3,
+      "exit_code": 0,
+      "status": "PARTIAL_PROGRESS",
+      "progress_in_last_round": "steady_progress",
+      "hard_barrier": false,
+      "promising_next_angle": "Analyze the faithful irreducible solvable action in degree 8 over F5 without an order bound. Extend the normal C3^2 argument of section 13.4 to higher-rank 3-cores and to noncore 3-minima. In particular, bound the projected 2-stabilizers on systems of four permuted planes. A separate reduction is needed for nonabelian minimal normal subgroups."
+    }
+  ],
+  "finished_at": "2026-12-27T14:51:21.486392+00:00",
+  "total_elapsed_sec": 4035.3,
+  "exit_code": 0
+}

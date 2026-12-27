@@ -1,0 +1,9 @@
+Full triple multiplicities {2: 15, 3: 22, 4: 8, 5: 4, 6: 2}
+A,B  singletons=11  subrectangles=3793  peelings=178
+B,C  singletons=18  subrectangles=7865  peelings=512
+AB,C  singletons=10  subrectangles=65011576  peelings=1083
+A,BC  singletons=6  subrectangles=8053063549  peelings=508
+S,S  singletons=0
+D^-1,T  sizes=51,32  singletons=0
+Prefix sum at radius 13: 12364 + 16601 = 28965 < 29523
+PASS. Local obstruction verified. The ambient group fails binary UP.

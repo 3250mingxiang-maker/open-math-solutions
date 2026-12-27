@@ -1,0 +1,3 @@
+e = 0 certificates by depth and type [((0, 'ascending cyclic'), 14), ((0, 'length at most four'), 76), ((0, 'one occurrence'), 12), ((1, 'ascending cyclic'), 2), ((1, 'length at most four'), 11), ((1, 'one occurrence'), 4), ((2, 'one occurrence'), 1)]
+e = 1 certificates by depth and type [((0, 'ascending cyclic'), 13), ((0, 'length at most four'), 78), ((0, 'one occurrence'), 11), ((1, 'ascending cyclic'), 5), ((1, 'length at most four'), 9), ((1, 'one occurrence'), 3), ((2, 'length at most four'), 1)]
+PASS. Both shapes, 240 assignments, no unresolved relator pair.

@@ -1,0 +1,103 @@
+python -u explore.py 
+1000 390 11 1.3
+2000 560 119 3.3
+3000 756 98 6.7
+4000 888 45 12.3
+5000 480 19 16.7
+6000 480 1019 18.2
+7000 672 139 19.9
+8000 672 1139 21.8
+9000 816 19 24.6
+10000 960 149 28.7
+11000 960 1149 32.5
+12000 960 2149 35.2
+13000 960 3149 38.5
+14000 960 4149 41.5
+15000 960 5149 45.2
+16000 960 6149 53.8
+17000 960 7149 56.8
+18000 960 8149 59.5
+19000 960 9149 62.2
+20000 960 10149 65.1
+21000 960 11149 71.0
+Groups: 21245 orders: 163 perm: 208
+No core intersection for some prime: 18 varying minimal sizes: 0
+No core by order: [(336, 1), (360, 1), (504, 1), (672, 4), (720, 9), (792, 1), (936, 1)]
+At least 3 nonnormal Sylows: 213
+Union bound inconclusive: 0
+ordinary failures: 0 scans: 88483 families: 3910884
+Smallest successful fraction: {'n': 720, 'i': 767, 'perm': True, 'primes': [{'p': 2, 'a': 16, 'core': 1, 'sizes': [1], 'nS': 45, 'm': 1, 'successes': 256}, {'p': 3, 'a': 9, 'core': 3, 'sizes': [3], 'nS': 10, 'm': 1, 'successes': 648}, {'p': 5, 'a': 5, 'core': 1, 'sizes': [1], 'nS': 6, 'm': 1, 'successes': 600}], 'ordinary': [180, 208, 60], 'prescribed': [180, 208, 60]}
+prescribed failures: 0 scans: 94402 families: 4076091
+Smallest successful fraction: {'n': 336, 'i': 208, 'perm': True, 'primes': [{'p': 2, 'a': 16, 'core': 1, 'sizes': [2], 'nS': 21, 'm': 8, 'successes': 256}, {'p': 3, 'a': 3, 'core': 1, 'sizes': [1], 'nS': 28, 'm': 1, 'successes': 324}, {'p': 7, 'a': 7, 'core': 1, 'sizes': [1], 'nS': 8, 'm': 1, 'successes': 294}], 'ordinary': [215, 221, 168], 'prescribed': [20, 28, 1344]}
+Seconds: 72.33
+python -u audit.py 
+336 208 ordinary full histogram {215: 1008, 216: 168, 217: 336, 218: 336, 219: 2016, 220: 168, 221: 672}
+336 208 prescribed full histogram {20: 168, 21: 336, 24: 168, 26: 8400, 27: 6384, 28: 22176}
+720 767 ordinary full histogram {180: 720, 192: 900, 196: 720, 208: 360}
+720 767 prescribed full histogram {180: 720, 192: 900, 196: 720, 208: 360}
+Checked 41 input hashes, 21245 records and all families for 19 selected groups.
+Search file SHA256 d3e41a25307b195b312f8f00e3967796146bc001e3e9f8d9b6772ee61b4530ef
+python -u obstruction.py 
+auxiliary example: |A|, |B|, |<A,B>| = 16 3 2016
+exact target successes: 0 up to conjugacy: 18
+python -u wreath.py 
+{'order': 10368, 'distinct_minima': {4: 8, 8: 16}, 'minimal_inputs': {8: 32, 4: 32}}
+m=  1  order digits=  12  success(2)=0.7082456  success(3)=0.8153727  lower=0.1006633
+m=  2  order digits=  24  success(2)=0.43393245  success(3)=0.66483264  lower=0.0092828841
+m=  4  order digits=  49  success(2)=0.18672035  success(3)=0.44200243  lower=8.5285825e-05
+m=  8  order digits=  99  success(2)=0.034863503  success(3)=0.19536615  lower=7.2729356e-09
+m= 16  order digits= 198  success(2)=0.0012154638  success(3)=0.038167933  lower=5.2895592e-17
+m= 32  order digits= 396  success(2)=1.4773524e-06  success(3)=0.0014567911  lower=2.7979437e-33
+m= 64  order digits= 792  success(2)=2.18257e-12  success(3)=2.1222404e-06  lower=7.8284888e-66
+m=128  order digits=1585  success(2)=4.7636119e-24  success(3)=4.5039042e-12  lower=6.1285236e-131
+python -u bounds.py 
+rank 3 3 guarantee 8/27 loss <= 1/27
+rank 3 5 guarantee 16/125 loss <= 6/125
+rank 3 11 guarantee 800/1331 loss <= 376/1331
+rank 3 13 guarantee 1152/2197 loss <= 10533/35152
+rank 3 17 guarantee 256/4913 loss <= 18/4913
+rank 3 19 guarantee 5184/6859 loss <= 11271/27436
+rank 3 23 guarantee 7744/12167 loss <= 1612/12167
+rank 3 29 guarantee 18816/24389 loss <= 2583/24389
+rank 3 q>=31, non-Fermat: 170271/476656 < 13500/29791
+GL 3 7 [5, 7, 11, 13, 1093] odd loss <= 202/2187 < 38416/390625
+GL 5 5 [3, 11, 13, 31, 71] odd loss <= 282/3125 < 38416/390625
+parameter triples 57 by rank [((3, 6), 12), ((3, 7), 3), ((5, 4), 29), ((5, 5), 4), ((7, 4), 8), ((11, 4), 1)]
+quotient bound exceptions for q=3,5: [(5, 4, 1152, 32, '384/625', '2/25')]
+q=7,11: [(7, 4, 72, 2, '36/49', '1429/2401'), (7, 4, 144, 4, '36/49', '1429/2401'), (7, 4, 200, 2, '36/49', '1/2401'), (7, 4, 216, 2, '36/49', '1429/2401'), (7, 4, 288, 8, '24/49', '2/7'), (7, 4, 360, 2, '36/49', '1430/2401'), (7, 4, 400, 4, '36/49', '1/2401'), (7, 4, 432, 4, '36/49', '1429/2401'), (11, 4, 72, 2, '10/11', '1/121')]
+python -u rank4.py 3
+All subgroups 1718 classes 298 minimum 16 worst classes 40
+By order {1: {'classes': 1, 'minimum': 81}, 2: {'classes': 6, 'minimum': 54}, 4: {'classes': 23, 'minimum': 36}, 8: {'classes': 55, 'minimum': 24}, 16: {'classes': 76, 'minimum': 16}, 32: {'classes': 67, 'minimum': 16}, 64: {'classes': 43, 'minimum': 16}, 128: {'classes': 19, 'minimum': 16}, 256: {'classes': 7, 'minimum': 16}, 512: {'classes': 1, 'minimum': 16}}
+Witness (order, count, generators, target) (512, 16, [1, 8, 16, 128, 256], 7)
+Seconds 0.5
+python -u rank4.py 5
+classes 2000 subgroups 15357 size 16 seconds 6.5
+All subgroups 16952 classes 2579 minimum 64 worst classes 90
+By order {1: {'classes': 1, 'minimum': 625}, 2: {'classes': 10, 'minimum': 500}, 4: {'classes': 73, 'minimum': 400}, 8: {'classes': 261, 'minimum': 200}, 16: {'classes': 562, 'minimum': 160}, 32: {'classes': 726, 'minimum': 128}, 64: {'classes': 541, 'minimum': 64}, 128: {'classes': 277, 'minimum': 64}, 256: {'classes': 93, 'minimum': 64}, 512: {'classes': 27, 'minimum': 64}, 1024: {'classes': 7, 'minimum': 64}, 2048: {'classes': 1, 'minimum': 64}}
+Witness (order, count, generators, target) (2048, 64, [1, 4, 16, 64, 256, 512, 1024], 102)
+Seconds 7.0
+python -u extended_bounds.py 
+F3 dimension 6 flat bounds [1, 3, 9, 18, 36, 64, 64] loss <= 49
+F3 dimension 7 flat bounds [1, 3, 9, 18, 36, 72, 128, 128] loss <= 103
+limit 4148928 triples 51 by dimension [((3, 8), 4), ((3, 9), 1), ((5, 6), 3), ((7, 4), 33), ((7, 5), 4), ((11, 4), 4), ((13, 4), 2)]
+minimum margin 146/2401
+python -u structural_bounds.py 
+Bound 1259712 cases 15 dimensions [((3, 6), 14), ((5, 6), 1)]
+Minimum certified margin 2721071/31640625
+Bound 11337408 cases 29 dimensions [((3, 8), 14), ((3, 9), 3), ((5, 6), 11), ((7, 6), 1)]
+Minimum certified margin 7166/390625
+Bound 27000000 cases 8 dimensions [((5, 6), 7), ((7, 6), 1)]
+Minimum certified margin 39991/1000000
+python -u six_bounds.py 
+Exclusive order bound 203297472 numeric cases 16 cyclic exclusions [[7, 6, 1000, 'Sylow 5 in GL6(7) cyclic']]
+Dimensions [((3, 12), 1), ((5, 8), 8), ((7, 6), 7)] minimum margin 153/2401
+python -u rank3_gpu.py 
+{'cases': 67059930, 'minimum': 24, 'maximum': 126, 'axis': [0, 0, 1], 'complement_normal': [0, 1, 1], 'plane_normals': [[0, 1, 0], [1, 0, 0], [1, 3, 0], [1, 5, 0]], 'shift': [0, 0, 0], 'cuda_peak_reserved': 44040192}
+'Synchronization.prescribe_of_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Synchronization.sync_of_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Synchronization.sync_of_two_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Synchronization.commute_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Synchronization.restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Synchronization.glue_zero_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Synchronization.diagonal_of_translated' depends on axioms: [propext, Classical.choice, Quot.sound]
+All requested partial-result checks passed.

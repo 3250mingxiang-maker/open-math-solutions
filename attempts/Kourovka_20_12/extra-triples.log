@@ -1,0 +1,4 @@
+A B C  overlap  relators  clauses  refinements  result
+3 3 5  2  2232  566023  472  UNSAT x2
+3 3 5  1  2232  556073  4  UNSAT x2
+PASS 2 extra cases in 232.8 seconds

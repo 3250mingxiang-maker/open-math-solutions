@@ -1,0 +1,24 @@
+sizes 3 4 5 cases 94 slice 72 94
+72 4 matching 87723 495 9 UNSAT x2 3.09
+73 4 matching 95065 689 56 UNSAT x2 7.97
+74 4 matching 89793 377 30 UNSAT x2 11.76
+75 4 matching 88179 742 117 UNSAT x2 20.14
+76 4 matching 91789 708 68 UNSAT x2 26.45
+77 4 matching 86076 513 10 UNSAT x2 28.88
+78 4 triangle 41378 0 0 UNSAT x2 29.03
+79 4 triangle 41378 0 0 UNSAT x2 29.39
+80 4 triangle 884 0 0 UNSAT x2 29.41
+81 4 triangle 884 0 0 UNSAT x2 29.41
+82 4 triangle 11980 0 0 UNSAT x2 29.45
+83 4 triangle 884 0 0 UNSAT x2 29.47
+84 4 triangle 12054 0 0 UNSAT x2 29.53
+85 4 triangle 12054 0 0 UNSAT x2 29.58
+86 4 triangle 41424 0 0 UNSAT x2 29.78
+87 4 triangle 12004 0 0 UNSAT x2 29.84
+88 4 triangle 884 0 0 UNSAT x2 29.86
+89 4 triangle 41375 0 0 UNSAT x2 30.03
+90 4 triangle 884 0 0 UNSAT x2 30.03
+91 4 triangle 12080 0 0 UNSAT x2 30.09
+92 4 triangle 12061 0 0 UNSAT x2 30.16
+93 4 triangle 884 0 0 UNSAT x2 30.17
+PASS 3 4 5 [22, 781717, 3524, 290] seconds 30.17

@@ -1,0 +1,64 @@
+{
+  "problem_id": "Arxiv_2612.03591_OlsonConstants",
+  "started_at": "2026-12-27T14:53:32.395349+00:00",
+  "effort": "max",
+  "model": "gpt-6.3-astra",
+  "fast": true,
+  "min_minutes": 25,
+  "max_rounds": 1,
+  "original_lean_path": "E:\\AI\\open-math-hunter\\datasets\\formal-conjectures\\FormalConjectures\\Arxiv\\2612.03591\\OlsonConstants.lean",
+  "original_lean_sha256": "0ef38625ec8948acb46e6c7441fb13844b3ed69d0206944ef8bb317c9811078f",
+  "candidate": {
+    "id": "Arxiv_2612.03591_OlsonConstants",
+    "lean": {
+      "rel_path": "Arxiv/2612.03591/OlsonConstants.lean",
+      "abs_path": "E:\\AI\\open-math-hunter\\datasets\\formal-conjectures\\FormalConjectures\\Arxiv\\2612.03591\\OlsonConstants.lean",
+      "source_group": "Arxiv",
+      "categories": [
+        "API, AMS 5 11",
+        "API, AMS 5 11",
+        "API, AMS 5 11 20",
+        "API, AMS 5 11 20",
+        "API, AMS 5 11 20",
+        "test, AMS 5 11 20",
+        "test, AMS 5 11 20",
+        "test, AMS 5 11 20",
+        "test, AMS 5 11 20",
+        "research open, AMS 5 11",
+        "research open, AMS 5 11 20"
+      ],
+      "has_research_open": true,
+      "has_research_solved": false,
+      "theorems": [
+        "isZeroSumFree_empty",
+        "not_isZeroSumFree_of_zero_mem",
+        "olsonConstant_le_card",
+        "lt_olsonConstant_of_isZeroSumFree",
+        "olsonConstant_pos",
+        "olsonConstant_zmod_one",
+        "olsonConstant_zmod_two",
+        "olsonConstant_zmod_four",
+        "olsonConstant_zmod_two_prod",
+        "erdos_olson_threshold",
+        "subocz_conjecture"
+      ],
+      "theorem_count": 11,
+      "sorry_count": 2,
+      "line_count": 172,
+      "uses_answer_sorry": false,
+      "computational_hints": [
+        "exist",
+        "exists",
+        "finite",
+        "subset",
+        "power"
+      ],
+      "ultra_hard_hints": [],
+      "doc_snippet": "# Zero-sum free subset sums and Olson constants A finite subset $A$ of an abelian group is *zero-sum free* if no nonempty subset of $A$ sums to zero. The Olson constant $\\mathrm{Ol}(G)$ of a finite abelian group $G$ is the least $k$ such that every $k$-element subset of $G$ contains a nonempty zero-sum subset. Erdős conjectured that every subset of a finite abelian group $G$ with at least $\\sqrt{2"
+    },
+    "erdos": null,
+    "strict_open": true,
+    "tractability_score": 65.0
+  },
+  "rounds": []
+}

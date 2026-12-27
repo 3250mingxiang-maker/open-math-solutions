@@ -1,0 +1,15 @@
+sizes (4, 3, 5) normalized shapes 86 slice 73 85
+index words clauses refinements slow results elapsed_s
+73 191 884 0 0 UNSAT x2 0.0
+74 467 10377 0 0 UNSAT x2 0.05
+75 490 10394 0 0 UNSAT x2 0.09
+76 490 10389 0 0 UNSAT x2 0.14
+77 491 10376 0 0 UNSAT x2 0.17
+78 191 884 0 0 UNSAT x2 0.19
+79 491 10374 0 0 UNSAT x2 0.22
+80 493 10389 0 0 UNSAT x2 0.27
+81 467 10378 0 0 UNSAT x2 0.31
+82 468 10431 0 0 UNSAT x2 0.36
+83 490 10431 0 0 UNSAT x2 0.41
+84 492 224819 8865 257 UNSAT x2 62.52
+PASS (4, 3, 5) cases, clauses, refinements, slow [12, 320126, 8865, 257] seconds 62.52

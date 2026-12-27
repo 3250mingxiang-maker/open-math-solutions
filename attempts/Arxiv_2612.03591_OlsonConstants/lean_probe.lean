@@ -1,0 +1,42 @@
+import FormalConjecturesUtil
+open Finset AddMonoidAlgebra
+#check AddMonoidAlgebra.single_pow
+#check AddMonoidAlgebra.single_mul_single
+#check AddMonoidAlgebra.coeff_sum
+#check AddMonoidAlgebra.coeff_one_zero
+#check AddMonoidAlgebra.one_def
+#check AddMonoidAlgebra.single_neg
+#check Finsupp.finset_sum_apply
+#check Finsupp.sum_apply
+#check AddSubgroup.closure_induction
+#check Finset.prod_one_add
+#check Finset.prod_mul_distrib
+#check Finset.prod_ite_eq'
+#check sub_pow_char_pow
+#check ZMod.natCast_eq_zero_iff
+#check ZMod.natCast_zmod_val
+#check ZMod.val_natCast_of_lt
+#check Finset.sum_range_id_mul_two
+#check Finset.sum_le_sum_of_subset
+#check Finset.card_image_of_injOn
+#check Finset.sum_image
+#check Real.sq_sqrt
+#check Finset.sum_pos
+#check Finset.sum_bij
+#check Finset.exists_mem_ne_zero_of_sum_ne_zero
+#check Finset.prod_eq_zero
+#check Fintype.card_fun
+#check Pi.single_apply
+#check Pi.single_apply_same
+#check Pi.single_apply_of_ne
+#check AddSubgroup.subset_closure
+#check Finset.sum_pi_single
+#check AddSubgroup.fg_iff
+#check AddMonoidAlgebra.coeff_single
+#check Nat.lt_of_mul_lt_mul_right
+#check Finset.sum_ite_eq'
+#check Finset.sum_nsmul
+#check Finset.prod_pow_eq_pow_sum
+#check ZMod.natCast_self
+variable (p : ℕ) [Fact p.Prime] (G : Type) [AddCommGroup G]
+#synth CharP (AddMonoidAlgebra (ZMod p) G) p

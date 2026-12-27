@@ -1,0 +1,6 @@
+python -u rank4.py 5
+classes 2000 subgroups 15357 size 16 seconds 6.5
+All subgroups 16952 classes 2579 minimum 64 worst classes 90
+By order {1: {'classes': 1, 'minimum': 625}, 2: {'classes': 10, 'minimum': 500}, 4: {'classes': 73, 'minimum': 400}, 8: {'classes': 261, 'minimum': 200}, 16: {'classes': 562, 'minimum': 160}, 32: {'classes': 726, 'minimum': 128}, 64: {'classes': 541, 'minimum': 64}, 128: {'classes': 277, 'minimum': 64}, 256: {'classes': 93, 'minimum': 64}, 512: {'classes': 27, 'minimum': 64}, 1024: {'classes': 7, 'minimum': 64}, 2048: {'classes': 1, 'minimum': 64}}
+Witness (order, count, generators, target) (2048, 64, [1, 4, 16, 64, 256, 512, 1024], 102)
+Seconds 7.0

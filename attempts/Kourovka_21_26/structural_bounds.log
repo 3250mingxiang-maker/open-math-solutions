@@ -1,0 +1,6 @@
+Bound 1259712 cases 15 dimensions [((3, 6), 14), ((5, 6), 1)]
+Minimum certified margin 2721071/31640625
+Bound 11337408 cases 29 dimensions [((3, 8), 14), ((3, 9), 3), ((5, 6), 11), ((7, 6), 1)]
+Minimum certified margin 7166/390625
+Bound 27000000 cases 8 dimensions [((5, 6), 7), ((7, 6), 1)]
+Minimum certified margin 39991/1000000

@@ -1,0 +1,11 @@
+Covered interval 0 70 totals [71, 2710487, 48199, 863]
+Covered interval 73 84 totals [12, 320126, 8865, 257]
+PASS. 441 labelled anchor pairs, 86 orbits, 83 two-engine exclusions.
+Outside these two slices 71 ((1, (0, 1), (0, 1)), (1, (0, 2), (0, 2)))
+Outside these two slices 72 ((1, (0, 1), (0, 1)), (1, (0, 2), (1, 2)))
+Outside these two slices 85 ((1, (0, 1), (0, 2)), (1, (1, 2), (1, 2)))
+Verified log PASS 71 1277475 52435 466 UNSAT x2 610.73
+Inconclusive UNRESOLVED 72 Iteration limit 2028692 1143
+Inconclusive UNRESOLVED 85 Iteration limit 1664067 660
+Including two-pivot jobs: 84 of 86 excluded.
+Unresolved: [72, 85]

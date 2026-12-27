@@ -1,0 +1,64 @@
+{
+  "group_order": 128,
+  "subgroups": 576,
+  "subgroup_orders": {
+    "1": 1,
+    "2": 43,
+    "4": 167,
+    "8": 215,
+    "16": 111,
+    "32": 31,
+    "64": 7,
+    "128": 1
+  },
+  "subspaces": 212,
+  "separating_spaces": 33,
+  "invariant_pairs": 1232,
+  "tests": 1639,
+  "distinct_K": 97,
+  "min_regular_labels": 24,
+  "counts_dim_order_tests": [
+    [
+      2,
+      1,
+      104
+    ],
+    [
+      2,
+      2,
+      64
+    ],
+    [
+      3,
+      1,
+      520
+    ],
+    [
+      3,
+      2,
+      64
+    ],
+    [
+      4,
+      1,
+      535
+    ],
+    [
+      4,
+      2,
+      248
+    ],
+    [
+      4,
+      4,
+      88
+    ],
+    [
+      4,
+      8,
+      16
+    ]
+  ],
+  "failures": 0,
+  "example_failure": []
+}

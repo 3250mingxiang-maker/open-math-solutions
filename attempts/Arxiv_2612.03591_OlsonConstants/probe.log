@@ -1,0 +1,78 @@
+E:\AI\open-math-hunter\attempts\Arxiv_2612.03591_OlsonConstants\lean_probe.lean:2:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+AddMonoidAlgebra.single_pow.{u_1, u_4} {R : Type u_1} {M : Type u_4} [Semiring R] [AddMonoid M] (m : M) (r : R)
+  (n : ℕ) : single m r ^ n = single (n • m) (r ^ n)
+E:\AI\open-math-hunter\attempts\Arxiv_2612.03591_OlsonConstants\lean_probe.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+AddMonoidAlgebra.single_mul_single.{u_1, u_4} {R : Type u_1} {M : Type u_4} [Semiring R] [Add M] (m₁ m₂ : M)
+  (r₁ r₂ : R) : single m₁ r₁ * single m₂ r₂ = single (m₁ + m₂) (r₁ * r₂)
+AddMonoidAlgebra.coeff_sum.{u_1, u_4, u_7} {R : Type u_1} {M : Type u_4} {ι : Type u_7} [Semiring R] (s : Finset ι)
+  (f : ι → R[M]) : (∑ i ∈ s, f i).coeff = ∑ i ∈ s, (f i).coeff
+AddMonoidAlgebra.coeff_one_zero.{u_1, u_4} {R : Type u_1} {M : Type u_4} [Semiring R] [Zero M] : (coeff 1) 0 = 1
+AddMonoidAlgebra.one_def.{u_1, u_4} {R : Type u_1} {M : Type u_4} [Semiring R] [Zero M] : 1 = single 0 1
+AddMonoidAlgebra.single_neg.{u_1, u_4} {R : Type u_1} {M : Type u_4} [Ring R] (m : M) (r : R) :
+  single m (-r) = -single m r
+E:\AI\open-math-hunter\attempts\Arxiv_2612.03591_OlsonConstants\lean_probe.lean:9:7: error(lean.unknownIdentifier): Unknown constant `Finsupp.finset_sum_apply`
+Finsupp.sum_apply.{u_1, u_7, u_8, u_10} {α : Type u_1} {β : Type u_7} {M : Type u_8} {N : Type u_10} [Zero M]
+  [AddCommMonoid N] {f : α →₀ M} {g : α → M → β →₀ N} {a₂ : β} : (f.sum g) a₂ = f.sum fun a₁ b => (g a₁ b) a₂
+AddSubgroup.closure_induction.{u_1} {G : Type u_1} [AddGroup G] {k : Set G}
+  {p : (g : G) → g ∈ AddSubgroup.closure k → Prop} (mem : ∀ (x : G) (hx : x ∈ k), p x ⋯) (zero : p 0 ⋯)
+  (add : ∀ (x y : G) (hx : x ∈ AddSubgroup.closure k) (hy : y ∈ AddSubgroup.closure k), p x hx → p y hy → p (x + y) ⋯)
+  (neg : ∀ (x : G) (hx : x ∈ AddSubgroup.closure k), p x hx → p (-x) ⋯) {x : G} (hx : x ∈ AddSubgroup.closure k) :
+  p x hx
+Finset.prod_one_add.{u_1, u_4} {ι : Type u_1} {R : Type u_4} [CommSemiring R] {f : ι → R} (s : Finset ι) :
+  ∏ i ∈ s, (1 + f i) = ∑ t ∈ s.powerset, ∏ i ∈ t, f i
+Finset.prod_mul_distrib.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s : Finset ι} [CommMonoid M] {f g : ι → M} :
+  ∏ x ∈ s, f x * g x = (∏ x ∈ s, f x) * ∏ x ∈ s, g x
+Finset.prod_ite_eq'.{u_1, u_2} {ι : Type u_1} {M : Type u_2} [CommMonoid M] [DecidableEq ι] (s : Finset ι) (a : ι)
+  (b : ι → M) : (∏ x ∈ s, if x = a then b x else 1) = if a ∈ s then b a else 1
+sub_pow_char_pow.{u_1} {R : Type u_1} [CommRing R] (x y : R) (n : ℕ) {p : ℕ} [hp : Fact (Nat.Prime p)] [CharP R p] :
+  (x - y) ^ p ^ n = x ^ p ^ n - y ^ p ^ n
+ZMod.natCast_eq_zero_iff (a b : ℕ) : ↑a = 0 ↔ b ∣ a
+ZMod.natCast_zmod_val {n : ℕ} [NeZero n] (a : ZMod n) : ↑a.val = a
+ZMod.val_natCast_of_lt {n a : ℕ} (h : a < n) : (↑a).val = a
+Finset.sum_range_id_mul_two (n : ℕ) : (∑ i ∈ range n, i) * 2 = n * (n - 1)
+Finset.sum_le_sum_of_subset.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [AddCommMonoid M] [Preorder M]
+  [CanonicallyOrderedAdd M] {f : ι → M} {s t : Finset ι} (h : s ⊆ t) : ∑ x ∈ s, f x ≤ ∑ x ∈ t, f x
+Finset.card_image_of_injOn.{u_1, u_2} {α : Type u_1} {β : Type u_2} {s : Finset α} {f : α → β} [DecidableEq β]
+  (H : Set.InjOn f ↑s) : #(image f s) = #s
+Finset.sum_image.{u_1, u_2, u_4} {ι : Type u_1} {κ : Type u_2} {M : Type u_4} [AddCommMonoid M] {f : ι → M}
+  [DecidableEq ι] {s : Finset κ} {g : κ → ι} : Set.InjOn g ↑s → ∑ x ∈ image g s, f x = ∑ x ∈ s, f (g x)
+Real.sq_sqrt {x : ℝ} (h : 0 ≤ x) : √x ^ 2 = x
+Finset.sum_pos.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [AddCommMonoid M] [Preorder M] [IsOrderedCancelAddMonoid M]
+  {f : ι → M} {s : Finset ι} [AddLeftStrictMono M] (h : ∀ i ∈ s, 0 < f i) (hs : s.Nonempty) : 0 < ∑ i ∈ s, f i
+Finset.sum_bij.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [AddCommMonoid M] {s : Finset ι}
+  {t : Finset κ} {f : ι → M} {g : κ → M} (i : (a : ι) → a ∈ s → κ) (hi : ∀ (a : ι) (ha : a ∈ s), i a ha ∈ t)
+  (i_inj : ∀ (a₁ : ι) (ha₁ : a₁ ∈ s) (a₂ : ι) (ha₂ : a₂ ∈ s), i a₁ ha₁ = i a₂ ha₂ → a₁ = a₂)
+  (i_surj : ∀ b ∈ t, ∃ a, ∃ (ha : a ∈ s), i a ha = b) (h : ∀ (a : ι) (ha : a ∈ s), f a = g (i a ha)) :
+  ∑ x ∈ s, f x = ∑ x ∈ t, g x
+E:\AI\open-math-hunter\attempts\Arxiv_2612.03591_OlsonConstants\lean_probe.lean:26:7: error(lean.unknownIdentifier): Unknown constant `Finset.exists_mem_ne_zero_of_sum_ne_zero`
+Finset.prod_eq_zero.{u_1, u_4} {ι : Type u_1} {M₀ : Type u_4} [CommMonoidWithZero M₀] {f : ι → M₀} {s : Finset ι}
+  {i : ι} (hi : i ∈ s) (h : f i = 0) : ∏ j ∈ s, f j = 0
+Fintype.card_fun.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [Fintype α] [Fintype β] :
+  Fintype.card (α → β) = Fintype.card β ^ Fintype.card α
+Pi.single_apply.{u_1, u_7} {ι : Type u_1} [DecidableEq ι] {M : Type u_7} [Zero M] (i : ι) (x : M) (i' : ι) :
+  Pi.single i x i' = if i' = i then x else 0
+E:\AI\open-math-hunter\attempts\Arxiv_2612.03591_OlsonConstants\lean_probe.lean:30:7: error(lean.unknownIdentifier): Unknown identifier `Pi.single_apply_same`
+E:\AI\open-math-hunter\attempts\Arxiv_2612.03591_OlsonConstants\lean_probe.lean:31:7: error(lean.unknownIdentifier): Unknown identifier `Pi.single_apply_of_ne`
+AddSubgroup.subset_closure.{u_1} {G : Type u_1} [AddGroup G] {k : Set G} : k ⊆ ↑(AddSubgroup.closure k)
+Finset.sum_pi_single.{u_1, u_4} {ι : Type u_1} {M : ι → Type u_4} [DecidableEq ι] [(a : ι) → AddCommMonoid (M a)]
+  (a : ι) (f : (a : ι) → M a) (s : Finset ι) : ∑ a' ∈ s, Pi.single a' (f a') a = if a ∈ s then f a else 0
+AddSubgroup.fg_iff.{u_3} {G : Type u_3} [AddGroup G] (P : AddSubgroup G) :
+  P.FG ↔ ∃ S, AddSubgroup.closure S = P ∧ S.Finite
+AddMonoidAlgebra.coeff_single.{u_1, u_4} {R : Type u_1} {M : Type u_4} [Semiring R] (m : M) (r : R) :
+  (single m r).coeff = fun₀ | m => r
+Nat.lt_of_mul_lt_mul_right {a b c : ℕ} (h : b * a < c * a) : b < c
+Finset.sum_ite_eq'.{u_1, u_2} {ι : Type u_1} {M : Type u_2} [AddCommMonoid M] [DecidableEq ι] (s : Finset ι) (a : ι)
+  (b : ι → M) : (∑ x ∈ s, if x = a then b x else 0) = if a ∈ s then b a else 0
+Finset.sum_nsmul.{u_1, u_3} {ι : Type u_1} {M : Type u_3} [AddCommMonoid M] (s : Finset ι) (n : ℕ) (f : ι → M) :
+  ∑ x ∈ s, n • f x = n • ∑ x ∈ s, f x
+Finset.prod_pow_eq_pow_sum.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [CommMonoid M] (s : Finset ι) (f : ι → ℕ) (a : M) :
+  ∏ i ∈ s, a ^ f i = a ^ ∑ i ∈ s, f i
+ZMod.natCast_self (n : ℕ) : ↑n = 0
+E:\AI\open-math-hunter\attempts\Arxiv_2612.03591_OlsonConstants\lean_probe.lean:42:0: error: failed to synthesize
+  CharP (ZMod p)[G] p
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.

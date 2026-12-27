@@ -1,0 +1,32 @@
+python -u explore.py 
+1000 390 11 1.3
+2000 560 119 3.3
+3000 756 98 6.7
+4000 888 45 12.3
+5000 480 19 16.7
+6000 480 1019 18.2
+7000 672 139 19.9
+8000 672 1139 21.8
+9000 816 19 24.6
+10000 960 149 28.7
+11000 960 1149 32.5
+12000 960 2149 35.2
+13000 960 3149 38.5
+14000 960 4149 41.5
+15000 960 5149 45.2
+16000 960 6149 53.8
+17000 960 7149 56.8
+18000 960 8149 59.5
+19000 960 9149 62.2
+20000 960 10149 65.1
+21000 960 11149 71.0
+Groups: 21245 orders: 163 perm: 208
+No core intersection for some prime: 18 varying minimal sizes: 0
+No core by order: [(336, 1), (360, 1), (504, 1), (672, 4), (720, 9), (792, 1), (936, 1)]
+At least 3 nonnormal Sylows: 213
+Union bound inconclusive: 0
+ordinary failures: 0 scans: 88483 families: 3910884
+Smallest successful fraction: {'n': 720, 'i': 767, 'perm': True, 'primes': [{'p': 2, 'a': 16, 'core': 1, 'sizes': [1], 'nS': 45, 'm': 1, 'successes': 256}, {'p': 3, 'a': 9, 'core': 3, 'sizes': [3], 'nS': 10, 'm': 1, 'successes': 648}, {'p': 5, 'a': 5, 'core': 1, 'sizes': [1], 'nS': 6, 'm': 1, 'successes': 600}], 'ordinary': [180, 208, 60], 'prescribed': [180, 208, 60]}
+prescribed failures: 0 scans: 94402 families: 4076091
+Smallest successful fraction: {'n': 336, 'i': 208, 'perm': True, 'primes': [{'p': 2, 'a': 16, 'core': 1, 'sizes': [2], 'nS': 21, 'm': 8, 'successes': 256}, {'p': 3, 'a': 3, 'core': 1, 'sizes': [1], 'nS': 28, 'm': 1, 'successes': 324}, {'p': 7, 'a': 7, 'core': 1, 'sizes': [1], 'nS': 8, 'm': 1, 'successes': 294}], 'ordinary': [215, 221, 168], 'prescribed': [20, 28, 1344]}
+Seconds: 72.33
