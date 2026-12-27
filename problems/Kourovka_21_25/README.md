@@ -1,6 +1,7 @@
 # Kourovka Notebook Problem 21.25 (T. Breuer & R. M. Guralnick / T. C. Burness)
 
 - **Author:** Bohao Xue (Zhejiang University)
+- **Zenodo Preprint DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25687670.svg)](https://doi.org/10.5281/zenodo.25687670) ([https://zenodo.org/records/25687670](https://zenodo.org/records/25687670))
 - **PDF Preprint & arXiv Source:** [`preprint/kourovka_21_25_preprint.pdf`](preprint/kourovka_21_25_preprint.pdf) | [`preprint/kourovka_21_25_arxiv_src.tar.gz`](preprint/kourovka_21_25_arxiv_src.tar.gz)
 
 ## Problem Statement
