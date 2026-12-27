@@ -11,4 +11,4 @@ Every entry published here has passed:
 
 | Problem | Source | Answer | Proof & Verification Scope | Audits |
 |---|---|---|---|---|
-| [Kourovka Problem 21.2](problems/Kourovka_21_2/) | Kourovka Notebook (21st ed., M. Amiri, 2026) | **Yes** ($G$ must be simple) | CFSG + computer-assisted proof (two independent Python exact verifiers, GAP CTblLib 1.3.11) + Lean 4.36.0 kernel verification of 9 foundational & order-60 lemmas | 2 independent adversarial referee passes (`fatal_flaws: 0`, `remaining_gaps: 0`) |
+| [Kourovka Problem 21.2](problems/Kourovka_21_2/) | Kourovka Notebook (21st ed., M. Amiri, 2026) | **Yes** ($G$ must be simple) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25679447.svg)](https://doi.org/10.5281/zenodo.25679447) CFSG + computer-assisted proof (two independent Python exact verifiers, GAP CTblLib 1.3.11) + Lean 4.36.0 kernel verification of 9 foundational & order-60 lemmas | 2 independent adversarial referee passes (`fatal_flaws: 0`, `remaining_gaps: 0`) |

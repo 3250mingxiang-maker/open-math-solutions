@@ -1,5 +1,11 @@
 # Kourovka Notebook Problem 21.2 (M. Amiri, 2026)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25679447.svg)](https://doi.org/10.5281/zenodo.25679447)
+
+- **Author:** Bohao Xue (Zhejiang University)
+- **Preprint (Zenodo):** [https://doi.org/10.5281/zenodo.25679447](https://doi.org/10.5281/zenodo.25679447) (Concept DOI: `10.5281/zenodo.25679446`)
+- **PDF & arXiv Source:** [`preprint/kourovka_21_2_preprint.pdf`](preprint/kourovka_21_2_preprint.pdf) | [`preprint/kourovka_21_2_arxiv_src.tar.gz`](preprint/kourovka_21_2_arxiv_src.tar.gz)
+
 ## Problem Statement
 
 > Let $S$ be a finite simple group, and let $G$ be a finite group for which there exists a bijection $f : G \to S$ such that $|x|$ divides $|f(x)|$ for all $x \in G$. Must $G$ necessarily be simple?
