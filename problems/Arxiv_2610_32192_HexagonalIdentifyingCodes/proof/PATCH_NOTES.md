@@ -1,0 +1,5 @@
+# Referee's annotated copy
+
+The two changes concern the exposition. In the optional rigidity appendix the period-index proof now applies the decoded labels only to the parity-preserving subgroup and then uses the index formula. The main manuscript spells out full-neighborhood containment and gives a separate boundary argument covering both square and graph-ball conventions. Use the reproduction section of solution.md from a writable copy of this directory. The original logs and RESULT.json are preserved for provenance. The referee's fresh logs are in the sibling logs directory of the audit workspace. Verification uses no stored log.
+
+The only C++ edit supplies an explicit success return at the end of check_rebate.cpp. The quote exporter renames that entry point to an ordinary function and otherwise generates MSVC warning C4715. The exporter never calls the renamed function. No computational predicate, Lean file or numerical input is changed. The lower certificate's goal field is historical. Its verified floor field governs the calculation.

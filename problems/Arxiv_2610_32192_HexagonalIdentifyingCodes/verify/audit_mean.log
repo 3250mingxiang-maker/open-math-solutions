@@ -1,0 +1,5 @@
+dual data SHA256 6473d24acc3777445c8fbd5b4c1c7f6f8eeac9ee94e8a4531fa0fd2d3d74a0c1
+PASS physical rows 42 156 all 65536 antisymmetry comparisons
+zero coefficient classes for rule, phi, price 12 6 3
+selected incidences by parity 6 6
+PASS symbolic score mean 917809200 * (d - 18/43)

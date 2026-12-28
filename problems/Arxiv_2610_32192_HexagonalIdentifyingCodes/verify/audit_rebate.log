@@ -1,0 +1,31 @@
+entries 82286 expanded 329022 target 2889624 reserve 481604
+exported 0 160233 bounds, floor 2889624
+
+orbits 4227 high 333 canonical prices 82286
+checked 250 quotes 74771 paths 1419295
+checked 500 quotes 102340 paths 2033170
+checked 750 quotes 126238 paths 2292275
+checked 1000 quotes 131086 paths 2392728
+checked 1250 quotes 133251 paths 2394493
+checked 1500 quotes 134795 paths 2395199
+checked 1750 quotes 154361 paths 2438042
+checked 2000 quotes 159107 paths 2503837
+centers 2114 contacts 11149106 quotes 160233 positive demands 156815
+label tuples 9018852 immediate 6495520 cyclic tests 2523332 closed among tested 1104388
+PASS alternative recurrence minimum among tested closed paths 2889624 target 2889624
+
+entries 82286 expanded 329022 target 2889624 reserve 481604
+exported 1 174444 bounds, floor 2889624
+
+orbits 4227 high 333 canonical prices 82286
+checked 250 quotes 83156 paths 2655014
+checked 500 quotes 107537 paths 3037557
+checked 750 quotes 136991 paths 3783405
+checked 1000 quotes 143046 paths 3851671
+checked 1250 quotes 147527 paths 3855185
+checked 1500 quotes 148019 paths 3857866
+checked 1750 quotes 163123 paths 3888384
+checked 2000 quotes 172532 paths 4082147
+centers 2113 contacts 11151883 quotes 174444 positive demands 171319
+label tuples 11590422 immediate 7474428 cyclic tests 4115994 closed among tested 1452045
+PASS alternative recurrence minimum among tested closed paths 2889624 target 2889624

@@ -1,0 +1,29 @@
+dual data SHA256 6473d24acc3777445c8fbd5b4c1c7f6f8eeac9ee94e8a4531fa0fd2d3d74a0c1
+computing all 2^24 face entries
+face words 5777479 min -3495948 max 76230000 sha256 deeb41a567d02c6876719f551f2b60061cd89fdf27ed5b89110479afce312f8d
+enumerating all low stars
+cut 6750000 centers 5833 orbits 503 visits 14649960 stars 4808932 min -4724004
+0:6382 200000:7778 400000:10007 600000:12455 800000:16134 1000000:20462 1200000:25580 1400000:32475 1600000:41709 1800000:51253 
+low representatives 4808932 minimum 1381796
+adverse projections 41419 completions 169652224 legal 56630140 minimum 1381796
+PASS integer floor 1381796
+low corrected representatives 4571712
+10:25062 100:32059 1000:32743 5000:33027 10000:33294 20000:34010 50000:36369 100000:40457 200000:47430 500000:68336 
+intermediate 54-site bound 96395249/229452300 0.4201101884792613
+representatives 4571712 overlap ids 4783645
+cut 6750000 initial 4571712 2993 509 236 135 85 55 28 16 10 3 0 empty radius 11 ball 397
+excluded possible exception at distance 0
+excluded possible exception at distance 1
+excluded possible exception at distance 2
+excluded possible exception at distance 3
+excluded possible exception at distance 4
+excluded possible exception at distance 5
+excluded possible exception at distance 6
+excluded possible exception at distance 7
+excluded possible exception at distance 8
+excluded possible exception at distance 9
+excluded possible exception at distance 10
+at most one high face excluded in 36 symmetry classes
+verified minimum high-face frequency 2/331
+verified lower bound 31909511521/75948711300 0.42014552946074807
+gap to 53/126 12389543/25316237100

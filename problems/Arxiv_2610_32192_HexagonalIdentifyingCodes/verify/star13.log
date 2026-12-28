@@ -1,0 +1,12 @@
+sites 24 in 722 extensions 14464 retained 698
+sites 24 in 698 extensions 13768 retained 698
+sites 54 in 13768 extensions 171322 retained 8226
+sites 54 in 8226 extensions 81418 retained 6128
+sites 54 in 6128 extensions 57076 retained 5228
+sites 54 in 5228 extensions 41440 retained 5000
+sites 54 in 5000 extensions 39028 retained 4952
+sites 54 in 4952 extensions 38428 retained 4940
+sites 54 in 4940 extensions 38260 retained 4940
+SHA256 d1c972cf519a8b4448379ca5862479b5805677e9270a7dcf6bd847deacca75a8
+PASS 38260 words 4580 prices 18302 expanded 804 zero 17686 at margin one
+SHARP 12/28, all 28 stars allowed, 14 of 14 H words outside the reference family

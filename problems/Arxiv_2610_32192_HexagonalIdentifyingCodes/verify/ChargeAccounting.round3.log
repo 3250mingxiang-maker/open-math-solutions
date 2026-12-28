@@ -1,0 +1,5 @@
+'HexagonalCharge.share_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexagonalCharge.inactive_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexagonalCharge.first_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexagonalCharge.total_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexagonalCharge.mean_to_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]

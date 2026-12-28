@@ -1,0 +1,5 @@
+orbits 4227 records 7918793 gaps 1438111 variables 497322
+cached 430564
+end 2889622 256712 479823 1040583 unique 255593 min -2
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+candidate snapbest.json changes 63658

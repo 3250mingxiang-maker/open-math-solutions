@@ -1,0 +1,19 @@
+certificate 9d37a394910d1799da877e8456b3c9d56f6825599dd5c93e434f157557307d70 prices 82286
+using first-layer data from prior run
+potential centers 3872
+step 1 input 4571712 physical supports 2830 retained 2993
+additional active orbits 1234
+entries 82286 expanded 329022 target 2889624 reserve 481604
+centers checked 500 refinements 157927
+centers checked 1000 refinements 209877
+centers checked 1500 refinements 263229
+centers checked 2000 refinements 274132
+centers checked 2500 refinements 280778
+centers checked 3000 refinements 282814
+centers checked 3500 refinements 317484
+centers checked 4000 refinements 331639
+centers 4227 legal contacts 22300989 path checks 438656 compressed rings 7918793 refinements 334677
+high senders refined 149572 special recipients refined 52778
+PASS min 2889624 guaranteed 2889624
+verified lower 53/126 0.42063492063492064
+gap to 53/126 0 0.0

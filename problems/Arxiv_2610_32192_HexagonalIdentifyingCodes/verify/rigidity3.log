@@ -1,0 +1,11 @@
+six 16-site dictionaries of 231 patterns, input Q-words 388
+area 24 (input, extensions, retained) [(388, 2584, 376), (376, 2254, 370), (370, 2242, 370)]
+area 54 (input, extensions, retained) [(2242, 5092, 1120), (1120, 2080, 808), (808, 1480, 694), (694, 1096, 658), (658, 988, 634), (634, 928, 598), (598, 888, 594), (594, 888, 594)]
+area 96 (input, extensions, retained) [(888, 1224, 804), (804, 1092, 804)]
+step (-1, -1) matching pairs 888 overlap keys 724
+step (1, -1) matching pairs 888 overlap keys 724
+step (2, 0) matching pairs 888 overlap keys 724
+step (1, 1) matching pairs 888 overlap keys 724
+step (-1, 1) matching pairs 888 overlap keys 724
+step (-2, 0) matching pairs 888 overlap keys 724
+PASS 804 local words, 378 orientation/phase labels, 5328 directed matches

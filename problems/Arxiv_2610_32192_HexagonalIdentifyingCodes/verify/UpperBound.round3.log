@@ -1,0 +1,2 @@
+'Arxiv.«2610.32192».PeriodicBound.periodic_identifying' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arxiv.«2610.32192».PeriodicBound.upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

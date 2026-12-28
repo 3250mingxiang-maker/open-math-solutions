@@ -1,0 +1,4 @@
+'Arxiv.«2610.32192».PeriodicReduction.patch_identifying' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arxiv.«2610.32192».PeriodicReduction.finite_lower_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arxiv.«2610.32192».PeriodicReduction.upper_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arxiv.«2610.32192».PeriodicReduction.periodic_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]

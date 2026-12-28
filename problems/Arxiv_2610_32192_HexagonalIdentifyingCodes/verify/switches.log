@@ -1,0 +1,3 @@
+switched phases 102,107, both uniform codes and one isolated flip checked
+(5, 1) states 146 edges 147 branch 3285 phase 0 two first returns of length 126, weight 53, offsets [0, 5]
+(8, 3) states 159 edges 160 branch 22305186 phase 1 two first returns of length 126, weight 53, offsets [0, 27]
