@@ -1,0 +1,6 @@
+Lean log: 26 standard axiom lists. Original definition matched.
+Support selection, 3 and 4 rows: 6 66
+(4, 3, 4) labelled anchor pairs 441 orbits 50 native/portable counts identical
+(3, 4, 4) labelled anchor pairs 5742 orbits 264 native/portable counts identical
+(3, 5, 3) labelled anchor pairs 36100 orbits 199 native/portable counts identical
+PASS. 513 cases, 3423849 clauses, 1526 refinements, 167 fallbacks. Five tree orbits.

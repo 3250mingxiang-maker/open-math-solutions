@@ -1,0 +1,20 @@
+paired_columns b57366c0f9398f61ca6566f6253453dabdce1d34879bccf385bdd8d5d4bc3457
+'Kourovka.«20.12».padded_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«20.12».single_under_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«20.12».private_from_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«20.12».paired_private' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«20.12».paired_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«20.12».paired_four_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+support_overlap e58c6b681d971d803ff090c552d19f3df229a04399168563215cee0ba798368a
+'Kourovka.«20.12».one_exit_coset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«20.12».first_domain_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+forest_growth 96e6482fda2ec0e92f6e9c8bc4f363cd412d0e251e9c79465852e2f3487fe84f
+'Kourovka.«20.12».pair_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«20.12».larger_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«20.12».forest_five_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+touched_growth 8ca365cb64c51a5a2a398810dd573bd5c583ebd2e220ac8fb030b524df92f3d6
+'Kourovka.«20.12».touched_away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«20.12».one_untouched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«20.12».touch_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«20.12».touched_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«20.12».five_four_growth' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+index 72 anchors (1, (0, 1), (0, 1)) (1, (0, 2), (1, 2)) base 443 clauses 105604
+stage 0 pivots 32 new clauses 237781 seconds 15.2
+stage 1 pivots 21 new clauses 162031 seconds 24.47
+UNRESOLVED 72 Iteration limit 2028692 1143

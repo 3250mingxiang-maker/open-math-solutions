@@ -1,0 +1,8 @@
+Reference and ordered definition checked. 0cb5e786ceb4383bc18fc19c1ce887f4d46f388af1e853a0e1c3e0b266af3c3e
+Sources 21 partial round2 round3 translated_paths collision_graph marked_grids active_growth free_pairing quotient_maps extra_edges boundary_lines relative_powers midpoint_cover return_letter ratio_peak weighted_moves weighted_padding weighted_arity peak_absorption conjugate_bound row_tests
+COMPILING row_tests 8d133cf604379eabe844e13cb6cfd9b97aa12be5b9125a1e806e5fdacafeb195
+PASS row_tests 461 axiom lists 'Kourovka.«20.12».bad_conjugates' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILING three_rows 0c25f342aec5cd30493026c05f6781478939233cd913877c2ec8b7f9b65036df
+PASS three_rows 4 axiom lists 'Kourovka.«20.12».three_rows_triangle_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILING cycle_rows 9def5db052247225489d2e44f7b874f5cd31daed3c33df8977a0ba8b332770ab
+PASS cycle_rows 4 axiom lists 'Kourovka.«20.12».three_rows_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]

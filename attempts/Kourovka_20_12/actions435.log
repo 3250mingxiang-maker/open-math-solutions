@@ -1,0 +1,10 @@
+case 72 multipliers (163, 103, 103) trees by center (16789, 16789, 10609) distinct formally admissible pairs 38665
+degree 1 transitive assignments 1 rejected by trees 0 SAT tests unrestricted new clauses 0
+degree 2 transitive assignments 4 rejected by trees 0 SAT tests 4 new clauses 1054
+degree 3 transitive assignments 252 rejected by trees 27 SAT tests 225 new clauses 40
+PASS 72 nontrivial actions tested by CaDiCaL and Glucose 229
+case 85 multipliers (181, 115, 115) trees by center (20815, 20815, 13225) distinct formally admissible pairs 49044
+degree 1 transitive assignments 1 rejected by trees 0 SAT tests unrestricted new clauses 0
+degree 2 transitive assignments 4 rejected by trees 0 SAT tests 4 new clauses 4
+degree 3 transitive assignments 252 rejected by trees 27 SAT tests 225 new clauses 0
+PASS 85 nontrivial actions tested by CaDiCaL and Glucose 229

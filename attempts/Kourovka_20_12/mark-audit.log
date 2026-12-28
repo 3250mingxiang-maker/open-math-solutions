@@ -1,0 +1,11 @@
+(4, 4, 4) 01,23 01,23 row labelings 20736 feasible after row symmetry 375 tables 16
+(4, 4, 4) 01,23 01,02,12 row labelings 105408 feasible after row symmetry 2316 tables 111
+(4, 4, 4) 01,23 013,02,12 row labelings 210816 feasible after row symmetry 3192 tables 138
+(4, 4, 4) 01,23 013,023,12 row labelings 328320 feasible after row symmetry 1800 tables 79
+(4, 4, 4) 01,02,12 01,02,12 row labelings 535824 feasible after row symmetry 15876 tables 386
+PASS (4, 4, 4) 730 tables b060430ef80835d730565e9949d3f28b6c35e209baaeb3650e8faa0a06cccfa4
+PASS (4, 4, 4) three coverage controls
+(3, 5, 4) 01,02,12 01,23 row labelings 1344000 feasible after row symmetry 15940 tables 149
+(3, 5, 4) 01,02,12 01,02,12 row labelings 13776000 feasible after row symmetry 137360 tables 1187
+PASS (3, 5, 4) 1336 tables 8ccb1b8b622b42968006783716f7ff0bc339c5fdf0d6a9f85f701eb102d282b5
+PASS (3, 5, 4) three coverage controls

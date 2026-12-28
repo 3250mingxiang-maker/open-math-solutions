@@ -1,0 +1,13 @@
+A B C  overlap  relators  clauses  refinements  result
+3 2 3  2  111  7512  0  UNSAT x2
+3 2 4  2  385  41969  0  UNSAT x2
+3 3 3  2  399  48557  0  UNSAT x2
+3 3 3  1  399  50081  0  UNSAT x2
+3 2 5  2  992  150615  8  UNSAT x2
+4 2 4  2  1010  173196  52  UNSAT x2
+3 3 4  2  1040  186960  16  UNSAT x2
+3 3 4  1  1040  190946  8  UNSAT x2
+3 4 3  2  1034  186784  34  UNSAT x2
+3 4 3  1  1034  193297  15  UNSAT x2
+3 4 3  0  1054  184841  56  UNSAT x2
+PASS 11 cases in 83.3 seconds

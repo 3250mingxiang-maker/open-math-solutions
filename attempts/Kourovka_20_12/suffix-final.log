@@ -1,0 +1,22 @@
+Original matched after CRLF normalization 0cb5e786ceb4383bc18fc19c1ce887f4d46f388af1e853a0e1c3e0b266af3c3e
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+AXIOMS masklogic 8 'Kourovka.«20.12».MaskBan.learn' depends on axioms: [propext, Quot.sound]
+AXIOMS maskresolve 6 'Kourovka.«20.12».coverRun_imp' depends on axioms: [propext, Quot.sound]
+AXIOMS maskpages 3 'Kourovka.«20.12».coverRun_segment' depends on axioms: [propext]
+AXIOMS rup_rules 8 'Kourovka.«20.12».rup_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+AXIOMS rup_store 1 'Kourovka.«20.12».rup_end' depends on axioms: [propext, Quot.sound]
+MATCH generated/horn72_db.lean 56f433b97c2dfb193ec43e2fe023ff91a1a605f9557b31e0c81697bf4bd4ae0d
+AXIOMS horn72_db 1 'Kourovka.«20.12».horn72Last' depends on axioms: [propext]
+MATCH generated/horn72_p21.lean ec1e6131a798c57e9255b01a32cf25e60061bab6d595eb1de747a35856fb5a91
+AXIOMS horn72_p21 23 'Kourovka.«20.12».horn72P21Extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+MATCH generated/horn72_p22.lean 9dbdbef5aa05aa0773fdeb3da2f2021291c22fe5245257afc448d666f1f68d7c
+AXIOMS horn72_p22 23 'Kourovka.«20.12».horn72P22Extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+MATCH generated/horn72_p23.lean 6f68c36c77c79de8ecbe032e305e519c076aee5686542f718f07630174e8aa17
+AXIOMS horn72_p23 23 'Kourovka.«20.12».horn72P23Extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+MATCH generated/horn72_p24.lean 2233dac8e79d09f624ff22a944c93c618bc8238242b554e9206b8d42f52acb7c
+AXIOMS horn72_p24 13 'Kourovka.«20.12».horn72P24Extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+AXIOMS suffix72 1 'Kourovka.«20.12».horn72Finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Starting exact_finish 2026-12-28 16:42:27
+Finished exact_finish 48.76 s
+AXIOMS exact_finish 1 'Kourovka.«20.12».finish72_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: case 72 suffix, 28210 lines, 111 axiom lists

@@ -1,0 +1,10 @@
+Original matched after CRLF normalization 0cb5e786ceb4383bc18fc19c1ce887f4d46f388af1e853a0e1c3e0b266af3c3e
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+MATCH generated/horn72_p24.lean 2233dac8e79d09f624ff22a944c93c618bc8238242b554e9206b8d42f52acb7c
+Starting horn72_p24 2026-12-28 16:22:06
+Finished horn72_p24 331.88 s
+AXIOMS horn72_p24 13 'Kourovka.«20.12».horn72P24Extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+MATCH generated/horn72_p23.lean 6f68c36c77c79de8ecbe032e305e519c076aee5686542f718f07630174e8aa17
+Starting horn72_p23 2026-12-28 16:27:38
+Finished horn72_p23 590.72 s
+AXIOMS horn72_p23 23 'Kourovka.«20.12».horn72P23Extend' depends on axioms: [propext, Classical.choice, Quot.sound]

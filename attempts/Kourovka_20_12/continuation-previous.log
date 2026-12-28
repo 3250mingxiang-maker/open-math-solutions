@@ -1,0 +1,13 @@
+PASS 68 Python scripts rejected -O
+Generated Lean modules 82 index and saved log only
+Outside the Lean build ['generated/horn72_p21', 'generated/horn72_p22', 'generated/horn72_p23', 'generated/horn72_p24', 'generated/horn72_unsat']
+Original definition matched. Lean theorem count 5411 axiom sets [((), 10), (('Quot.sound',), 1), (('propext',), 2256), (('propext', 'Classical.choice', 'Quot.sound'), 3007), (('propext', 'Quot.sound'), 137)]
+PASS 3/3 grids, main RUP hints 89445046 outside RUP hints 18891862
+Total hints in the six static proofs 108336908
+441 labelled anchor pairs, 86 orbits, sizes [(3, 25), (6, 61)]
+Matched CNF digests in semantic and RUP checks for all 84 earlier cases
+Independent earlier clause counts [('overlap', 312), ('structural', 1556439), ('substitution', 2751337)]
+Clauses in all 86 files 7476007
+Earlier cases with fresh RUP traces 84 checked hints 144935340
+Checked RUP hints across the 86 main formulas 222080112
+PASS 86/86. Missing cases or a deleted proof-check record are rejected.

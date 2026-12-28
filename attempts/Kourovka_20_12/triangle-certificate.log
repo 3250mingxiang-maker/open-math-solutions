@@ -1,0 +1,7 @@
+first words 36 denied pairs 454 possible pairs 176 denied triples 64
+second words 24 denied pairs 240 possible pairs 36 denied triples 0
+third words 24 denied pairs 240 possible pairs 36 denied triples 0
+compatible second and third 267 pairings with no direct triangle rejection 44 requiring a joint triangle test 4
+term tests 1067 triangle tests 2198 deductions 304 references 48324
+PASS triangle_bins.lean 14963 bytes
+PASS triangle_data.lean 338868 bytes

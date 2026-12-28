@@ -1,0 +1,7 @@
+dThree 48 comparisons 699 immediate pair exclusions 0 possible local equalities [(('four', 2), 71)]
+dFour 40 comparisons 542 immediate pair exclusions 0 possible local equalities [(('four', 2), 1)]
+fThree 48 comparisons 697 immediate pair exclusions 0 possible local equalities [(('four', 2), 102)]
+fFour 40 comparisons 511 immediate pair exclusions 3 possible local equalities [(('conditional', 2), 324), (('four', 2), 3)]
+tinted 18 comparisons 97 immediate pair exclusions 0 possible local equalities [(('colored', 2), 7)]
+Rejected a missing comparison in each catalog and a substituted local relator
+PASS all five catalogs and bounds without bin or certificate data

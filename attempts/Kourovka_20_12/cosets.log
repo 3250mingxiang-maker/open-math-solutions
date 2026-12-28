@@ -1,0 +1,13 @@
+Ordinary case partitions 21147
+Compatible patterns 3
+x and y (((0, 0), (1, 1)), ((0, 1), (1, 0)))
+x and y (((0, 1), (1, 0)), ((0, 0), (1, 1)))
+x and y (((0, 1), (1, 0)), ((0, 1), (1, 0)))
+PASS. The two-point orbit is closed under both permutations.
+Square exception partitions 115975
+Compatible patterns 3
+x and y (((0, 0), (1, 1)), ((0, 1), (1, 0)))
+x and y (((0, 1), (1, 0)), ((0, 0), (1, 1)))
+x and y (((0, 1), (1, 0)), ((0, 1), (1, 0)))
+PASS. The two-point orbit is closed under both permutations.
+PASS. Exact square-block singletons and 15 possible extra multipliers hitting an old singleton.

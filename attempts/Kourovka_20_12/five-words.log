@@ -1,0 +1,34 @@
+PASS 22 2 0 1 2 removed per step 8 4
+PASS 26 2 0 1 20202 removed per step 15 4 1
+PASS 28 2 0 1 21212 removed per step 15 4 1
+PASS 46 F 0120101210 1212 2121 removed per step 26 10
+PASS 47 F 01010 101 2 removed per step 15 4 4 1
+PASS 48 F 010 10102 201 removed per step 17 6 3 2
+PASS 49 F 01010 1 212 removed per step 15 6 3
+PASS 55 F 01010 101 2 removed per step 15 4 4 1
+PASS 56 F 010 101 21012 removed per step 18 7 3
+PASS 59 F 02010 12021 202 removed per step 22 9 1
+PASS 60 F 01010 10101 2 removed per step 18 4 4 2
+PASS 61 F 01012 10101 210 removed per step 20 7 4 1
+PASS 67 0 02 1201 20 removed per step 11 5
+PASS 71 F 020 10202 201 removed per step 17 8 2 1
+PASS 72 F 020 12102 20121 removed per step 21 7 3 1
+PASS 74 F 02102120 12102121 20102102 removed per step 34 13 1
+PASS 75 F 02120 121 2 removed per step 16 6 2
+PASS 78 F 021 120 212 removed per step 16 6 1 1
+PASS 80 1 0210 12 21 removed per step 11 3 2
+PASS 82 F 010210210 10201021201 21201021202 removed per step 47 11 6 3 1
+PASS 83 F 020 121 2 removed per step 10 5
+PASS 84 F 020 1 202 removed per step 10 3 2
+PASS 85 F 02120 12021 212 removed per step 20 8 4
+PASS 86 F 021 120 212 removed per step 12 5 1
+PASS 87 1 0210 12 21 removed per step 8 4
+PASS 88 F 020 1 2 removed per step 8 3 1
+PASS 94 F 020 12021 202 removed per step 20 7 1
+PASS 96 F 020 12021 202 removed per step 20 7 1
+PASS 97 F 0 120210201201201 20102012012 removed per step 41 11 6 2
+PASS 98 F 010 102 20101 removed per step 17 7 3 1
+PASS 99 F 021020120 12012012101 20102012012 removed per step 47 12 5 3 1
+PASS 104 F 020 1 202 removed per step 10 3 2
+PASS 105 F 0 1 202 removed per step 8 3 1
+PASS {'monoid': 6, 'free group': 27} remaining 29 30 53 57 73 91 and failure control

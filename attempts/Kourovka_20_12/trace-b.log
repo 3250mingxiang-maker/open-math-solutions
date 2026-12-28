@@ -1,0 +1,14 @@
+PASS proof controls, one valid and three invalid traces
+73 PASS RUP 209 variables 884 clauses 16 hints a7a8fce7f7c6f495536e967fff5a9ccc0dd02fd5ba95654880d1759756ccb245
+74 PASS RUP 2327 variables 10377 clauses 6175 hints 5ae16cfd69cec1b49de950428ce3e24fe7974553ca56f3d33bc0f16de815b9eb
+75 PASS RUP 2350 variables 10394 clauses 6657 hints e958f7d088624ac62ff56c86c0f1958aebf0e0332996d68ad092589641c16386
+76 PASS RUP 2350 variables 10389 clauses 6606 hints f96ac3cfe8369cb04bddb8043b269a2d3b413a08e79fbcbf38df436ad70e291e
+77 PASS RUP 2351 variables 10376 clauses 6939 hints ea46631fcbfb3c3fbfed87e53cbe6685ac6c3e509392d56b1e132c9c721f2354
+78 PASS RUP 209 variables 884 clauses 16 hints 14beeb9d5064d0d91e4dd71d7843d46e5417caa46039f68f32b920c63e5572f7
+79 PASS RUP 2351 variables 10374 clauses 5797 hints f1c7475eb390d30a39349726721c29e2bb9fab396241568d3ba9ed9a63fa2eb7
+80 PASS RUP 2353 variables 10389 clauses 6091 hints a50a9a6ea97f1b84e7785b498d843679b669ab0ad2dc4d71904f3d2320d36ecb
+81 PASS RUP 2327 variables 10378 clauses 7403 hints 11b7410bb27642d5220deb55a6e756b657dd57f7dd8f64066f1b2f2b14a1b552
+82 PASS RUP 2328 variables 10431 clauses 6774 hints 6c14d6831f945aa0ec562f0822eee46dc14771553fe51a89c0a608796b8f7121
+83 PASS RUP 2350 variables 10431 clauses 5538 hints fa199e29c9c964648afd56dc2d8ae1a25862b5994097d499c16c8d9afe5f1d5c
+84 PASS RUP 2552 variables 224819 clauses 3452128 hints fbf3495c8b7a42f78434ef596a9cd1e5a55fe55bc077592ec408cf86df7476b5
+PASS 12 previous cases, two SAT engines plus checked CaDiCaL traces

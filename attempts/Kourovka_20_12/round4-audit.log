@@ -1,0 +1,23 @@
+PASS regenerated audit_continuation.py 12 lines de16f78c3491aa38097fcdbaaff316a374b3e33efbbbc591aa6f1053fd8b3ebe
+PASS regenerated audit_five.py 8 lines 2bf6a9c57ccb31aaff6abd27cd65f8ddf82e816228a5110179f75b9652a5e1e6
+PASS regenerated five_paths.py 3 lines b0d097fdf617194c3af3cb4895ff18017d7ba026bb4142dcea1ff70601a579d5
+PASS regenerated check_five_words.py 34 lines 4b987c51915abae6619a600160cd15f506b99e17c6e0116ada56e1f5689e107e
+PASS six-entry record coverage, 128 signed splits and 2424 translations e6e2431777991f584328d821432af9b9b599bbe7f9c44316402922dd346e08b1
+PASS 14 new printed axiom lists and 2 earlier dependencies a09c52b3795764a94a53b53db687a803bd266055c625272e46d8bbcbb77f043d
+PASS bridge-triangles.log 19 of 42 hints 2957387 5e1837ac79956e81b2021e90b8eb716cf4ad13d26a379f02d4b7468fdf819b37
+PASS bridge-pairs.log 0 of 9 hints 0 8136c5a9bfc3bd4f42d91ef87f2d3082a4bb8318935fceba415839521f3984f3
+PASS bridge-more.log 10 of 23 hints 97060702 fecbd01ff9417acbe26e0a1bc6732a8d1775dfba2f874082334b85946cb08acf
+PASS 444 previously open 53 new 29 left 24 auxiliary variables 13616 joins 230061 RUP hints 100018089
+REMAINING 444 0-5,11-15,29-30,33,35,85,88-89,94,97,99-100,102,109
+PASS bridge-projected.log 165 of 257 hints 18654956 3d14b07d74f91a14df51e63d56b0d4d80c4469fb47d87c94034adcd4a3ca4ce7
+PASS bridge-disjoint.log 40 of 113 hints 7438589 77f3293b3b6cb41d3c0c6fc5a20f4758cb6bd85b135cbcfb4f4119efb659e370
+PASS bridge-deep.log 84 of 92 hints 59507152 0dfbbe8792c4d0ba3bc9a26e63658b2290721f1be37c88893d09cb3f8caacf62
+PASS bridge-final.log 7 of 8 hints 25932856 7b018b30726570c1602ddb285cf9ade10f3e066613f6c6917c9e9d3ddae4b119
+PASS bridge-pivot.log 1 of 1 hints 744897 4e462d67f9374829b94cfe8068e41ad1f4a7a25d77f41dff076e0e8c5033614b
+PASS bridge-early.log 29 of 73 hints 27908840 ae20e09052aeb336564aeaae506c750212746ffcb793f9a3efb1f78f1bc55d95
+PASS bridge-middle.log 11 of 20 hints 30650937 3775a0bf6d5c7e8fb453c6e75ae3577d7fc5eab84be8c60d752b6aef8863e78c
+PASS all 1187 projected-triangle patterns excluded, indices 149 through 1335
+PASS 354 previously open 370 new 337 left 33 auxiliary variables 164448 joins 2161954 RUP hints 170838227
+REMAINING 354 8-11,28,30,33-35,49,57-59,61-65,67-72,105,119,121-126,128
+PASS regenerated matching_four.py 41 lines 7e92cc4c0ed9ad2f64346e9970144d390f1eb62c3590df2e91114a578c2a1ae9
+PASS totals {'tables': 366, 'variables': 178064, 'joins': 2392015, 'hints': 270856316} left 57

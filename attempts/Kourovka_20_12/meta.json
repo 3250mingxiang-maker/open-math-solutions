@@ -1,0 +1,110 @@
+{
+  "problem_id": "Kourovka_20_12",
+  "started_at": "2026-12-27T12:46:53.466355+00:00",
+  "effort": "max",
+  "model": "gpt-6.3-astra",
+  "fast": true,
+  "min_minutes": 60,
+  "max_rounds": 6,
+  "original_lean_path": "E:\\AI\\open-math-hunter\\datasets\\formal-conjectures\\FormalConjectures\\Kourovka\\20_12.lean",
+  "original_lean_sha256": "0cb5e786ceb4383bc18fc19c1ce887f4d46f388af1e853a0e1c3e0b266af3c3e",
+  "candidate": {
+    "id": "Kourovka_20_12",
+    "lean": {
+      "rel_path": "Kourovka/20_12.lean",
+      "abs_path": "E:\\AI\\open-math-hunter\\datasets\\formal-conjectures\\FormalConjectures\\Kourovka\\20_12.lean",
+      "source_group": "Kourovka",
+      "categories": [
+        "research open, question, AMS 20"
+      ],
+      "has_research_open": true,
+      "has_research_solved": false,
+      "theorems": [
+        "kourovka_20_12"
+      ],
+      "theorem_count": 1,
+      "sorry_count": 1,
+      "line_count": 54,
+      "uses_answer_sorry": false,
+      "computational_hints": [
+        "exist",
+        "exists",
+        "finite",
+        "subset"
+      ],
+      "ultra_hard_hints": [],
+      "doc_snippet": "# Conjecture 20.12 by G. M. Bergman *Reference:* [The Kourovka Notebook](https://arxiv.org/abs/1401.0300v52), Problem 20.12."
+    },
+    "erdos": null,
+    "strict_open": true,
+    "tractability_score": 90.0
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "elapsed_sec": 3621.8,
+      "exit_code": 0,
+      "status": "PARTIAL_PROGRESS",
+      "progress_in_last_round": "steady_progress",
+      "hard_barrier": false,
+      "promising_next_angle": "For (4,3,4), (3,4,4) and (3,5,3), encode every unique grouped output and the two-sided neighbors implied by crossing its lifts. Learn exclusions when the marked outputs can be covered by one commuting family of left directions and one of right directions, using the simultaneous directional lemma in Section 4."
+    },
+    {
+      "round": 2,
+      "elapsed_sec": 4854.7,
+      "exit_code": 0,
+      "status": "PARTIAL_PROGRESS",
+      "progress_in_last_round": "steady_progress",
+      "hard_barrier": false,
+      "promising_next_angle": "For (4,3,5), case 72 requires a nonamenable middle subgroup of index at most three. Split on its transitive coset actions. In cases 72 and 85 use Section 14 to eliminate v and w by spanning-tree contacts, impose a positive relation of degree at most two in u and require J intersect uJu^(-1) to be nontrivial. For larger inputs use the arbitrary right-padding test (7) and the alternating relation test (9)."
+    },
+    {
+      "round": 3,
+      "elapsed_sec": 2747.9,
+      "exit_code": 0,
+      "status": "PARTIAL_PROGRESS",
+      "progress_in_last_round": "steady_progress",
+      "hard_barrier": false,
+      "promising_next_angle": "Use the no-six-cycle theorem and |AB| ≥ 10 to restrict additional lifts and possible partners in the 370 mixed tables listed in continuation-audit.log. At equality |AB| = 10, use the connected middle graph to reduce to a two-generator group. For the 53 equal-size tables, treat the two conditional cases 0 and 5 separately. For the unrestricted problem, test the conjugate lists in section 164 against the positive-scaling criterion of section 174."
+    },
+    {
+      "round": 4,
+      "elapsed_sec": 4105.6,
+      "exit_code": 0,
+      "status": "PARTIAL_PROGRESS",
+      "progress_in_last_round": "steady_progress",
+      "hard_barrier": false,
+      "promising_next_angle": "For each of the 33 mixed markings impose the exact possible first grids and simultaneous replacement matchings from section 181 inside the group formula. In a four-edge first tree all middle letters lie in the normalized two-generator subgroup. A disjoint matching at the last cut writes C as two pairs with one unknown relative right translate. A singleton of the first pair must be matched from the second, forcing that translate. Use this together with the short generator changes that resolved 464. For 444 do not use the conditional hypotheses of 0 and 5 until their prerequisites hold. The general converse still requires an argument at unbounded sizes and arities."
+    },
+    {
+      "round": 5,
+      "elapsed_sec": 4080.6,
+      "exit_code": 0,
+      "status": "PARTIAL_PROGRESS",
+      "progress_in_last_round": "steady_progress",
+      "hard_barrier": false,
+      "promising_next_angle": "For the 13 D,T cases of (4,4,4), use the proved off-diagonal collision in section 188. Enumerate equalities between blocks sharing a row or column to eliminate z or w, then force the other from a unique position of the smaller input. Combine all compatible replacement markings with these two- or three-generator relations. The other 11 cases are D,D. The hypotheses of section 167 for 0 and 5 remain conditional. A full converse would still require unbounded sizes and arities."
+    },
+    {
+      "round": 6,
+      "elapsed_sec": 5891.8,
+      "exit_code": 0,
+      "status": "PARTIAL_PROGRESS",
+      "progress_in_last_round": "steady_progress",
+      "hard_barrier": false,
+      "promising_next_angle": "In matching indices 0–3 use section 194 to branch on one of 19 possible internal middle eliminations per block, 32 row shifts or at most 83 column shifts. Use the resulting lower-rank systems with every compatible replacement matching, forbid triangles of active exact doubles and use the contact and quotient restrictions. The diagonal checks rule out only the subcase without contact along a row or a column. The diagonal restriction is unresolved for index 13. Section 193 still reduces it to adjoining one element whose square lies in the tenth power of the middle difference set."
+    },
+    {
+      "round": 7,
+      "elapsed_sec": 3996.1,
+      "exit_code": 0,
+      "status": "PARTIAL_PROGRESS",
+      "progress_in_last_round": "steady_progress",
+      "hard_barrier": false,
+      "promising_next_angle": "For 2 and 3 use sections 194 and 199. In the branch with exactly the marked binary repeats and no local elimination, choose four disjoint mergers among the 32,106 possibilities per marking. Eliminate z using a cross-block merger, keep the other relations, and require both w-neighbors for each single. Allow further mergers. Handle the inner-elimination and binary-contact branches separately. For 4, 5 and 11–15 impose every replacement matching, the middle partition crossing and the component tests of section 200, including after reversal. The diagonal branch of 13 remains unresolved."
+    }
+  ],
+  "finished_at": "2026-12-28T13:49:04.117748+00:00",
+  "total_elapsed_sec": 20822.2,
+  "exit_code": 0
+}

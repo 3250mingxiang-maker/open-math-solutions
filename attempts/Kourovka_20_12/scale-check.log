@@ -1,0 +1,8 @@
+COMPILING scaled_grid b4f77e17c846bebbbc201aa2c0ce2e172c9dc6271e8c21f15d7412acccf9e426
+PASS scaled_grid 8 axiom lists 'Kourovka.«20.12».Scaled.grid_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILING signed_shifts 067b0720ca64f4f544962f5ba8dd612cdd6980e2727b5f643c49ec9856a02a4f
+PASS signed_shifts 7 axiom lists 'Kourovka.«20.12».SignedShifts.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILING shift_layers 310433cf1d70b930742e15913a13efcb63791cb6be1b7db3116d9599c54eb8a3
+PASS shift_layers 3 axiom lists 'Kourovka.«20.12».shifts_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILING scaled_lift 7c5d45a43587aa11ff49f8940a1c69d433f83d27e029c6b10ffe016d738d52ce
+PASS scaled_lift 3 axiom lists 'Kourovka.«20.12».Scaled.supports_of_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,21 @@
+PASS reference and ordered definition 0cb5e786ceb4383bc18fc19c1ce887f4d46f388af1e853a0e1c3e0b266af3c3e
+PASS 28 Lean axiom lists 5f7d28c92d920dc5708a7e63a77861972795889ca06b7d93d8234d18ebea15f4 source 2371655c328b664a34e68ac1bc112e8de7699065cbb4012f392e4b7e49a17188
+PASS prior ledger bab8791afc0ad8574decd030902613eb0ff7fc84cb1d2f11e5b31bbf014eef5f 444 0-5,11-15
+PASS signed-word cover (0) 12 + 12 + 1 (1) 19 + 7 + 15 + 20
+PASS indices 2,3 formal merger choices 43 each, disjoint quadruples 27024 + 4848 + 234
+PASS coset cover 33 partitions, 7 by reversal, 26 systems, replacement 13 to 4
+PASS component radii (middle,opposite) repeated 36,147 incident 12,51 disjoint 9,39
+PASS 0 inner {'systems': 12, 'joins': 69683, 'units': 224, 'clauses': 688425, 'hints': 22866539}
+PASS 0 row {'systems': 12, 'joins': 54023, 'units': 0, 'clauses': 640679, 'hints': 38274855}
+PASS 0 square {'systems': 1, 'joins': 6183, 'units': 0, 'clauses': 58956, 'hints': 2173879}
+PASS 1 inner {'systems': 19, 'joins': 174021, 'units': 435, 'clauses': 1342126, 'hints': 139885245}
+PASS 1 row {'systems': 7, 'joins': 71832, 'units': 0, 'clauses': 517529, 'hints': 37765593}
+PASS 1 col {'systems': 15, 'joins': 104120, 'units': 0, 'clauses': 960339, 'hints': 94162990}
+PASS 1 link {'systems': 20, 'joins': 316036, 'units': 0, 'clauses': 1825038, 'hints': 485443849}
+PASS coset first {'systems': 21, 'joins': 127120, 'units': 0, 'clauses': 1431573, 'hints': 47471826}
+PASS coset last {'systems': 5, 'joins': 35732, 'units': 0, 'clauses': 363213, 'hints': 22203577}
+PASS rejected missing and extra cases, invalid rotation, false unit and extraneous assumption
+PASS bank d988ba50f6724d948c242830d437c747e88312dc0cdb7eb4bb821e9c40433407 ledger 901ed04a594a546cb5d0a3a2d3050b72db6bd53990a9c700231f1c9f31bec8b5
+PASS TOTAL {'systems': 112, 'joins': 958750, 'units': 659, 'clauses': 7827878, 'hints': 890248353}
+REMAINING 444 2-5,11-15
+PASS group witnesses and DIMACS digests. Use --replay to regenerate LRAT.

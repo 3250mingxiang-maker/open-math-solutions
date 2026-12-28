@@ -1,0 +1,18 @@
+PASS 441 raw paired choices, 375 with possible partners, 16 matching orbits
+PASS 0 demands 14 14 contacts 64 0 selections 0 by join depth 0 0 0
+PASS 1 demands 14 14 contacts 46 0 selections 0 by join depth 0 0 0
+PASS 2 demands 12 12 contacts 68 0 selections 0 by join depth 0 0 0
+PASS 3 demands 12 12 contacts 63 0 selections 0 by join depth 0 0 0
+PASS 4 demands 15 15 contacts 39 0 selections 0 by join depth 0 0 0
+PASS 5 demands 16 16 contacts 20 20 selections 16 by join depth 0 16 0
+PASS 6 demands 4 14 contacts 40 58 selections 77 by join depth 0 75 2
+PASS 7 demands 9 14 contacts 2 0 selections 0 by join depth 0 0 0
+PASS 8 demands 7 12 contacts 4 0 selections 0 by join depth 0 0 0
+PASS 9 demands 10 12 contacts 64 0 selections 0 by join depth 0 0 0
+PASS 10 demands 7 15 contacts 0 0 selections 0 by join depth 0 0 0
+PASS 11 demands 12 12 contacts 7 7 selections 1 by join depth 0 1 0
+PASS 12 demands 15 12 contacts 65 0 selections 0 by join depth 0 0 0
+PASS 13 demands 10 16 contacts 19 0 selections 0 by join depth 0 0 0
+PASS 14 demands 2 16 contacts 24 44 selections 34 by join depth 0 34 0
+PASS 15 demands 14 10 contacts 46 0 selections 0 by join depth 0 0 0
+PASS generator bound 3, all 16 matching cases, 128 final selections

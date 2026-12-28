@@ -1,0 +1,11 @@
+4 columns, singles 14 contact counts [((), 2), ((3,), 92)]
+within one family, compatible subsets 7469 1
+internal [] covers 0 joint survivors 0
+internal [(-2, -2, 1, 1, -2, -1)] covers 0 joint survivors 0
+internal [(-2, -2, 1, 2, -1, -1)] covers 0 joint survivors 0
+5 columns, singles 20 contact counts [((), 2), ((3,), 92), ((4,), 64), ((4, -3), 64)]
+within one family, compatible subsets 7469 1340
+internal [] covers 134 joint survivors 0
+internal [(-2, -2, 1, 1, -2, -1)] covers 0 joint survivors 0
+internal [(-2, -2, 1, 2, -1, -1)] covers 0 joint survivors 0
+PASS both parallel-prefix cases independently

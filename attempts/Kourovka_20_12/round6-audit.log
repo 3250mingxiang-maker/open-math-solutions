@@ -1,0 +1,29 @@
+PASS reference and ordered definition 0cb5e786ceb4383bc18fc19c1ce887f4d46f388af1e853a0e1c3e0b266af3c3e
+PASS 22 axiom lists 1713755c68c631ddc687185ad934f43dd8673f9246aa490621d882b664f30e55 Lean source 2ae54862de0074b5dd3fb477f0579011e47401ca451c10b92433ba3a9b09e560
+PASS prior ledger 9c38edebeda1dacc3aa6f9abb86dedb3ab2d15843820b5a8c4233db90dc071ed 444 0-5,11-15,29-30,33,35,85,88-89,94,97,99-100,102,109
+PASS crossed triangles 29,97,99-100 row coordinates 30,33,35,94
+PASS 12 local labels, 66 comparisons, 26 identity words, one exceptional pair, 19 nondegenerate one-letter eliminations
+PASS parallel cases (index, row-shift words, column-shift words) [(0, 32, 82), (1, 32, 83), (2, 32, 83), (3, 32, 83)]
+PASS generator bound 3, all 16 matching cases, 128 final selections 5767ae673c8e81c100ed21357ddc7fc405d43ac034c5f862d8a913d2ea8d808a
+PASS abelian quotients, 14906994 terminal visits, order <= 120, preliminary primes <= 43 adfd9897c4e98d01e4af85d8d6ca87be0fc7f5289b63d5bd86e5a54cd7839cf4
+PASS characters 114837745 projective vectors, 164032 retained 688b5e6df336ae7b32b28976d466d18e26784567c4f220e84cc5e15a1352dcd4 9addea19003a419a9356982f0745ade0edc88db8b34be4255aaae392e37f2407
+PASS bit-parallel unit propagation 7986 remaining 934cbdbda50be11294a650c5b9b8c74eeb526cea5686e7360aae36cbbd220579
+PASS 94 extra suffixes, 15 impossible triangle pairs and 18 spare lifts
+PASS 94 fixed, 63 alternative positions, seven local exclusions, 37 remaining words
+PASS twice {'systems': 4, 'joins': 219489, 'units': 182, 'clauses': 795084, 'hints': 169236874, 'conflicts': 0}
+PASS spare {'systems': 4, 'joins': 96888, 'units': 0, 'clauses': 478997, 'hints': 18147088, 'conflicts': 0}
+PASS ends {'systems': 1, 'joins': 6990, 'units': 30, 'clauses': 54070, 'hints': 333331, 'conflicts': 0}
+PASS other {'systems': 3, 'joins': 64099, 'units': 137, 'clauses': 291207, 'hints': 7891478, 'conflicts': 0}
+PASS fixed {'systems': 3, 'joins': 140441, 'units': 222, 'clauses': 520495, 'hints': 54261208, 'conflicts': 0}
+PASS s94 {'systems': 18, 'joins': 15484, 'units': 748, 'clauses': 480495, 'hints': 980567, 'conflicts': 0}
+PASS f94 {'systems': 37, 'joins': 327019, 'units': 2338, 'clauses': 1983111, 'hints': 104307031, 'conflicts': 0}
+PASS diagonal {'systems': 10, 'joins': 248534, 'units': 0, 'clauses': 1186975, 'hints': 420411150, 'conflicts': 50}
+PASS prime {'systems': 11, 'joins': 7892, 'units': 0, 'clauses': 543784, 'hints': 295670609, 'conflicts': 0}
+PASS transfer units beyond the elementary test 744
+PASS bank be5c5f9802838046e701715ccc3d7ed0d95bdd1945589cbd576cbd68183ff8a8 ledger 0c0106fb0ed94701ddb9a1ab1d150eef7ac8797c65c0c60403d5fcdd520d4435
+PASS rejected invalid rotation, trivial unit, two illegal branches, out-of-scope index and truncated Klein witness
+PASS TOTAL {'systems': 91, 'joins': 1126836, 'units': 3657, 'clauses': 6334218, 'hints': 1071239336, 'conflicts': 50}
+PASS 444 removed 29-30,33,35,85,88-89,94,97,99-100,102,109 diagonal only 0-5,11-12,14-15
+PASS all 11 matching cases, no prime divisor greater than 17 in the normalized abelianization
+REMAINING 444 0-5,11-15
+PASS all group witnesses and formula digests. Use --replay to regenerate LRAT.

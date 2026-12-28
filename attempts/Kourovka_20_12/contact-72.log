@@ -1,0 +1,17 @@
+case 72 Python 3.12.14 python-sat 1.9.dev27 CaDiCaL 2.1.2
+PASS proof controls, one valid and three invalid traces
+case 72 before saturation 172066 H words 3187
+after elimination 1652841
+wrote 5626 variables 1901195 clauses
+DIMACS SHA256 10fe5330039c2870ccf452cf617d88935654f30e34e2532b5777c80ff8646108
+independent trees 72 (163, 103, 103) [16789, 16789, 10609] 38665
+degree 1 assignments 1 impossible tree images 0
+degree 2 assignments 4 impossible tree images 0
+degree 3 assignments 252 impossible tree images 27
+PASS negative controls for structural clauses and word implications
+structural clauses 42958 word variables 3556
+PASS 72 5626 variables 1901195 clauses [('elimination', 1021), ('middle', 49), ('middle overlap', 1231), ('rank two', 262033), ('substitution', 1354941), ('three words', 238962)]
+CaDiCaL UNSAT
+PASS RUP 5626 variables 1901195 clauses 33834986 hints
+Kissat 4.0.4 UNSAT
+PASS 72 5626 1901195 UNSAT x2 and checked RUP

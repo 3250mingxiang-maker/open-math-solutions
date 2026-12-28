@@ -1,0 +1,12 @@
+Outside J, case 85
+Retained 1077774 clauses before imposing coset conditions
+DIMACS SHA256 013bc3df984e1d6f06a8f81a3fa927b127cba3942dd8e461baac4b9eebe8a724
+PASS negative controls for structural clauses and word implications
+structural clauses 42958 word variables 2597
+Checked 2020 outside conditions. No amenability test used.
+PASS 85 4670 variables 1079794 clauses [('elimination', 951), ('substitution', 895904), ('three words', 137961)]
+PASS proof controls, one valid and three invalid traces
+CaDiCaL UNSAT
+PASS RUP 4670 variables 1079794 clauses 11069616 hints
+Kissat 4.0.4 UNSAT
+PASS outside 85 4670 1079794 UNSAT x2 and checked RUP

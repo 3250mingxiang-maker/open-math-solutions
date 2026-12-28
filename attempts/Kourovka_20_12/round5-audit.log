@@ -1,0 +1,52 @@
+PASS reference and ordered definition 0cb5e786ceb4383bc18fc19c1ce887f4d46f388af1e853a0e1c3e0b266af3c3e
+PASS 5 axiom lists 466dbe02c4b1953ba79c020ca522d728464fbc42e4a7805adff66a1fdb483d70 Lean source 93ec0c93a1039a8e613d438a1eb699b6c139c4fecf75232a168fa6589b51c1b0
+PASS earlier ledger 34d8ea36e60b89ca0205de9a373f892b3d9db4bf70ea8f71adea26942759462d
+PASS fork5 systems 14 joins 360610 units 587 hints 47965780 bank 070ef8e7029443d55987c021f8202d6566d182da44a5b1957963b59a9019614f log a22ad2373b1505b9c925e3a18ecf9f5cd2faeb629b53ac23b9b49a81bd91fa1a
+PASS fork5b systems 6 joins 184949 units 240 hints 17295661 bank 9be0ea3753a448c2ffd7f2512e4a44eb1327b68bd732605a72a5e1c5823cd249 log 6c439158e937dde98776cf9a249a4c87d779a5e768389aee872b85a25bfbb860
+INTERMEDIATE 13 9-11,35,57,61,63-65,70,72,123,126
+SPLIT 9 2 01 12 03 23
+SPLIT 10 2 01 12 03 24
+SPLIT 11 2 01 12 03 34
+SPLIT 35 2 01 12 23 34
+SPLIT 57 2 01 12 30 23
+SPLIT 61 2 01 12 30 23
+SPLIT 63 2 01 12 30 24
+SPLIT 64 2 01 12 30 34
+SPLIT 65 2 01 12 30 34
+SPLIT 70 2 01 12 31 02
+SPLIT 72 2 01 12 31 24
+SPLIT 123 2 01 21 23 04
+SPLIT 126 2 01 21 23 34
+PASS cores5 systems 11 joins 32973 units 286 hints 661540 bank ae1a5c706fd052f775da7e2c32b990aba34b773bf858811669c668b2265e9e28 log 5a348aef30d6b6e9d2bf08a99b8547fc5921676462637d0e9edb86b6d62036f9
+CYCLES 4 18 2 []
+CYCLES 6 66 4 []
+CYCLES 8 258 10 ['01010212', '01021012']
+PASS normalized forbidden relators 46
+PASS fork5c systems 2 joins 66424 units 77 hints 22236155 bank ae925ed3ca888ecadd89e213ad42bba96267b234acc8dd30048e09f2b0d7f962 log a8cac56f172be58496d389558b9cdba5c95921d59614112f7ab593448d7097a4
+PASS fork5d systems 1 joins 24503 units 40 hints 3221094 bank 6f878bf8b9ddde8c471b00857032487ded28190b1f3d1de8ebb8467725368777 log d24db05ad84823234a89dad1bbc1b92e608281c966af30066d9a1a0f20922428
+PASS fork5e systems 2 joins 31251 units 74 hints 933557 bank a31548e1c843c677c70dde3f6e4edd68205ea68be2722d78be0fff5d9c71cba7 log 69d86bf45767b5a8df359b14d6d3878f6b720574f7f27f04995ece3065db7262
+PASS fork5f systems 2 joins 78021 units 89 hints 50186837 bank 74991e9417afdc4828e44fb1f70191084c4c90d56894844a829616e949a122d8 log e496e8096ba4ab9cd9656f5e8e3cae1b643b3376ff59b02eb4dd1d91ea39b81a
+PASS fork5g systems 1 joins 20489 units 39 hints 3676828 bank 38b5a21e2fbf2a68b5cfb06bc9ac7266ccc9c0bf9d380523b6d81967529af1f9 log bbf37eb0ce0442de0fc2d00456172fa5b019d79d4cf0014d22bfed5278d3891e
+INTERMEDIATE 5 11,35,64,72,126
+SPLIT 11 {'three': 2, 'two': 6, 'previous': 5}
+SPLIT 35 {'three': 2, 'two': 6, 'previous': 5}
+SPLIT 64 {'three': 2, 'two': 6, 'previous': 5}
+SPLIT 72 {'three': 2, 'two': 6, 'previous': 5}
+SPLIT 126 {'three': 2, 'two': 6, 'previous': 5}
+PASS connect5 systems 15 joins 78321 units 400 hints 3513379 bank 52a712dd0ccd43eeeca8c2312266ad85c837f14951cd6150385cf1cd391a3e18 log 4a287c1b0177369680a2cbddf0c26f73021dac7e1d6496b4177429f86eedb863
+PASS fork5h systems 1 joins 72880 units 49 hints 39164004 bank 918e2a29d7667e28d5353865ae8e24104238c2ebd57cfb3ec401f2246dfff826 log 00970044c8e291f4618dec767ca617c682ac05240cffbf37947493d9b6e448de
+PASS fork5i systems 1 joins 56360 units 43 hints 51817549 bank 52e65c2451078d2e8a7913b79ea446a8d371bbb1e9ad06abd4eb83f653fe9034 log 26cccac5e9750c1036d78d79317b9c80dd60c6631eb60b66aa7b2200e9dd034b
+PASS fork5k systems 1 joins 76809 units 50 hints 41739360 bank 383687db7e37032b98d6e290ea19c077a3d20e922127a2bd24535abdbd439ce4 log 59a0af30e433b3ab3fe06d0bd54d0ea45a215253afcbea28333eaf5dc5c976e8
+PASS fork5j systems 1 joins 88858 units 58 hints 34112926 bank 679e2b7c3bb37199d7671e3b0e1f03931365ceb7583ca3e6c4c969319b2da43e log 1383b992da9cdc1bd03e5c4dc557d4a5b31f14d3064f6c98ea49c757584a4d36
+PATH conflict clauses 1
+PASS fork5l systems 1 joins 85983 units 69 hints 40465891 bank 0c9d71f78799cd00f53496e3454ac8169689d081ac95e26f5957f6f306bf0247 log 0d79787e4057c5cf798e60ed4fbc7942daa30950c0a61ba3a8c292c93de7d158
+PASS 13 D,T markings, 52 two-chain orientations. Residual orientations [(85, '23', '31'), (88, '23', '31'), (89, '23', '31'), (102, '23', '13')]
+PASS diag5 systems 10 joins 156289 units 358 hints 14096640 bank a8a6216e2e9be8ee80e3fcf21ba440b4a065365ad8a2985372254bd12feb54ef log 76c677a1ba57fdeb8c9c5755b305fd223652bc5b9ea642f134ef8ec17d02161b
+PASS diag5b systems 3 joins 45945 units 0 hints 13614130 bank 20a00ae4930cdc3c02c08cdf79da63d082a6d249c09e9b5524392d5de00075c2 log dc3d0d6cde13fc91279385da99be79debc48075c0d4bdd825ea38a71863a99e8
+PASS 444 diagonal restrictions 29-30,33,35,85,88-89,94,97,99-100,102,109 main exclusions 0
+PASS rejected invalid substitution, unit, rotation, joined word and removed index
+PASS checked input systems {'main_systems': 33, 'main_joins': 1147137, 'main_units': 1415, 'main_clauses': 4479658, 'main_hints': 352815642, 'local_systems': 26, 'local_joins': 111294, 'local_units': 686, 'local_clauses': 449509, 'local_hints': 4174919, 'diagonal_systems': 13, 'diagonal_joins': 202234, 'diagonal_units': 358, 'diagonal_clauses': 1045286, 'diagonal_hints': 27710770}
+PASS 354 previous 33 removed 33 remaining 0
+REMAINING 354 none
+REMAINING 444 0-5,11-15,29-30,33,35,85,88-89,94,97,99-100,102,109
+PASS full group reconstruction and formula digests. Use --replay to regenerate LRAT.

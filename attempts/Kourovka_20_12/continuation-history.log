@@ -1,0 +1,8 @@
+PASS conditional support check [('retained', 5), ('second matching', 7), ('triangle', 4)]
+354 [('clauses', 9649495), ('derivation', 0), ('eliminations', 153), ('hints', 53079422), ('inconsistent', 13), ('overlap', 25095), ('proved', 108), ('records', 121), ('refinements', 99980), ('slow', 29301), ('structural', 4525575), ('substitution', 5098825), ('variables', 283419)]
+PASS 354 mutations and row coverage 307e0e4465b33e5a031be267bfd26943e4c9d4eab229fa49a71baf6ba5920021
+444w [('clauses', 539021), ('derivation', 678), ('eliminations', 0), ('hints', 4719810), ('overlap', 0), ('proved', 2), ('records', 2), ('refinements', 10275), ('slow', 279), ('structural', 136204), ('substitution', 402139), ('variables', 6502)]
+PASS 444w mutations and row coverage 367b8cfaf46aa34add3cd8f1701e5d8f93b49445d7f3855a9ccf2c413e9d86fa
+444 [('clauses', 22786940), ('derivation', 2033), ('eliminations', 774), ('hints', 337395211), ('inconsistent', 151), ('overlap', 5030), ('proved', 470), ('records', 621), ('refinements', 140765), ('slow', 6930), ('structural', 15018613), ('substitution', 7761264), ('variables', 1049821)]
+PASS 444 mutations and row coverage 57bbc33a7e6a2ce49ce71fac033926bffcca116fd088978e689542ddbcfad504
+PASS checkpoint only, 1324 main tables open [('clauses', 32975456), ('derivation', 2711), ('eliminations', 927), ('hints', 395194443), ('inconsistent', 164), ('overlap', 30125), ('proved', 580), ('records', 744), ('refinements', 251020), ('slow', 36510), ('structural', 19680392), ('substitution', 13262228), ('variables', 1339742)]

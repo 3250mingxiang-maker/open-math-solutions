@@ -1,0 +1,8 @@
+PASS full grids, orbits 106 labelled with fixed double 4836
+SHA256 219db324e5026fa45948eebd0d361338a01301ba31ba3aaeaf374ffe628a7e7b
+PASS cases {'collapse': 2, 'cycle': 2, 'dual': 19, 'forest': 37, 'row': 45, 'square': 1}
+PASS forest edge counts {4: 30, 3: 7}
+PASS surviving circuits [(57, '0011 0112 0322 0423 1420'), (91, '0011 0213 0123 0422 1024')]
+PASS proper-subset incidence condition on every surviving grid
+PASS largest multiplier list 15 max radius 3
+PASS both truncated-witness controls
