@@ -1,0 +1,26 @@
+CaDiCaL 2.1.2 with --plain --lrat --no-binary
+Case 71
+71 words 2125 contact candidates 334 initial 501422 total 960287
+PASS RUP 2125 variables 960287 clauses 8148077 hints
+original 960287 input used 241183 learned 193581 literals 3730860 max 124 hints 7143403 max 288
+PASS RUP 2125 variables 241183 clauses 7143403 hints
+71 first 241184 rows 193581 hints 7143403
+database horn71_db
+71 propagation modules 18
+71 first algebra 1437 checks 239747 roots 4606 exclusions 1162 {'tri': 149620, 'pivot': 25979, 'ban': 59, 'two': 59875, 'extra': 1211, 'neg': 3003}
+71 algebra modules 12
+71 exclusions 1162 {'axis': 295, 'path': 287, 'frame': 569, 'disjoint': 11}
+71 negative 1408 by test [(0, 92), (1, 89), (2, 203), (3, 226), (4, 225), (5, 172), (6, 194), (7, 192), (8, 7), (9, 8)] alternatives [(0, 28), (1, 976), (2, 416), (3, 260)]
+Case 72
+72 words 3442 contact candidates 354 initial 1006064 total 1959511
+PASS RUP 3442 variables 1959511 clauses 11263462 hints
+original 1959511 input used 383057 learned 241534 literals 6832335 max 230 hints 9806416 max 382
+PASS RUP 3442 variables 383057 clauses 9806416 hints
+72 first 383058 rows 241534 hints 9806416
+database horn72_db
+72 propagation modules 25
+72 first algebra 1802 checks 381256 roots 7740 exclusions 1250 {'tri': 224177, 'pivot': 50438, 'ban': 68, 'two': 98374, 'neg': 6374, 'extra': 1825}
+72 algebra modules 20
+72 exclusions 1250 {'axis': 311, 'path': 309, 'frame': 617, 'disjoint': 13}
+72 negative 1773 by test [(0, 91), (1, 89), (2, 293), (3, 273), (4, 272), (5, 260), (6, 241), (7, 240), (8, 8), (9, 6)] alternatives [(0, 28), (1, 992), (2, 400), (3, 260)]
+SHA256 verified 103 files

@@ -5,6 +5,9 @@ Letters 1,2,3 denote the nonidentity members of B, 4 the remaining member
 of A, and 5,6 the remaining two members of C. A minus sign means inversion.
 The listed relators are the true nonempty base words from a SAT assignment.
 """
+if not __debug__:
+    raise RuntimeError("assertions required")
+
 from collections import defaultdict
 from itertools import combinations
 from small_triples import canonical, inverse, rotations

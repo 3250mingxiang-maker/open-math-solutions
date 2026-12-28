@@ -1,3 +1,6 @@
+if not __debug__:
+    raise RuntimeError("assertions required")
+
 from geometry import *
 from verify_cycle import amenable
 from replay import pivot_image
@@ -58,7 +61,7 @@ def run(k,lim=1000,full=False):
     print('base',k,len(v.base),len(v.rel),len(v.cnf),monotonic()-t,flush=True)
     import word_oracle
     word_oracle.range=lambda *a:range(lim) if a==(100000,) else range(*a)
-    try:n=old.fast_refine(v)
+    try:n=word_oracle.fast_refine(v)
     except RuntimeError as e:print(e,v.slow,len(v.cnf),monotonic()-t);return
     print('UNSAT',n,v.slow,len(v.cnf),monotonic()-t)
     v.solver.delete()

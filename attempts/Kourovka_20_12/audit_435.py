@@ -1,4 +1,7 @@
 """Audit the two disjoint completed ranges for (4,3,5) and list the residual anchors."""
+if not __debug__:
+    raise RuntimeError("assertions required")
+
 import argparse
 from itertools import permutations, product
 from pathlib import Path

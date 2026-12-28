@@ -3,6 +3,9 @@
 Each proposed implication is replayed by Python, using the original words.
 The choice of which consequences to try can only affect runtime or completeness.
 """
+if not __debug__:
+    raise RuntimeError("assertions required")
+
 import os
 os.environ['KOUROVKA_NATIVE'] = '1'
 import argparse
@@ -56,7 +59,7 @@ def conditional_clauses(v, focus):
     return len(old)
 
 
-def run(k):
+def run(k, record=None):
     tic=monotonic()
     size=(4,3,5)
     a,b=list(shapes(*size))[k]
@@ -93,6 +96,8 @@ def run(k):
     with Solver(name='glucose4',bootstrap_with=v.cnf) as other:
         if other.solve() is not False:
             raise ValueError("Second SAT check failed")
+    if record is not None:
+        record(k, v.pool.top, v.cnf)
     print('PASS',k,len(v.cnf),steps,v.slow,'UNSAT x2',round(monotonic()-tic,2),flush=True)
 
 

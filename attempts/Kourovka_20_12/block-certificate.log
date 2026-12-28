@@ -1,0 +1,11 @@
+dThree words 48 pairs 699 weights (1, 1) limit 3 terminal 71
+dFour words 40 pairs 542 weights (1, 1) limit 3 terminal 1
+fThree words 48 pairs 697 weights (1, 1) limit 3 terminal 102
+fFour words 40 pairs 511 weights (1, 1) limit 3 terminal 3
+condition0 words 40 pairs 511 weights (1, 2) limit 4 terminal 95
+condition1 words 40 pairs 511 weights (2, 1) limit 4 terminal 116
+condition2 words 40 pairs 511 weights (2, 1) limit 4 terminal 116
+tinted words 18 pairs 97 weights (2, 1) limit 4 terminal 7
+Generated 35 tests [('excess', 511), ('local', 804), ('pairs', 2546)]
+Matched block_tables.lean 59920 bytes
+Matched block_checks.lean 8379 bytes

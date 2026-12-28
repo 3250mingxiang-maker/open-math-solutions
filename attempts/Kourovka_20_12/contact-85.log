@@ -1,0 +1,17 @@
+case 85 Python 3.12.14 python-sat 1.9.dev27 CaDiCaL 2.1.2
+PASS proof controls, one valid and three invalid traces
+case 85 before saturation 191695 H words 2186
+after elimination 1121718
+wrote 4667 variables 1266724 clauses
+DIMACS SHA256 c5adc16f6e4e12a31f513f90392af2ae6fc2698dd6776ec3663789a97c08acfd
+independent trees 85 (181, 115, 115) [20815, 20815, 13225] 49044
+degree 1 assignments 1 impossible tree images 0
+degree 2 assignments 4 impossible tree images 0
+degree 3 assignments 252 impossible tree images 27
+PASS negative controls for structural clauses and word implications
+structural clauses 42958 word variables 2597
+PASS 85 4667 variables 1266724 clauses [('elimination', 951), ('middle', 53), ('middle overlap', 1216), ('rank two', 187681), ('substitution', 895904), ('three words', 137961)]
+CaDiCaL UNSAT
+PASS RUP 4667 variables 1266724 clauses 43309786 hints
+Kissat 4.0.4 UNSAT
+PASS 85 4667 1266724 UNSAT x2 and checked RUP

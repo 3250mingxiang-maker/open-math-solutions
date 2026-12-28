@@ -1,8 +1,12 @@
+if not __debug__:
+    raise RuntimeError("assertions required")
+
 from portable import slow_refine
 import ctypes as ct
+import os
 from replay import pivot_image, check_batch
 from pathlib import Path
-lib=ct.CDLL(str(Path(__file__).resolve().with_name("consequences.dll")))
+lib=ct.CDLL(str(Path(__file__).resolve().with_name("consequences.dll" if os.name == "nt" else "consequences.so")))
 lib.implications.argtypes=[ct.c_int,ct.c_char_p,ct.c_int,ct.POINTER(ct.c_int)]
 lib.implications.restype=ct.c_int
 def encoded(ws):
@@ -23,14 +27,16 @@ def learn(self):
         self.add(-ids[-out[j]],-ids[-out[j+1]],ids[out[j+2]])
 lib.batch.argtypes=[ct.c_int,ct.c_char_p,ct.c_int,ct.POINTER(ct.c_int),ct.c_int,ct.POINTER(ct.c_int)]
 lib.batch.restype=ct.c_int
-def fast_refine(self):
+def fast_refine(self, fallback=slow_refine, limit=100000, report=None):
     ws,ids=zip(*self.base)
     assert ws[0]==()
     s=encoded(ws)
     lookup={i:j for j,i in enumerate(ids) if j}
     cap=12*len(ids)
     out=(ct.c_int*cap)()
-    for iteration in range(100000):
+    for iteration in range(limit):
+        if report is not None and iteration and iteration % 5000 == 0:
+            report(iteration, self.slow, len(self.cnf))
         if not self.solver.solve():return iteration
         model=self.solver.get_model()
         pos=[lookup[i] for i in model if i in lookup]
@@ -38,7 +44,7 @@ def fast_refine(self):
         n=lib.batch(len(ws),s,len(pos),nums,cap,out)
         if not n:
             self.slow+=1
-            slow_refine(self)
+            fallback(self)
             continue
         j=0
         while j<n:

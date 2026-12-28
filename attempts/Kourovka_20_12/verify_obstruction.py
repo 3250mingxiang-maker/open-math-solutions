@@ -3,6 +3,9 @@
 This is NOT a counterexample to Kourovka 20.12. The last checks explicitly
 show that the ambient group fails the binary unique product property.
 """
+if not __debug__:
+    raise RuntimeError("assertions required")
+
 from collections import Counter, defaultdict, deque
 from itertools import combinations, product
 
@@ -102,8 +105,6 @@ def hereditary_two(L, R):
 
 
 def main():
-    if not __debug__:
-        raise RuntimeError("Run with assertions enabled")
     assert len(S) == len(set(S)) == 14
     assert all(sum(x) % 2 == 0 and mul(inv(x), x) == mul(x, inv(x)) == E for x in S)
     assert tuple(map(len, (A, B, C))) == (4, 8, 5)

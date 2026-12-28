@@ -1,4 +1,7 @@
 """Two surviving collisions at each outer factor. See solution.md for coverage."""
+if not __debug__:
+    raise RuntimeError("assertions required")
+
 from itertools import permutations, combinations, combinations_with_replacement, product
 from time import monotonic
 from collections import defaultdict, Counter
@@ -85,7 +88,7 @@ def cover(self, A,B,C,aa,cc,cells,w):
             return min(v,inverse(v))
         def slope(i,j):
             return axis(L[i]+inverse(L[j]))
-        if len(L)<=4:
+        if len(L) <= 4 and (len(L) < 4 or self.separate_axes):
             s1=slope(E[0][0],E[0][2])
             s2=slope(E[1][0],E[1][2])
             self.add(-self.eq(s1,s2))
@@ -159,6 +162,10 @@ def cover(self, A,B,C,aa,cc,cells,w):
             for j in range(len(q)):self.add(*q[:j],*q[j+1:])
 
 class Anchored(Search):
+    # The specific pair selected by the original normalization has
+    # different slopes. Selections by full support may lack that property.
+    separate_axes = True
+
     def setup(self,args):
         self.slow=0
         self.args=args
@@ -200,7 +207,7 @@ class Anchored(Search):
         if self.solver.solve():learn(self)
 
 
-def run(size,start=0,stop=None):
+def run(size,start=0,stop=None,record=None):
     t=monotonic()
     allshapes=list(shapes(*size))
     print('sizes',size,'normalized shapes',len(allshapes),'slice',start,stop,flush=True)
@@ -221,6 +228,8 @@ def run(size,start=0,stop=None):
         v.solver.delete()
         with Solver(name='glucose4',bootstrap_with=v.cnf) as other:
             if other.solve() is not False:raise ValueError("Independent SAT check failed")
+        if record is not None:
+            record(k, v.pool.top, v.cnf)
         print(k,len(v.rel),len(v.cnf),n,v.slow,'UNSAT x2',round(monotonic()-t,2),flush=True)
         for j,x in enumerate((1,len(v.cnf),n,v.slow)):totals[j]+=x
     if not totals[0]:raise ValueError('Empty range')

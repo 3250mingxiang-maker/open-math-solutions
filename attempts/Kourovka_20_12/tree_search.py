@@ -1,4 +1,7 @@
 """Classification of the surviving adjacent (3,4) grids and the right anchors."""
+if not __debug__:
+    raise RuntimeError("assertions required")
+
 from collections import Counter
 from itertools import permutations, product, combinations, combinations_with_replacement
 from time import monotonic

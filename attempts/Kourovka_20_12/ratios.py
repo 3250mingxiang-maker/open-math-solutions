@@ -1,3 +1,6 @@
+if not __debug__:
+    raise RuntimeError("assertions required")
+
 from geometry import *
 from verify_cycle import amenable
 from functools import lru_cache
@@ -45,7 +48,7 @@ if __name__=='__main__':
         t=monotonic()
         v=prep(k,full=bool(int(sys.argv[2])))
         print('base',k,len(v.base),len(v.rel),len(v.cnf),monotonic()-t,flush=True)
-        try:n=old.fast_refine(v)
+        try:n=word_oracle.fast_refine(v)
         except RuntimeError as e:print(e,v.slow,len(v.cnf),monotonic()-t);continue
         print('UNSAT',n,v.slow,len(v.cnf),monotonic()-t)
         v.solver.delete()

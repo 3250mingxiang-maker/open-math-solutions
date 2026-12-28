@@ -1,3 +1,6 @@
+if not __debug__:
+    raise RuntimeError("assertions required")
+
 from geometry import *
 import word_oracle
 from replay import pivot_image
@@ -12,7 +15,7 @@ def sample(k,limit):
         P,d,marks=total(v,X,Y,Z)
     t=monotonic()
     word_oracle.range=lambda *a:range(limit) if a==(100000,) else range(*a)
-    try:n=old.fast_refine(v)
+    try:n=word_oracle.fast_refine(v)
     except RuntimeError as e:print(e,v.slow,len(v.cnf),monotonic()-t)
     if v.solver.solve():
         pos=set(v.solver.get_model());ps=[w for w,i in v.base if i in pos and w]

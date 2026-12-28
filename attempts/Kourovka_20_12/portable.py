@@ -1,4 +1,7 @@
 """Independent Python implementation of the pivot passes. Requires no native library."""
+if not __debug__:
+    raise RuntimeError("assertions required")
+
 from functools import lru_cache
 from replay import pivot_image
 from small_triples import canonical, inverse, rotations

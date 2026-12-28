@@ -3,6 +3,9 @@
 Run with Python 3 and python-sat (CaDiCaL 1.9.5). See verify_obstruction.py
 for an independent, solver-free check of the reported witness.
 """
+if not __debug__:
+    raise RuntimeError("assertions required")
+
 from collections import Counter, defaultdict
 from itertools import combinations, product
 
@@ -79,8 +82,6 @@ def search(ambient):
 
 
 if __name__ == "__main__":
-    if not __debug__:
-        raise RuntimeError("Run with assertions enabled")
     assert len(S) == 14 and not singles(counts(S, S))
     minimum = search(S)
     assert minimum == 17

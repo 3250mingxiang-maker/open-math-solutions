@@ -1,3 +1,6 @@
+if not __debug__:
+    raise RuntimeError("assertions required")
+
 from geometry import *
 from verify_cycle import amenable
 def leftgate(v, size):

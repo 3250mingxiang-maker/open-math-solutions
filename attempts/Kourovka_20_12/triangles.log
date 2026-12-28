@@ -1,0 +1,11 @@
+4 incidence patterns 0 edges []
+5 incidence patterns 2 edges [(6, 2)]
+6 incidence patterns 363 edges [(6, 33), (7, 55), (8, 235), (9, 35), (10, 5)]
+PASS regenerated triangles.json
+4 labelled pairs 254016 orbits 179
+4 terminal patterns 0 []
+5 labelled pairs 11289600 orbits 1402
+5 terminal patterns 2 [(6, 2)]
+6 labelled pairs 190440000 orbits 3958
+6 terminal patterns 363 [(6, 33), (7, 55), (8, 235), (9, 35), (10, 5)]
+PASS independent coverage and negative controls 54f009ba43ca4eb234b39013c5a6be2d00cda9b59f094d0adda810cd19b15ece

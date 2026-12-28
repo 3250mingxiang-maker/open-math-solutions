@@ -3,6 +3,9 @@
 The SAT solvers are exercised by avoid_search.py itself. This script checks
 index coverage, candidate selection, and recorded counts, not SAT proofs.
 """
+if not __debug__:
+    raise RuntimeError("assertions required")
+
 from itertools import combinations, permutations, product
 from pathlib import Path
 import os

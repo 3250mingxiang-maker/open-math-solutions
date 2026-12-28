@@ -7,6 +7,11 @@
 #include <unordered_map>
 #include <cstdint>
 #include <cstring>
+#ifdef _WIN32
+#define EXPORT_FN __declspec(dllexport)
+#else
+#define EXPORT_FN
+#endif
 using namespace std;
 using W=string;
 static char inv(char c) {return char(128-c);}
@@ -70,7 +75,7 @@ static vector<W> parse(int n,const char *text) {
     for(auto &w:ws) {w=text;text+=w.size()+1;}
     return ws;
 }
-extern "C" __declspec(dllexport) int implications(int n,const char *text,int cap,int* out){
+extern "C" EXPORT_FN int implications(int n,const char *text,int cap,int* out){
     auto ws=parse(n,text);
     int num=0;
     auto add=[&](int i,int j,int k){
@@ -152,7 +157,7 @@ struct Batch {
         premise.pop_back();
     }
 };
-extern "C" __declspec(dllexport) int batch(int n,const char *text,int k,int *indices,int cap,int *out){
+extern "C" EXPORT_FN int batch(int n,const char *text,int k,int *indices,int cap,int *out){
     Batch b;
     b.ws=parse(n,text);
     b.pos.assign(indices,indices+k);

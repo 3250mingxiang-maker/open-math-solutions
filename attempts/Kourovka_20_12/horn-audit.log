@@ -1,0 +1,14 @@
+71 auxiliary relators 1162 verified changes of generators 569
+71 negative seeds 1408 cover checks [(0, 28), (1, 976), (2, 416), (3, 260)]
+71 all input masks 241184 algebra rules [(0, 150831), (1, 25979), (2, 59875), (3, 3062)]
+71 checked propagation through line 336895
+71 checked propagation through line 417029
+71 learned rows 193581 verified hints 7143403 terminal empty clause
+72 auxiliary relators 1250 verified changes of generators 617
+72 negative seeds 1773 cover checks [(0, 28), (1, 992), (2, 400), (3, 260)]
+72 all input masks 383058 algebra rules [(0, 226002), (1, 50438), (2, 98374), (3, 6442)]
+72 checked propagation through line 480015
+72 checked propagation through line 548973
+72 checked propagation through line 620964
+72 learned rows 241534 verified hints 9806416 terminal empty clause
+PASS parallel proofs. Corrupt clauses, witnesses, propagation fields and deleted steps rejected.

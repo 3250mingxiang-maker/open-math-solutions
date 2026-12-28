@@ -1,3 +1,6 @@
+if not __debug__:
+    raise RuntimeError("assertions required")
+
 from functools import lru_cache
 from small_triples import inverse, canonical
 

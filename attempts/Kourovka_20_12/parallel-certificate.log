@@ -1,0 +1,7 @@
+contacts 222 outputs needing rivals 20
+relations 461 incompatible pairs 32888
+negative clauses [(2, 4821), (3, 15530), (4, 1548668)]
+columns 5 base 11483 steps 4281 references 90241
+columns 4 base 268 steps 25 references 309
+PASS parallel_probes.lean 12363 bytes
+PASS parallel_data.lean 862333 bytes

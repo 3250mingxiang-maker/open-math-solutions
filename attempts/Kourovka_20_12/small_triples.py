@@ -6,6 +6,9 @@ Only logically necessary constraints are added. An unresolved SAT model would
 not certify a group. Each UNSAT result is rechecked by a second SAT engine.
 See solution.md for the normalization and the meaning of the size bound.
 """
+if not __debug__:
+    raise RuntimeError("assertions required")
+
 import argparse
 from collections import defaultdict
 from functools import lru_cache

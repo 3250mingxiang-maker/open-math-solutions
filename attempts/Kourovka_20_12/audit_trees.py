@@ -3,6 +3,9 @@
 The search itself calls both SAT solvers. This file checks the finite cover
 and the indexing of the logged results. Run with plain Python 3.
 """
+if not __debug__:
+    raise RuntimeError("assertions required")
+
 from collections import Counter
 from itertools import combinations, permutations, product
 from pathlib import Path

@@ -1,9 +1,10 @@
 """Round 3 collision geometry for grouped products."""
+if not __debug__:
+    raise RuntimeError("assertions required")
+
 from itertools import combinations, permutations, product
 from collections import defaultdict, Counter
 from time import monotonic
-import os
-os.environ['KOUROVKA_NATIVE']='1'
 import avoid_search as old
 from avoid_search import reduced as red, normalize, shapes, inverse as inv, Anchored
 from small_triples import canonical, Solver
@@ -53,19 +54,13 @@ def check(k, size=(4,3,5),limit=0000):
     if not v.solver.solve():return
     for j,(X,Y,Z) in enumerate(both(A,B,C)):
         P,d,marks=total(v,X,Y,Z)
-        if j==0 and size==(4,3,5) and k in (72,85):
-            # Additional active left edges must meet a selected pair
-            # with a different slope. See the separate argument.
-            for p in P:
-                if p not in ((),(3,)):
-                    for c in Z:v.add(-marks[p,c])
         if not v.solver.solve():print('initial UNSAT');return
         print('side',j,'feasible',[(p,[c for c in Z if v.solver.solve(assumptions=[marks[p,c]])])for p in P if any(v.solver.solve(assumptions=[marks[p,c]]) for c in Z)],'elapsed',monotonic()-t)
     print('base',len(v.base),len(v.rel),len(v.cnf))
     if limit:
         import word_oracle
         word_oracle.range=lambda *a:range(limit) if a==(100000,) else range(*a)
-        try:n=old.fast_refine(v)
+        try:n=word_oracle.fast_refine(v)
         except RuntimeError as e:print(e,v.slow,len(v.cnf),monotonic()-t);return
         print('UNSAT',n,v.slow,len(v.cnf),monotonic()-t)
     v.solver.delete()

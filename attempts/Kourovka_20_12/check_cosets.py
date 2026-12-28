@@ -1,4 +1,7 @@
 """Coset actions and the square exception in (14), without an index cutoff."""
+if not __debug__:
+    raise RuntimeError("assertions required")
+
 from collections import Counter
 
 
