@@ -1,6 +1,7 @@
 # Minimum Density of an Identifying Code in the Infinite Hexagonal Grid (`53/126`)
 
 - **Author:** Bohao Xue (Zhejiang University)
+- **Zenodo Preprint DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25719056.svg)](https://doi.org/10.5281/zenodo.25719056) ([https://zenodo.org/records/25719056](https://zenodo.org/records/25719056))
 - **PDF Preprint & arXiv Source:** [`preprint/arxiv_2610_32192_preprint.pdf`](preprint/arxiv_2610_32192_preprint.pdf) | [`preprint/arxiv_2610_32192_arxiv_src.tar.gz`](preprint/arxiv_2610_32192_arxiv_src.tar.gz)
 
 ## Problem Statement
