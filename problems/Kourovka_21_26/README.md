@@ -1,6 +1,7 @@
 # Kourovka Notebook Problem 21.26 (F. Lisi & L. Sabatini / T. C. Burness)
 
 - **Author:** Bohao Xue (Zhejiang University)
+- **Zenodo Preprint DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25714410.svg)](https://doi.org/10.5281/zenodo.25714410) ([https://zenodo.org/records/25714410](https://zenodo.org/records/25714410))
 - **PDF Preprint & arXiv Source:** [`preprint/kourovka_21_26_preprint.pdf`](preprint/kourovka_21_26_preprint.pdf) | [`preprint/kourovka_21_26_arxiv_src.tar.gz`](preprint/kourovka_21_26_arxiv_src.tar.gz)
 
 ## Problem Statement
