@@ -1,6 +1,7 @@
 # Erdős $\sqrt{2|G|}$ Threshold & Subocz Olson Constant Conjectures (`arXiv:2612.03591`)
 
 - **Author:** Bohao Xue (Zhejiang University)
+- **Zenodo Preprint DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25722614.svg)](https://doi.org/10.5281/zenodo.25722614) ([zenodo.org/records/25722614](https://zenodo.org/records/25722614))
 - **PDF Preprint & arXiv Source:** [`preprint/arxiv_2612_03591_preprint.pdf`](preprint/arxiv_2612_03591_preprint.pdf) | [`preprint/arxiv_2612_03591_arxiv_src.tar.gz`](preprint/arxiv_2612_03591_arxiv_src.tar.gz)
 
 ## Problem Statements
