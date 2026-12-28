@@ -1,0 +1,169 @@
+Previous short replay, prior to lossless compression of the descent certificate
+Every Python entry point refuses optimized execution
+76 small upper exclusions on both builds, 304 deliberately false exclusions and four damaged profiles rejected
+Fixed-size tests included 548 decisions, 240 witnesses and six bad profiles detected
+(3,) 1 1 [1]
+(6,) 3 6 [1, 3, 4]
+(2, 6) 4 59 [1, 6, 8, 9]
+(2, 2, 6) 6 499 [1, 2, 4, 5, 6, 8]
+(2, 2, 2, 6) 8 4666 [8, 11, 13, 32, 33, 34, 36, 39]
+(2, 2, 2, 2, 6) 10 62140 [16, 17, 30, 33, 66, 67, 68, 69, 72, 73]
+(2, 2, 2, 2, 2, 6) 11 1170644 [1, 58, 68, 72, 80, 92, 130, 131, 160, 172, 180]
+(5,) 2 3 [1, 2]
+(10,) 4 15 [1, 2, 5, 6]
+(2, 10) 6 468 [1, 2, 3, 10, 12, 13]
+(2, 2, 10) 8 9816 [1, 2, 16, 17, 18, 28, 29, 30]
+(2, 2, 2, 10) 11 248373 [1, 2, 4, 32, 56, 57, 58, 59, 60, 61, 62]
+(2, 2, 2, 2, 10) 13 10231492 [1, 2, 4, 8, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+(12,) 4 40 [1, 2, 3, 4]
+(2, 12) 6 1664 [1, 2, 3, 4, 6, 8]
+(2, 2, 12) 9 77671 [1, 2, 4, 5, 6, 7, 8, 9, 12]
+(2, 2, 2, 12) 12 2850793 [1, 2, 4, 8, 9, 10, 11, 12, 13, 14, 16, 17]
+(2, 2, 2, 2, 12) 15 137826034 [1, 2, 4, 8, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]
+Matched binary.jsonl 18 records
+643 types through 323 methods {'small': 6, 'search': 596, 'p-group': 41}
+2294218642861 reported extension trials
+Rejected all eight in-memory mutations
+Verified 558 archived lower witnesses and the two legacy omissions
+Checked 1593 half-size sets in all group types through order 12 and the short intervals
+Checked 372 maximum records including 18 binary products
+Noncyclic deficits from cyclic maxima {0: 119, 1: 37, 2: 2, 3: 8, 4: 7, 5: 2, 6: 2, 7: 1, 8: 2}
+Direct enumeration through 48 verified 82 maxima over 56125098 free sets including empty sets
+Interval 324 4557 types 9321 all types covered at 2329 orders
+Reasons {'untreated': 5848, 'cover': 93, 'binary-field': 318, 'prime': 1977, 'parity': 337, 'field': 563, 'generators': 163, 'balance': 10, 'switch': 12}
+Verified 240 discrepancy bounds at small quotient sizes
+Verified 3473 of 9321 group types
+All types covered at 2329 orders {'cover': 93, 'binary-field': 318, 'prime': 1977, 'parity': 337, 'field': 563, 'generators': 163, 'balance': 10, 'switch': 12}
+Signed rows tested in both parities: 2630
+Six table mutations rejected
+Quotients through 12: 17 types, 135781 profiles, 1388635 targets at seven slopes
+All nonzero rows through order nine: 13 types, 620402 profiles, 4645565 targets
+Kernel input through 128 verified: 241 groups and 784838671 trials
+Triple check 25 (16,) anchors 18 extension trials 23
+Triple check 50 (2, 2, 2, 4) anchors 13 extension trials 1430
+Triple check 75 (45,) anchors 144 extension trials 8762
+Triple check 100 (59,) anchors 126 extension trials 32918
+Triple check 125 (71,) anchors 187 extension trials 147740
+Triple check 150 (81,) anchors 390 extension trials 621544
+Triple check 175 (4, 24) anchors 717 extension trials 2264860
+Triple check 200 (108,) anchors 1702 extension trials 10873001
+Triple check 225 (2, 62) anchors 621 extension trials 10384934
+Triple check 231 (126,) anchors 6763 extension trials 110087973
+Triple check 232 (127,) anchors 631 extension trials 12482009
+Triple check 233 (2, 2, 2, 2, 2, 2, 2) anchors 2 extension trials 5411443
+Triple check 234 (2, 2, 2, 2, 2, 4) anchors 13 extension trials 42104354
+Triple check 235 (2, 2, 2, 2, 8) anchors 49 extension trials 125548099
+Triple check 236 (2, 2, 2, 4, 4) anchors 34 extension trials 84052715
+Triple check 237 (2, 2, 2, 16) anchors 164 extension trials 14813851
+Triple check 238 (2, 2, 4, 8) anchors 190 extension trials 41391006
+Triple check 239 (2, 2, 32) anchors 512 extension trials 9276353
+Triple check 240 (2, 4, 4, 4) anchors 34 extension trials 71074531
+Triple check 241 (2, 4, 16) anchors 527 extension trials 6255107
+Triple check 242 (2, 8, 8) anchors 161 extension trials 14120633
+Triple check 243 (2, 64) anchors 1326 extension trials 19586519
+Triple check 244 (4, 4, 8) anchors 111 extension trials 22795784
+Triple check 245 (4, 32) anchors 824 extension trials 10920832
+Triple check 246 (8, 16) anchors 411 extension trials 6085150
+Triple check 247 (128,) anchors 1531 extension trials 26423514
+Verified 247 small maxima and support profiles
+Triple anchors 92408 extension trials 1119511434 false tests detected 481
+Exact margins for the infinite induction passed
+1001 support bounds verified b5f6e144569609f3f4cbda0f530cc43a2a8f2261361846e2c8a65f717b9aac33
+Independent growth implementations agree
+Small interval profiles: 217
+Wide interval profiles: 653
+Involutions 0 last inputs [4105, 4207, 4310] stops 7 127
+Involutions 1 last inputs [4150, 4244, 4338] stops 37 132
+Involutions 2 last inputs [4196, 4288, 4384] stops 51 136
+Involutions 3 last inputs [4208, 4304, 4400] stops 65 141
+Involutions 4 last inputs [4240, 4336, 4432] stops 74 146
+Involutions 5 last inputs [4352, 4448, 4544] stops 84 153
+Involutions 6 last inputs [5632, 5696, 5760] stops 96 169
+Generic stops 97 922
+313 Fourier rows used. Verified set sizes 96 to 999.
+Lift tests 50475 symmetric sets, 48010 generating, 384080 radius checks
+Fraction checks: 313 Fourier rows
+Verified all paths and rejected 8 mutations
+Independently checked 386253 kernel/rectangle cases
+Independent arithmetic replay passed
+Verified 15483 interval tests
+Verified 1882 claims, 51 conditional, 19237 chains, 187149 steps, 153829 with a radius above one, 15263 uses of a smaller group
+Rejected 9 invalid inputs
+Covered by descents 6488 types at 1905 orders
+New over projection 5848 types at 1905 orders
+Remaining after those two tests 0 types at 0 orders, largest 0
+Conditional on cubes in 111 types
+Verified cubes 10 of 111
+Verified cubes 20 of 111
+Verified cubes 30 of 111
+Verified cubes 40 of 111
+Verified cubes 50 of 111
+Verified cubes 60 of 111
+Verified cubes 70 of 111
+Verified cubes 80 of 111
+Verified cubes 90 of 111
+Verified cubes 100 of 111
+Verified cubes 110 of 111
+Verified cubes 111 of 111
+Cube bounds {49: 24, 32: 57, 52: 25, 54: 5} three altered files rejected
+All projection and descent targets covered
+All orders through 4557 types 9964 disjoint count {'direct': 643, 'cube': 111, 'descent': 5737, 'projection': 3473}
+Stricter noncyclic exclusions 21 by order {25: 1, 75: 1, 375: 2, 525: 1, 1125: 5, 1375: 2, 2275: 1, 2625: 2, 3825: 3, 4275: 3}
+10 changes at the joins rejected
+Short replay passed. Use --full to re-run all upper searches.
+
+real	67m47.490s
+user	48m40.160s
+sys	0m15.036s
+
+Independent cube enumeration in this attempt
+Independent cube checks 10 of 111
+Independent cube checks 20 of 111
+Independent cube checks 30 of 111
+Independent cube checks 40 of 111
+Independent cube checks 50 of 111
+Independent cube checks 60 of 111
+Independent cube checks 70 of 111
+Independent cube checks 80 of 111
+Independent cube checks 90 of 111
+Independent cube checks 100 of 111
+Independent cube checks 110 of 111
+Independent cube checks completed 111 triples and five-axis sets 16531275 7810505168 three mutations rejected
+
+Independent triple check through 128 and totals including the two extension batches
+Verified 247 small maxima and support profiles
+Triple anchors 92408 extension trials 1119511434 false tests detected 481
+Independent extended 129..192 125 [214855, 56207642857, 250]
+Total with first 247 [307263, 57327154291, 731]
+
+Checkpoint verification with replay.py --only-search --strict-counts
+Every Python entry point refuses optimized execution
+76 small upper exclusions on both builds, 304 deliberately false exclusions and four damaged profiles rejected
+Fixed-size tests included 548 decisions, 240 witnesses and six bad profiles detected
+(3,) 1 1 [1]
+(6,) 3 6 [1, 3, 4]
+(2, 6) 4 59 [1, 6, 8, 9]
+(2, 2, 6) 6 499 [1, 2, 4, 5, 6, 8]
+(2, 2, 2, 6) 8 4666 [8, 11, 13, 32, 33, 34, 36, 39]
+(2, 2, 2, 2, 6) 10 62140 [16, 17, 30, 33, 66, 67, 68, 69, 72, 73]
+(2, 2, 2, 2, 2, 6) 11 1170644 [1, 58, 68, 72, 80, 92, 130, 131, 160, 172, 180]
+(5,) 2 3 [1, 2]
+(10,) 4 15 [1, 2, 5, 6]
+(2, 10) 6 468 [1, 2, 3, 10, 12, 13]
+(2, 2, 10) 8 9816 [1, 2, 16, 17, 18, 28, 29, 30]
+(2, 2, 2, 10) 11 248373 [1, 2, 4, 32, 56, 57, 58, 59, 60, 61, 62]
+(2, 2, 2, 2, 10) 13 10231492 [1, 2, 4, 8, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+(12,) 4 40 [1, 2, 3, 4]
+(2, 12) 6 1664 [1, 2, 3, 4, 6, 8]
+(2, 2, 12) 9 77671 [1, 2, 4, 5, 6, 7, 8, 9, 12]
+(2, 2, 2, 12) 12 2850793 [1, 2, 4, 8, 9, 10, 11, 12, 13, 14, 16, 17]
+(2, 2, 2, 2, 12) 15 137826034 [1, 2, 4, 8, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]
+Matched binary.jsonl 18 records
+Short replay passed. Use --full to re-run all upper searches.
+
+Coverage, orbit tables and saved axiom reports
+All orders through 4557 types 9964 disjoint count {'direct': 643, 'cube': 111, 'descent': 5737, 'projection': 3473}
+Stricter noncyclic exclusions 21 by order {25: 1, 75: 1, 375: 2, 525: 1, 1125: 5, 1375: 2, 2275: 1, 2625: 2, 3825: 3, 4275: 3}
+10 changes at the joins rejected
+Reconstructed 41 Lean searches, including 29 segmented checks
+Audited saved reports for 530 modules. 2274 theorem reports verified. Only standard axioms.

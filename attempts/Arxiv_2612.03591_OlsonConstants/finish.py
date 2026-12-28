@@ -3,6 +3,9 @@
 The upper-bound proofs are reproducible searches, not independently checkable proof
 certificates. This script separately checks the table shapes and all lower witnesses.
 """
+if not __debug__:
+    raise RuntimeError("assertions required")
+
 import argparse
 import json
 import math

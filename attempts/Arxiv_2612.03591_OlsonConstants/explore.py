@@ -3,6 +3,9 @@
 Use python -B explore.py --last 128 --out census.jsonl after building olson.cpp.
 Element IDs use little-endian mixed radix, one cyclic coordinate per factor.
 """
+if not __debug__:
+    raise RuntimeError("assertions required")
+
 import argparse
 import itertools
 import json

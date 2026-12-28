@@ -3,6 +3,9 @@
 Checks a ladder of implications in one pass. No assumed small-k combinatorial bounds.
 See solution.md for the minimal-counterexample justification and memory limits.
 """
+if not __debug__:
+    raise RuntimeError("assertions required")
+
 import os
 import argparse
 import ctypes as C

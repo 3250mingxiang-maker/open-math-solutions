@@ -140,19 +140,19 @@ private theorem replace_one (b : ι → G) (x : G)
 
 variable [Fintype ι]
 
-private theorem replace_all (b : ι → G) (w : G → ℕ) (A : Finset G)
-    (hgen : ∀ x ∈ A, x ∈ AddSubgroup.closure (Set.range fun i => p ^ w x • b i))
-    (u : AddMonoidAlgebra (ZMod p) G) (hu : u * ∏ x ∈ A, diff p x ≠ 0) :
+private theorem replace_all {X : Type*} (b : ι → G) (v : X → G) (w : X → ℕ) (A : Finset X)
+    (hgen : ∀ x ∈ A, v x ∈ AddSubgroup.closure (Set.range fun i => p ^ w x • b i))
+    (u : AddMonoidAlgebra (ZMod p) G) (hu : u * ∏ x ∈ A, diff p (v x) ≠ 0) :
     ∃ c : ι → ℕ, (∑ i, c i) = (∑ x ∈ A, p ^ w x) ∧
       u * ∏ i, diff p (b i) ^ c i ≠ 0 := by
   classical
   induction A using Finset.induction_on generalizing u with
   | empty => exact ⟨fun _ => 0, by simp, by simpa using hu⟩
   | @insert x A hx ih =>
-    have hm : (u * ∏ y ∈ A, diff p y) * diff p x ≠ 0 := by
-      rw [prod_insert hx, mul_comm (diff p x), ← mul_assoc] at hu
+    have hm : (u * ∏ y ∈ A, diff p (v y)) * diff p (v x) ≠ 0 := by
+      rw [prod_insert hx, mul_comm (diff p (v x)), ← mul_assoc] at hu
       exact hu
-    obtain ⟨i, hi⟩ := replace_one p _ x (hgen x (mem_insert_self _ _)) _ hm
+    obtain ⟨i, hi⟩ := replace_one p _ (v x) (hgen x (mem_insert_self _ _)) _ hm
     rw [← diff_power, mul_right_comm] at hi
     obtain ⟨c, hc, hprod⟩ := ih (fun y hy => hgen y (mem_insert_of_mem hy)) _ hi
     refine ⟨fun j => c j + if j = i then p ^ w x else 0, ?_, ?_⟩
@@ -165,6 +165,22 @@ private theorem replace_all (b : ι → G) (w : G → ℕ) (A : Finset G)
         mul_comm _ (diff p (b i) ^ (p ^ w x)), ← mul_assoc]
       exact hprod
 
+/-- The product version allows repeated group elements on distinct indices. -/
+theorem indexed_weight_bound {X : Type*} (b : ι → G) (a : ι → ℕ) (v : X → G) (w : X → ℕ)
+    (hkill : ∀ i, p ^ a i • b i = 0) {A : Finset X} (hn : ∏ x ∈ A, diff p (v x) ≠ 0)
+    (hgen : ∀ x ∈ A, v x ∈ AddSubgroup.closure (Set.range fun i => p ^ w x • b i)) :
+    (∑ x ∈ A, p ^ w x) ≤ ∑ i, (p ^ a i - 1) := by
+  obtain ⟨c, hc, hprod⟩ := replace_all p b v w A hgen 1 (by simpa using hn)
+  rw [← hc]
+  apply sum_le_sum
+  intro i _
+  by_contra! h
+  have hle : p ^ a i ≤ c i := by omega
+  have hzero : diff p (b i) ^ c i = 0 := by
+    obtain ⟨t, ht⟩ := Nat.exists_eq_add_of_le hle
+    rw [ht, pow_add, diff_power, hkill, diff, ← AddMonoidAlgebra.one_def, sub_self, zero_mul]
+  exact hprod (by rw [prod_eq_zero (mem_univ i) hzero, mul_zero])
+
 /-- Weighted zero-sum bound for generators killed by powers of one prime. -/
 theorem weighted_bound (b : ι → G) (a : ι → ℕ) (w : G → ℕ)
     (hkill : ∀ i, p ^ a i • b i = 0) {A : Finset G} (hA : IsZeroSumFree A)
@@ -176,16 +192,7 @@ theorem weighted_bound (b : ι → G) (a : ι → ℕ) (w : G → ℕ)
     have h1 := coeff_at_zero p hA
     rw [h] at h1
     simp at h1
-  obtain ⟨c, hc, hprod⟩ := replace_all p b w A hgen _ hn
-  rw [← hc]
-  apply sum_le_sum
-  intro i _
-  by_contra! h
-  have hle : p ^ a i ≤ c i := by omega
-  have hzero : diff p (b i) ^ c i = 0 := by
-    obtain ⟨t, ht⟩ := Nat.exists_eq_add_of_le hle
-    rw [ht, pow_add, diff_power, hkill, diff, ← AddMonoidAlgebra.one_def, sub_self, zero_mul]
-  exact hprod (by rw [prod_eq_zero (mem_univ i) hzero, mul_zero])
+  exact indexed_weight_bound p b a id w hkill (by simpa using hn) hgen
 
 /-- The unweighted bound needs no independence of the generators. -/
 theorem generated_bound (b : ι → G) (a : ι → ℕ)
@@ -299,7 +306,8 @@ theorem both_homocyclic (a r : ℕ) (ha : 0 < a) (hr : 3 ≤ r) :
   · have hq : 2 ≤ p ^ a := hp.out.two_le.trans (Nat.le_self_pow ha.ne' _)
     simpa [Fintype.card_fun, ZMod.card] using triangle_power hq hr
 
-private theorem indexed_lower {n k : ℕ} [NeZero n] (f : ℕ → ℕ)
+/-- Convert an injective list of natural representatives into an Olson lower bound. -/
+theorem indexed_lower {n k : ℕ} [NeZero n] (f : ℕ → ℕ)
     (hsmall : ∀ i < k, f i < n)
     (hinj : ∀ i < k, ∀ j < k, f i = f j → i = j)
     (hnz : ∀ J ⊆ range k, J.Nonempty → ¬ n ∣ ∑ i ∈ J, f i) :
@@ -341,7 +349,7 @@ private theorem half_sum (k : ℕ) :
     rw [sum_range_succ, show (k+1)*(k+1) = k*k+2*k+1 by ring]
     omega
 
-/-- All even orders admit a zero-sum free set at every size below the Erdős threshold. -/
+/-- All even orders have a zero-sum free set at every size below the Erdős threshold. -/
 theorem cyclic_even_lower {m k : ℕ} [NeZero (2*m)] (hk : k*k < 2*(2*m)) :
     k < olsonConstant (ZMod (2*m)) := by
   let w := fun i : ℕ => (i+1)/2
@@ -492,8 +500,22 @@ theorem gap_if_subocz_fails [Fintype G] (hn : 7 ≤ Fintype.card G)
   have htri := bad A hfree hsize hnat
   exact (cyclic_shifted_lower hn htri).ne hsize
 
+#print axioms coeff_at_zero
+#print axioms diff_power
+#print axioms replace_one
+#print axioms replace_all
+#print axioms triangle_power
+#print axioms half_sum
+
 end Bounds
 
+#print axioms isZeroSumFree_empty
+#print axioms not_isZeroSumFree_of_zero_mem
+#print axioms olsonConstant_le_card
+#print axioms lt_olsonConstant_of_isZeroSumFree
+#print axioms Bounds.both_of_triangle
+#print axioms Bounds.indexed_lower
+#print axioms Bounds.indexed_weight_bound
 #print axioms Bounds.weighted_bound
 #print axioms Bounds.generated_bound
 #print axioms Bounds.cyclic_lower
