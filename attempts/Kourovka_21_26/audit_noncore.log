@@ -1,0 +1,5 @@
+affine order 4050000000 minima 12 nonfree 2 25057 lower bound 364943
+full 2-Sylow nonfree 108001, involution counts
+[ [ 1, 1 ], [ 25, 4 ], [ 625, 150 ], [ 15625, 4 ] ]
+affine order 32400000000 minima 12 nonfree 2 52705 lower bound 337295
+noncore examples passed

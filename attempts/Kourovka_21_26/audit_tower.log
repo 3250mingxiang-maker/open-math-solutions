@@ -1,0 +1,7 @@
+tower order 26748301344768, successive cores [ 262144, 19683, 64, 81 ]
+three intersections [ 3, 3, 3 ], normal closures
+[ 5159780352, 8916100448256, 8916100448256 ]
+double cosets by intersection order [ [ 3, 6 ], [ 9, 29 ], [ 27, 81 ],
+  [ 81, 132 ], [ 243, 123 ], [ 729, 94 ], [ 2187, 67 ], [ 6561, 31 ],
+  [ 19683, 13 ], [ 59049, 6 ], [ 177147, 1 ], [ 1594323, 1 ] ]
+tower checks passed

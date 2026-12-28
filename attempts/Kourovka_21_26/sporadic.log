@@ -1,0 +1,40 @@
+  J4 2 via J4M4 [ 43067, 131524 ]
+J4 whole units of largest cell 3391570
+  McL.2 2 via 2^(2+4):(S3xS3) [ 99, 72 ]
+  McL.2 3 via 3^4:(M10x2) [ 20, 728 ]
+McL whole units of largest cell 368
+  He.2 2 via 2^(1+6)_+.L3(2).2 [ 70, 169, 128 ]
+He whole units of largest cell 1123
+  Suz.2 2 via 2^(4+6):3S6 [ 127, 624, 256, 512 ]
+  Suz.2 3 via 3^(2+4):2(S4xD8) [ 76, 868, 432 ]
+Suz whole units of largest cell 1200
+  Ru 2 via 2^3+8:L3(2) [ 623, 192 ]
+Ru whole units of largest cell 172
+ON whole units of largest cell 528430
+  Co1 2 via 2^(4+12).(S3x3S6) [ 5831, 12480, 24312 ]
+  Co1 3 via 3^6:2M12 [ 24, 19682, 19682, 19682 ]
+Co1 whole units of largest cell 129069
+  degree 2300 verified 12 distinct full cells by word 23
+Co2 whole units of largest cell 10
+  Co3 2 via 2^2.[2^7*3^2].S3 [ 183, 648 ]
+  Co3 3 via 3^5:(2xm11) [ 110, 2186, 2186 ]
+Co3 whole units of largest cell 49362
+  degree 3510 verified 100 distinct full cells by word 186
+  Fi22.2 3 via 3^(1+6)_+:2^(3+4):(S3xS3) [ 288, 1034, 1224, 6336 ]
+Fi22 whole units of largest cell 23
+  Fi23 2 via 2^(6+8):(A7xS3) [ 55, 1485, 8315 ]
+  Fi23 3 via Fi23M8 [ 4266, 4940, 11232, 171288 ]
+Fi23 whole units of largest cell 1319214
+  F3+.2 2 via 2^(3+12).(L3(2)xS6) [ 7332, 285019, 120, 189960 ]
+  F3+.2 3 via 3^2.3^4.3^8.(S5x2S4) [ 29880, 33236, 501174, 6396930, 15483960 ]
+Fi24' whole units of largest cell 610186386
+  HN.2 2 via 2^3.2^2.2^6.(S3xL3(2)) [ 696, 1015, 4416 ]
+HN whole units of largest cell 137718
+Ly whole units of largest cell 185088350
+  Th 2 via 2^5.psl(5,2) [ 7471 ]
+Th whole units of largest cell 18170270
+  B 2 via [2^35].(S5xL3(2)) [ 51512, 1172575, 131022848, 313463400 ]
+B whole units of largest cell 258746464
+  M 2 via 2^[39].(L3(2)x3.S6) [ 3573456, 4026530095 ]
+M whole units of largest cell 163177797542292758325638644
+sporadic bounds passed

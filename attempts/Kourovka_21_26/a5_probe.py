@@ -1,3 +1,6 @@
+if not __debug__:
+    raise RuntimeError("assertions required")
+
 from itertools import permutations,product
 from collections import Counter
 G=[x for x in permutations(range(5)) if sum(a>b for j,b in enumerate(x) for a in x[:j])%2==0]

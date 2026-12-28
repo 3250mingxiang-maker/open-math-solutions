@@ -1,6 +1,10 @@
 /* Small groups, one at a time. C99 with no external header dependencies.
    All group and subgroup operations are exact. Not reentrant. */
+#ifdef _WIN32
 #define API __declspec(dllexport)
+#else
+#define API
+#endif
 #define N 1024
 #define D 12
 #define CHECK(t) do { if (!(t)) return -__LINE__; } while(0)
@@ -93,7 +97,7 @@ API int prepare(void) {
   }
   return n;
 }
-static int conj(int g,int h) {return T[T[g][h]][inv[g]];}
+static int conjugate_element(int g,int h) {return T[T[g][h]][inv[g]];}
 
 /* Ascend via the normalizer of the current p-subgroup. */
 API int sylow(int p, int target, elt *S, unsigned char *intersection) {
@@ -108,7 +112,7 @@ API int sylow(int p, int target, elt *S, unsigned char *intersection) {
       while (k%p==0) k/=p;
       if (k!=1) continue;
       int j=0;
-      while(j<d && seen[conj(z,powers[j])]) j++;
+      while(j<d && seen[conjugate_element(z,powers[j])]) j++;
       if (j==d) break;
     }
     CHECK(z<n);
@@ -133,7 +137,7 @@ API int sylow(int p, int target, elt *S, unsigned char *intersection) {
   for (int g=0;g<n;g++) {
     unsigned char *row=intersection+g*w;
     for (int k=0;k<w;k++) row[k]=0;
-    for (int j=0;j<a;j++) if (seen[conj(inv[g],S[j])]) row[j/8]|=1u<<(j%8);
+    for (int j=0;j<a;j++) if (seen[conjugate_element(inv[g],S[j])]) row[j/8]|=1u<<(j%8);
   }
   return 0;
 }
@@ -146,7 +150,7 @@ API int all_conjugates(elt *S,int a,elt *reps,elt *perm) {
   int size=0;
   for (int t=0;t<n;t++) {
     int j=0;
-    while (j<a && seen[conj(t,S[j])]) j++;
+    while (j<a && seen[conjugate_element(t,S[j])]) j++;
     if (j==a) tmp[size++]=t;
   }
   CHECK(size>=a && n%size==0);
@@ -155,7 +159,7 @@ API int all_conjugates(elt *S,int a,elt *reps,elt *perm) {
     CHECK(count<n/size);
     reps[count]=t;
     for (int j=0;j<size;j++) work[T[t][tmp[j]]]=1;
-    for (int x=0;x<n;x++) perm[count*n+x]=conj(inv[t],x);
+    for (int x=0;x<n;x++) perm[count*n+x]=conjugate_element(inv[t],x);
     count++;
   }
   CHECK(count*size==n);

@@ -1,4 +1,7 @@
 """Read GAP SmallGrp layer 2 as data. No evaluation of GAP code."""
+if not __debug__:
+    raise RuntimeError("assertions required")
+
 from pathlib import Path
 from urllib.request import urlopen
 from hashlib import sha256
@@ -8,6 +11,8 @@ from time import sleep
 REV = 'a62d4682299ac3592b70ed45ae52e639a78694e6'
 URL = 'https://raw.githubusercontent.com/gap-packages/smallgrp/' + REV + '/small2/'
 DATA = Path(__file__).resolve().parent / 'small2'
+HASHES = {name: h for h, name in (line.split() for line in
+          (DATA / 'SHA256SUMS').read_text(encoding='ascii').splitlines())}
 
 def factors(n):
     result = []
@@ -43,13 +48,16 @@ def fetch(name):
                 with urlopen(URL + name,timeout=25) as f:
                     data = f.read()
                 assert b'SMALL_GROUP_LIB' in data
+                assert sha256(data).hexdigest() == HASHES[name], name
                 path.write_bytes(data)
                 break
             except Exception:
                 if attempt == 3:
                     raise
                 sleep(1)
-    return path.read_bytes()
+    data = path.read_bytes()
+    assert sha256(data).hexdigest() == HASHES[name], name
+    return data
 
 def entries():
     counts = {}
@@ -77,7 +85,7 @@ if __name__ == '__main__':
         data = fetch(name)
         print(name, len(data), flush=True)
         hashes.append(sha256(data).hexdigest()+'  '+name)
-    (DATA / 'SHA256SUMS').write_text('\n'.join(hashes)+'\n',encoding='ascii')
+    assert hashes == (DATA / 'SHA256SUMS').read_text(encoding='ascii').splitlines()
     counts = Counter()
     ns = Counter()
     for n,i,c in entries():

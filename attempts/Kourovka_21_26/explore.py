@@ -1,12 +1,16 @@
 """Exact search for Kourovka 21.26, including a stronger target version.
-Run catalog.py first to download the catalog, then build engine.dll as in solution.md.
+Run catalog.py to download the catalog, then build the engine as in solution.md.
 Only a single CPU worker is used. Counts are Python integers."""
+if not __debug__:
+    raise RuntimeError("assertions required")
+
 import os
 for key in ('OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','OMP_NUM_THREADS','NUMEXPR_NUM_THREADS'):
     os.environ[key] = '2'
 import ctypes as C
 import json
 from collections import Counter
+from fractions import Fraction
 from pathlib import Path
 import re
 import sys
@@ -15,9 +19,7 @@ from math import prod
 import numpy as np
 from catalog import factors, entries
 
-if not __debug__:
-    raise RuntimeError('Run without -O to retain all cross-checks.')
-eng = C.CDLL(str(Path(__file__).resolve().with_name('engine.dll')))
+eng = C.CDLL(str(Path(__file__).resolve().with_name('engine.dll' if os.name == 'nt' else 'engine.so')))
 def ptr(a):
     assert a.flags.c_contiguous
     return C.c_void_p(a.ctypes.data)
@@ -181,7 +183,7 @@ def summarize(data):
         print(key,'failures:',sum(d[key][0]==0 for d in data),
               'scans:',sum(d[key][2] for d in data),
               'families:',sum(d[key][2]*max(r['nS'] for r in d['primes']) for d in data))
-        print('Smallest successful fraction:',min(data,key=lambda d:d[key][0]/d['n']))
+        print('Smallest successful fraction:',min(data,key=lambda d:Fraction(d[key][0],d['n'])))
 
 if __name__=='__main__':
     start=time.monotonic()

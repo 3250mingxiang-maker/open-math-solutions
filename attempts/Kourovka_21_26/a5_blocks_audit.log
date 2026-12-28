@@ -1,0 +1,3 @@
+Checks on 231 eight-letter signatures
+Projection cases [['AA', 72, 560, 48, 14, 8], ['AB', 72, 560, 108, 42, 38]]
+Block checks passed. Rejected 21 mutations.

@@ -1,7 +1,6 @@
-python -u audit.py 
 336 208 ordinary full histogram {215: 1008, 216: 168, 217: 336, 218: 336, 219: 2016, 220: 168, 221: 672}
 336 208 prescribed full histogram {20: 168, 21: 336, 24: 168, 26: 8400, 27: 6384, 28: 22176}
 720 767 ordinary full histogram {180: 720, 192: 900, 196: 720, 208: 360}
 720 767 prescribed full histogram {180: 720, 192: 900, 196: 720, 208: 360}
 Checked 41 input hashes, 21245 records and all families for 19 selected groups.
-Search file SHA256 d3e41a25307b195b312f8f00e3967796146bc001e3e9f8d9b6772ee61b4530ef
+Search file SHA256 9e688a0b0bdd009495d2004cd8889d429ebd815613b23497bc11a41b9917ad0d

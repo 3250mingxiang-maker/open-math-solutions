@@ -1,0 +1,9 @@
+complementary patterns 3 1 ranks 1 1 joint 1
+complementary patterns 3 2 ranks 3 3 joint 1
+complementary patterns 3 3 ranks 9 9 joint 1
+complementary patterns 7 1 ranks 1 1 joint 1
+complementary patterns 7 2 ranks 7 7 joint 1
+25 projective 2-order 16 field involutions 8 in 4 projective images, linear
+[ [ 0, 1 ], [ 2, 1 ], [ 4, 1 ] ]
+25 exact 2-failure set 1417 regular at 3 13608
+refined blocks passed

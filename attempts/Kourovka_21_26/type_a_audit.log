@@ -1,0 +1,4 @@
+Independent type A check [('tail', 37), ('middle', 414), ('small', 617)]
+Rejected 11 mutations. All arithmetic rows agree.
+Small-case deletion margins ['28248055/128', '1373445']
+Independent geometric and GAP checks agree on the required bounds. Rejected 12 local mutations.

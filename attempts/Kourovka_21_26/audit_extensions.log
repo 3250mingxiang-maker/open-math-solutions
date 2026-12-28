@@ -1,0 +1,98 @@
+checking 2F(4,2)'
+audited 2F(4,2)' 4 rows
+checking 3D(4, 2)
+audited 3D(4, 2) 4 rows
+checking A10
+audited A10 4 rows
+checking A11
+audited A11 5 rows
+checking A12
+audited A12 5 rows
+checking A7
+audited A7 4 rows
+checking A8
+audited A8 5 rows
+checking A9
+audited A9 4 rows
+checking G(2, 3)
+audited G(2, 3) 4 rows
+checking G(2, 4)
+audited G(2, 4) 5 rows
+checking HS
+audited HS 5 rows
+checking J_1
+audited J_1 6 rows
+checking J_2
+audited J_2 4 rows
+audited J_3 5 rows
+checking M11
+audited M11 4 rows
+checking M12
+audited M12 4 rows
+checking M22
+audited M22 5 rows
+checking M23
+audited M23 6 rows
+checking M24
+audited M24 6 rows
+checking O+(8,2)
+audit orthogonal maximum 473/512
+audited O+(8,2) 6 rows
+checking O-(8,2)
+audited O-(8,2) 5 rows
+checking PSL(3,11)
+audited PSL(3,11) 6 rows
+checking PSL(3,13)
+audited PSL(3,13) 5 rows
+checking PSL(3,3)
+audited PSL(3,3) 3 rows
+checking PSL(3,4)
+audited PSL(3,4) 8 rows
+checking PSL(3,5)
+audited PSL(3,5) 4 rows
+checking PSL(3,7)
+audited PSL(3,7) 4 rows
+checking PSL(3,8)
+audited PSL(3,8) 4 rows
+checking PSL(3,9)
+audited PSL(3,9) 5 rows
+checking PSL(4,3)
+audit flags 6065280 at least 4608
+audited PSL(4,3) 4 rows
+checking PSL(5,2)
+audited PSL(5,2) 6 rows
+checking PSU(3,11)
+audited PSU(3,11) 5 rows
+checking PSU(3,3)
+audited PSU(3,3) 3 rows
+checking PSU(3,4)
+audited PSU(3,4) 4 rows
+checking PSU(3,5)
+audited PSU(3,5) 4 rows
+checking PSU(3,7)
+audited PSU(3,7) 4 rows
+checking PSU(3,8)
+audited PSU(3,8) 4 rows
+checking PSU(3,9)
+audited PSU(3,9) 4 rows
+checking PSU(4,3)
+audit flags 3265920 at least 9904
+audited PSU(4,3) 4 rows
+checking PSU(5,2)
+audited PSU(5,2) 4 rows
+checking PSp(4,3)
+audit flags 25920 at least 1968
+audited PSp(4,3) 3 rows
+checking PSp(4,4)
+audited PSp(4,4) 4 rows
+checking PSp(4,5)
+audited PSp(4,5) 4 rows
+checking PSp(4,7)
+audited PSp(4,7) 4 rows
+checking PSp(6,2)
+audited PSp(6,2) 4 rows
+checking Sz(32)
+audited Sz(32) 4 rows
+checking Sz(8)
+audited Sz(8) 5 rows
+independent extension checks passed

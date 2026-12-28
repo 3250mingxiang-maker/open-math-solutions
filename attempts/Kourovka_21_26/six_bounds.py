@@ -1,10 +1,10 @@
 """Exact parameter and loss checks for section 12.5. No group catalog needed."""
+if not __debug__:
+    raise RuntimeError("assertions required")
+
 import json
 from pathlib import Path
 from bounds import F, Counter, factors, odd_primes, v, fail
-
-if not __debug__:
-    raise RuntimeError('Assertions required.')
 
 
 def main():

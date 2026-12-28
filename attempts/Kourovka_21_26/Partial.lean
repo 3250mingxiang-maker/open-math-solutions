@@ -207,6 +207,8 @@ theorem diagonal_of_translated (ht : translated G (fun i : Idx G => (i : ℕ)))
 
 end Synchronization
 
+#print axioms Synchronization.diagonal_transitive
+#print axioms Synchronization.exists_minimal_choice
 #print axioms Synchronization.prescribe_of_coprime
 #print axioms Synchronization.sync_of_coprime
 #print axioms Synchronization.sync_of_two_primes

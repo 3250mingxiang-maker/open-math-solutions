@@ -1,6 +1,9 @@
 """Exhaust the subgroups of a Sylow 2-subgroup of GL(4,5) or GL(4,3), up to conjugacy
 inside that Sylow. Count prescribed stabilizers up to conjugacy in each subgroup.
 No group catalog is used here. See solution.md for the completeness argument."""
+if not __debug__:
+    raise RuntimeError("assertions required")
+
 import os
 for k in ('OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','OMP_NUM_THREADS','NUMEXPR_NUM_THREADS'):
     os.environ[k]='2'
@@ -9,9 +12,6 @@ from collections import Counter,deque
 from itertools import product
 import json,time,sys
 from wreath import perm_tree
-if not __debug__:
-    raise RuntimeError("Assertions required.")
-
 def over5():
     perms=perm_tree(4)
     assert perms[0]==(0,1,2,3)
@@ -170,6 +170,35 @@ def recount(h,act):
         cnt=min(cnt,sum(len(groups[k]) for k in ids))
     return cnt
 
+def pair_test(h,act,stab):
+    # Test the two-plane statement of section 27.4. Work in both orders.
+    # For each minimal target, look for a complete punctured first line,
+    # each point allowing at least two different nonzero second vectors.
+    # The restriction to minimal targets suffices by descent.
+    group=sum(1<<int(g) for g in h)
+    vs=[group&s for s in stab]
+    mins=[]
+    for s in sorted(set(vs),key=int.bit_count):
+        if not any(t&s==t for t in mins):
+            mins.append(s)
+    lines=[(1,2,3,4)]+[
+        tuple(5*i+(i*a)%5 for i in range(1,5)) for a in range(5)]
+    assert sorted(i for row in lines for i in row)==list(range(1,25))
+    unseen=set(mins)
+    hist=Counter()
+    while unseen:
+        s=unseen.pop()
+        v=vs.index(s)
+        orbit={vs[j] for j in act[h,v]}
+        unseen-=orbit
+        grid=np.fromiter((z in orbit for z in vs),dtype=bool,count=625).reshape(25,25)
+        for table in [grid,grid.T]:
+            good=table[:,1:].sum(axis=1)
+            best=max(min(int(good[i]) for i in line) for line in lines)
+            assert best>=2,(len(h),s,best)
+            hist[best]+=1
+    return hist
+
 def main():
     start=time.monotonic()
     q=int(sys.argv[1]) if len(sys.argv)>1 else 5
@@ -182,11 +211,14 @@ def main():
     queue=deque([h])
     seen={h.tobytes()}
     report=[]
+    pair_hist=Counter()
     while queue:
         h=queue.popleft()
         gens,kernels=chars(h,M)
         low,target=local(h,gens,act,stab)
         assert low==recount(h,act)
+        if q==5:
+            pair_hist.update(pair_test(h,act,stab))
         report.append((len(h),low,gens,target))
         if len(report)%2000==0:
             print('classes',len(report),'subgroups',len(seen),'size',len(h),
@@ -215,6 +247,13 @@ def main():
     print('By order',stats,flush=True)
     print('Witness (order, count, generators, target)',worst[0])
     assert low=={3:16,5:64}[q]
+    assert (len(seen),len(report))=={3:(1718,298),5:(16952,2579)}[q]
+    if q==5:
+        print('Two-plane conditional counts',sorted(pair_hist.items()))
+        with open('paired_planes.json','w',encoding='utf-8') as f:
+            json.dump(dict(total=len(seen),classes=len(report),tests=sum(pair_hist.values()),
+                           conditional=dict(sorted(pair_hist.items()))),f,indent=2)
+            f.write('\n')
     with open('rank4_F%d.json'%q,'w',encoding='utf8') as f:
         json.dump(dict(total=len(seen),classes=len(report),by_order=stats,raw=raw,
                        minimum=low,worst=worst),f,indent=2)

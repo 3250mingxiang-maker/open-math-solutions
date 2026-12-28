@@ -1,0 +1,58 @@
+checked A7 2520 outer 2 sum 281/504
+checked PSL(3,3) 5616 outer 2 sum 367/432
+U3(3) minimal nontrivial classes 2, 2
+checked PSU(3,3) 6048 outer 2 sum 4237/6048
+checked M11 7920 outer 1 sum 409/2640
+nontrivial minima 20160.2 [ 2, 2, 4 ]
+checked A8 20160 outer 2 sum 19561/20160
+nontrivial minima 20160.4 [ 2, 4 ]
+nontrivial minima 20160.2 [ 2, 4 ]
+checked PSL(3,4) 20160 outer 12 sum 19349/20160
+flags 25920 160 points, 5 orbits, lower bound 1000, computed 1968
+checked PSp(4,3) 25920 outer 2 sum 1697/1440
+checked Sz(8) 29120 outer 3 sum 277/14560
+checked PSU(3,4) 62400 outer 4 sum 403/1600
+checked M12 95040 outer 2 sum 50627/95040
+checked PSU(3,5) 126000 outer 6 sum 743/3600
+checked J_1 175560 outer 1 sum 3133/87780
+checked A9 181440 outer 2 sum 35579/45360
+checked PSL(3,5) 372000 outer 2 sum 193661/372000
+checked M22 443520 outer 2 sum 8779/13860
+checked J_2 604800 outer 2 sum 30229/60480
+checked PSp(4,4) 979200 outer 4 sum 24017/48960
+checked PSp(6,2) 1451520 outer 1 sum 648877/725760
+checked A10 1814400 outer 2 sum 571/810
+checked PSL(3,7) 1876896 outer 6 sum 10251/29792
+flags 3265920 1120 points, 21 orbits, lower bound 1000, computed 8656
+checked PSU(4,3) 3265920 outer 8 sum 3357541/3265920
+checked G(2, 3) 4245696 outer 2 sum 219727/353808
+checked PSp(4,5) 4680000 outer 2 sum 48311/90000
+checked PSU(3,8) 5515776 outer 18 sum 1065977/1838592
+checked PSU(3,7) 5663616 outer 2 sum 1001915/1887872
+flags 6065280 2080 points, 29 orbits, lower bound 1000, computed 4608
+checked PSL(4,3) 6065280 outer 4 sum 6990259/6065280
+nontrivial minima 9999360.2 [ 2, 2, 2 ]
+checked PSL(5,2) 9999360 outer 2 sum 8956597/9999360
+checked M23 10200960 outer 1 sum 329897/1020096
+checked PSU(5,2) 13685760 outer 2 sum 12072107/13685760
+checked PSL(3,8) 16482816 outer 6 sum 1891333/5494272
+checked 2F(4,2)' 17971200 outer 2 sum 4813187/8985600
+checked A11 19958400 outer 2 sum 10003859/19958400
+checked Sz(32) 32537600 outer 5 sum 98639/3253760
+checked PSL(3,9) 42456960 outer 4 sum 1698061/4245696
+checked PSU(3,9) 42573600 outer 4 sum 7435993/14191200
+checked HS 44352000 outer 2 sum 4815677/8870400
+checked J_3 50232960 outer 2 sum 17693671/25116480
+checked PSU(3,11) 70915680 outer 6 sum 22030831/70915680
+checked PSp(4,7) 138297600 outer 2 sum 31751273/69148800
+O8+ second moment 473/512 on 93 Sylow orbits
+nontrivial minima 174182400.2 [ 2, 2, 4, 8 ]
+checked O+(8,2) 174182400 outer 6 sum 12945607/12441600
+checked O-(8,2) 197406720 outer 2 sum 27574763/32901120
+checked 3D(4, 2) 211341312 outer 3 sum 8057891/17611776
+checked PSL(3,11) 212427600 outer 2 sum 14332123/35404600
+checked A12 239500800 outer 2 sum 22518509/34214400
+checked M24 244823040 outer 1 sum 10578287/34974720
+checked G(2, 4) 251596800 outer 2 sum 29398819/62899200
+checked PSL(3,13) 270178272 outer 6 sum 127707823/270178272
+simple cases passed

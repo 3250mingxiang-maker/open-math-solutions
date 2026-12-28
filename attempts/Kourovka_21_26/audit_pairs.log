@@ -1,0 +1,4 @@
+paired planes 5902 ordered tests, histogram
+[ [ 4, 12 ], [ 8, 893 ], [ 12, 4 ], [ 16, 1709 ], [ 18, 10 ], [ 20, 879 ],
+  [ 22, 36 ], [ 23, 2 ], [ 24, 2357 ] ]
+paired-plane audit passed

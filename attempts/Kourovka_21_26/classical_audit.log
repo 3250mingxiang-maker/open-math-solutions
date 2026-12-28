@@ -1,0 +1,6 @@
+Independent rows [('tail', 38), ('small', 506), ('middle', 300)]
+Rejected 18 arithmetic mutations
+Flag audit 4 4 representatives 7 maximum 106432
+Flag audit 4 3 representatives 29 maximum 5792
+Flag audit 5 5 representatives 932 maximum 1918976
+Group and flag checks agree. Rejected 8 local mutations

@@ -1,14 +1,14 @@
 """Rational arithmetic for the short-dimensional and small-order arguments.
 This checks inequalities and integer cases. Structural group lemmas are in solution.md.
 """
+if not __debug__:
+    raise RuntimeError("assertions required")
+
 from fractions import Fraction as F
 from math import prod
 from collections import Counter
 from catalog import factors
 import json
-
-if not __debug__:
-    raise RuntimeError("Assertions required.")
 
 def v(n,p):
     e=0

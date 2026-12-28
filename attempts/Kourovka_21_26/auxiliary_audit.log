@@ -1,0 +1,2 @@
+Independent auxiliary tests [('groups', 8), ('orbits', 6), ('fibers', 8), ('pair', 2), ('trees', 24), ('weights', 4), ('ratios', 12)]
+16200 fibers, 24 trees and 576 weight tests. Rejected 28 mutations.

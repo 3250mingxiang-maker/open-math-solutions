@@ -1,0 +1,13 @@
+S5 minimum kernel count 20
+L7d minimum kernel count 10
+L8f minimum kernel count 418
+L9d minimum kernel count 90
+L9f minimum kernel count 104
+L9m minimum kernel count 214
+L9df1 minimum kernel count 42
+L9df2 minimum kernel count 42
+L9df3 minimum kernel count 40
+L9dfV minimum kernel count 20
+Total right-Sylow orbits, intersection classes, distinct minima
+[ 10278, 3753, 8350 ]
+matched extension checks passed

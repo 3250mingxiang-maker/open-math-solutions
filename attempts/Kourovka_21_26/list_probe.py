@@ -1,3 +1,6 @@
+if not __debug__:
+    raise RuntimeError("assertions required")
+
 from psl2_cells import PSL
 from itertools import permutations
 from collections import Counter

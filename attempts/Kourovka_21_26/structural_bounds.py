@@ -1,12 +1,12 @@
 """Exact inequalities for section 11, including two intermediate thresholds.
 The mathematical arguments justifying the parameter reductions are in solution.md.
 """
+if not __debug__:
+    raise RuntimeError("assertions required")
+
 from pathlib import Path
 import json
 from bounds import F, Counter, factors, odd_primes, ordmod, v, fail
-
-if not __debug__:
-    raise RuntimeError('Run with assertions enabled.')
 
 
 def cases(first_three, bound):

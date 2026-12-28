@@ -1,12 +1,12 @@
 """Small linear-action counts and the remaining arithmetic for the extended bound.
 Run 'python rank4.py 3' and 'python rank4.py 5' first.
 """
+if not __debug__:
+    raise RuntimeError("assertions required")
+
 from pathlib import Path
 from bounds import F,Counter,odd_primes,factors,ordmod,v
 import json
-
-if not __debug__:
-    raise RuntimeError('Run without -O')
 
 def free_loss(q,d,p):
     e=ordmod(q,p)

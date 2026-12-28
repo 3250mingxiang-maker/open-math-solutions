@@ -1,0 +1,4 @@
+degree 24, rank 9, group 1632586752, cores [ 8, 19683 ]
+3-double cosets [ [ 1594323, 16 ], [ 14348907, 16 ], [ 43046721, 32 ]
+ ], minimal image supports [ [ 3, 3 ], [ 12, 9 ] ]
+rank-nine example passed

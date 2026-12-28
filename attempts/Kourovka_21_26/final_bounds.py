@@ -1,10 +1,10 @@
 """Section 13: exact small-field inequalities and final order bound."""
+if not __debug__:
+    raise RuntimeError("assertions required")
+
 import json
 from pathlib import Path
 from bounds import F, Counter, factors, odd_primes, ordmod, v, fail
-
-if not __debug__:
-    raise RuntimeError('Assertions required.')
 
 
 def planes(r):

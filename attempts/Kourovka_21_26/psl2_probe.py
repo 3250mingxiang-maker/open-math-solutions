@@ -1,5 +1,7 @@
+if not __debug__:
+    raise RuntimeError("assertions required")
+
 from fractions import Fraction as Q
-from math import isqrt
 def factor(n):
  d={}
  i=2
@@ -25,12 +27,13 @@ def req(D,y):
  tot=y
  for p,x in D.items():
   z=p*(x*x/y)**(p-1)
-  if z>=1:return 1e100
+  if z>=1:return None
   tot+=y/p*(z+z**p/(1-z**p))
  return tot+2
 if __name__=='__main__':
  for q in range(4,130):
   if len(factor(q))!=1:continue
   N,avail,D=info(q)
-  best,y=min((req(D,i*q*q*.02),i*q*q*.02) for i in range(50,220))
-  print(q,N,round(float(avail)),round(best),round(y),list(D.values()),'***' if best>=avail else '')
+  candidates=(Q(i*q*q,50) for i in range(50,220))
+  best,y=min((b,x) for x in candidates if (b:=req(D,x)) is not None)
+  print(q,N,round(avail),round(best),round(y),list(D.values()),'***' if best>=avail else '')

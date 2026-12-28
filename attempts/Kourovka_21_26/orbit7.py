@@ -1,10 +1,14 @@
 """Finite-geometry stress test for the cubic GF(7) lifting lemma.
 
-One family is the free locus of the full 3-Sylow in GL(3,7).
+One family is the single orbit with exactly one cube label +1
+in the free locus of the full 3-Sylow in GL(3,7).
 The other ranges over all axes, all complementary planes, and *every* choice
 of four directions in the plane. Test all relative translations. Intersection
 counts via int8 x int8 -> int32 CUDA GEMM, with a pure NumPy cross-check.
 """
+if not __debug__:
+    raise RuntimeError("assertions required")
+
 import os
 for k in ('OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','OMP_NUM_THREADS','NUMEXPR_NUM_THREADS'):
     os.environ[k]='2'

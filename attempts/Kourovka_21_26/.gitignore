@@ -1,0 +1,12 @@
+# Downloaded SmallGrp data and local build products. Keep the pinned digest list.
+small2/*
+!small2/SHA256SUMS
+catalog_results.jsonl
+sample.jsonl
+tmp/
+cuda_cache/
+__pycache__/
+*.so
+*.dll
+*.olean
+*.ilean

@@ -3,13 +3,13 @@
 Pure Python, integer arithmetic. No group libraries or prior round data.
 Run with python -B signed_labels.py.
 """
+if not __debug__:
+    raise RuntimeError("assertions required")
+
 from collections import Counter, deque
 from itertools import combinations, permutations, product
 import json
 from pathlib import Path
-
-if not __debug__:
-    raise RuntimeError("Run with assertions enabled")
 
 
 def indices(mask):
@@ -94,6 +94,7 @@ def main():
     counts = Counter()
     total = Counter()
     lo = 82
+    profile = Counter()
     coverage = {}
     failed = []
     for S,B in spaces.items():
@@ -117,17 +118,25 @@ def main():
                     coverage[K] = sum(K & m == 1 for m in point)
                 size = coverage[K]
                 counts[(len(B),K.bit_count())] += 1
+                profile[len(B), K.bit_count(), size] += 1
+                assert len(B) == 4 or (K.bit_count() <= 2 and size >= 54)
+                assert size >= 24
                 lo = min(lo,size)
                 if size == 0:
                     failed.append([B,list(indices(H)),list(indices(K))])
+    # Exhibit equality on the full space at the all-ones vector.
+    K = point[vi[(1,)*4]]
+    assert K.bit_count() == 8 and all(K & m != m or m == K for m in point)
+    assert sum(m & K == 1 for m in point) == 24
     report = dict(group_order=len(W), subgroups=len(groups),
                   subgroup_orders=dict(sorted(Counter(i.bit_count() for i in groups).items())),
                   subspaces=len(spaces), **total, tests=sum(counts.values()),
                   distinct_K=len(coverage), min_regular_labels=lo,
                   counts_dim_order_tests=[[*k,v] for k,v in sorted(counts.items())],
+                  profile_dim_order_regular_count=[[*k,v] for k,v in sorted(profile.items())],
                   failures=len(failed), example_failure=failed[:1])
     print(json.dumps(report, sort_keys=True))
-    assert not failed and lo > 0
+    assert not failed and lo == 24
     Path('signed_labels.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
 
 

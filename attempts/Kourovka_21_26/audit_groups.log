@@ -1,0 +1,51 @@
+GAP 4.16.1
+signed profile [ 2, 1, 81, 104 ]
+signed profile [ 2, 2, 72, 64 ]
+signed profile [ 3, 1, 81, 520 ]
+signed profile [ 3, 2, 54, 32 ]
+signed profile [ 3, 2, 72, 32 ]
+signed profile [ 4, 1, 81, 535 ]
+signed profile [ 4, 2, 54, 128 ]
+signed profile [ 4, 2, 72, 120 ]
+signed profile [ 4, 4, 36, 24 ]
+signed profile [ 4, 4, 60, 32 ]
+signed profile [ 4, 4, 72, 32 ]
+signed profile [ 4, 8, 24, 16 ]
+signed subgroup [ 1, 1 ]
+signed subgroup [ 2, 43 ]
+signed subgroup [ 4, 167 ]
+signed subgroup [ 8, 215 ]
+signed subgroup [ 16, 111 ]
+signed subgroup [ 32, 31 ]
+signed subgroup [ 64, 7 ]
+signed subgroup [ 128, 1 ]
+signed summary [ 128, 576, 212, 33, 1232, 1639, 97, 24 ]
+signed  576 groups, 1232 pairs, 1639 minima, 97 distinct, least regular 24
+outer  5  2  [ [ 1, 1 ], [ 2, 1 ] ]
+outer  8  3  [ [ 3, 2 ] ]
+outer  9  2  [ [ 2, 2 ] ]
+outer  16  2  [ [ 1, 1 ], [ 2, 1 ], [ 4, 3 ] ]
+outer  25  2  [ [ 2, 13 ], [ 4, 22 ] ]
+outer  49  2  [ [ 2, 30 ], [ 4, 39 ] ]
+regular profile 5 [ [ 6, 6 ], 1800 ]
+regular profile 5 [ [ 8, 8 ], 900 ]
+regular profile 3 [ [ 3, 3, 2, 2, 2, 2 ], 3600 ]
+regular profile 3 [ [ 3, 3, 3, 3, 2, 2 ], 1800 ]
+regular profile 3 [ [ 3, 3, 3, 3, 3, 0 ], 1200 ]
+regular profile 3 [ [ 4, 4, 1, 1, 1, 1 ], 900 ]
+lists  A5   3600 pairs, bad histogram [ 3312, 288 ]
+lists  q=7   50176 first/pair choices, least usable second 2
+lists  q=8   209952 first/pair choices, least usable second 7
+lists  q=9   518400 first/pair choices, least usable second 2
+one side q=5 usable 3-colors [ [ 1, 576 ], [ 4, 2496 ], [ 5, 192 ],
+  [ 6, 336 ] ]
+one side q=5 usable 5-colors [ [ 2, 3600 ] ]
+one side q=7 usable 3-colors [ [ 2, 2048 ], [ 5, 7936 ], [ 6, 5376 ],
+  [ 7, 34816 ] ]
+one side q=7 usable 7-colors [ [ 2, 1792 ], [ 3, 48384 ] ]
+one side q=9 usable 3-colors [ [ 2, 41504 ], [ 3, 1024 ], [ 4, 87072 ] ]
+one side q=9 usable 5-colors [ [ 2, 544 ], [ 3, 1536 ], [ 4, 12192 ],
+  [ 5, 27136 ], [ 6, 67712 ], [ 8, 20480 ] ]
+q=17   p=3   18496 pairs, max cell 22, max excluded 8
+q=17   p=17   324 pairs, max cell 42, max excluded 64
+Independent permutation and linear checks passed.

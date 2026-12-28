@@ -1,15 +1,15 @@
 """Exact diagnostics for a three-prime family, including explicit witnesses.
 No nonstandard packages. See solution.md for the group operations and proofs.
 """
+if not __debug__:
+    raise RuntimeError("assertions required")
+
 from fractions import Fraction
 from itertools import product
 from math import comb
 from collections import Counter
 from random import Random
 import json
-
-if not __debug__:
-    raise RuntimeError("Assertions required.")
 
 def perm_tree(m):
     if m==1:
@@ -145,8 +145,8 @@ def experiment():
             report['sample_m4']=witness
         report['family'].append(dict(m=m,order=str(order),two=str(f2),three=str(f3),
             five=str(f5),guaranteed_fraction=str(lower),samples=runs))
-        print('m=%3d  order digits=%4d  success(2)=%.8g  success(3)=%.8g  lower=%.8g'%(
-            m,len(str(order)),float(f2),float(f3),float(lower)))
+        print('m=%3d  order digits=%4d  floor(10^26 * success(2))=%d'%(
+            m,len(str(order)),(f2*10**26).__floor__()))
         free_orbits=comb(free_orbits,2)
         list_count=list_count*(list_count-T)
         m*=2

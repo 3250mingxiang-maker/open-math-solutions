@@ -137,6 +137,15 @@
         2,
         6
       ],
+      "one_side_usable_3_colors": {
+        "1": 576,
+        "4": 2496,
+        "5": 192,
+        "6": 336
+      },
+      "one_side_usable_other_colors": {
+        "2": 3600
+      },
       "left_right_families_after_normalization": 3600,
       "histogram_stat": "bad cell pairs",
       "histogram": {
@@ -157,6 +166,15 @@
         2,
         6
       ],
+      "one_side_usable_3_colors": {
+        "1": 576,
+        "4": 2496,
+        "5": 192,
+        "6": 336
+      },
+      "one_side_usable_other_colors": {
+        "2": 3600
+      },
       "left_right_families_after_normalization": 3600,
       "histogram_stat": "bad cell pairs",
       "histogram": {
@@ -177,6 +195,16 @@
         3,
         18
       ],
+      "one_side_usable_3_colors": {
+        "2": 2048,
+        "5": 7936,
+        "6": 5376,
+        "7": 34816
+      },
+      "one_side_usable_other_colors": {
+        "2": 1792,
+        "3": 48384
+      },
       "left_right_families_after_normalization": 50176,
       "histogram_stat": "available first colors",
       "histogram": {
@@ -196,6 +224,19 @@
         4,
         14
       ],
+      "one_side_usable_3_colors": {
+        "2": 41504,
+        "3": 1024,
+        "4": 87072
+      },
+      "one_side_usable_other_colors": {
+        "2": 544,
+        "3": 1536,
+        "4": 12192,
+        "5": 27136,
+        "6": 67712,
+        "8": 20480
+      },
       "left_right_families_after_normalization": 129600,
       "histogram_stat": "available first colors",
       "histogram": {
@@ -203,6 +244,156 @@
       },
       "last_stage_elements_at_least": 2,
       "last_stage_colors_at_least": 2
+    }
+  },
+  "profiles": {
+    "4": {
+      "3": {
+        "tests": 7500,
+        "excluded_at_most": 4,
+        "outside_at_least": 8,
+        "profiles": [
+          [
+            [
+              3,
+              3,
+              2,
+              2,
+              2,
+              2
+            ],
+            3600
+          ],
+          [
+            [
+              3,
+              3,
+              3,
+              3,
+              2,
+              2
+            ],
+            1800
+          ],
+          [
+            [
+              3,
+              3,
+              3,
+              3,
+              3,
+              0
+            ],
+            1200
+          ],
+          [
+            [
+              4,
+              4,
+              1,
+              1,
+              1,
+              1
+            ],
+            900
+          ]
+        ]
+      },
+      "5": {
+        "tests": 2700,
+        "excluded_at_most": 4,
+        "outside_at_least": 6,
+        "profiles": [
+          [
+            [
+              6,
+              6
+            ],
+            1800
+          ],
+          [
+            [
+              8,
+              8
+            ],
+            900
+          ]
+        ]
+      }
+    },
+    "5": {
+      "3": {
+        "tests": 7500,
+        "excluded_at_most": 4,
+        "outside_at_least": 8,
+        "profiles": [
+          [
+            [
+              3,
+              3,
+              2,
+              2,
+              2,
+              2
+            ],
+            3600
+          ],
+          [
+            [
+              3,
+              3,
+              3,
+              3,
+              2,
+              2
+            ],
+            1800
+          ],
+          [
+            [
+              3,
+              3,
+              3,
+              3,
+              3,
+              0
+            ],
+            1200
+          ],
+          [
+            [
+              4,
+              4,
+              1,
+              1,
+              1,
+              1
+            ],
+            900
+          ]
+        ]
+      },
+      "5": {
+        "tests": 2700,
+        "excluded_at_most": 4,
+        "outside_at_least": 6,
+        "profiles": [
+          [
+            [
+              6,
+              6
+            ],
+            1800
+          ],
+          [
+            [
+              8,
+              8
+            ],
+            900
+          ]
+        ]
+      }
     }
   },
   "inequalities": {

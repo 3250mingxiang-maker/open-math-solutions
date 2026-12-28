@@ -2,6 +2,9 @@
 The two extremal groups are built from the displayed permutations with SymPy only.
 Uses no numerical approximation and never downloads additional software.
 """
+if not __debug__:
+    raise RuntimeError("assertions required")
+
 from explore import build,table,eng,ptr
 from catalog import entries,DATA,sources,factors
 import json
@@ -13,9 +16,6 @@ from math import prod
 from pathlib import Path
 import numpy as np
 from sympy.combinatorics import Permutation as Perm, PermutationGroup as PG
-
-if not __debug__:
-    raise RuntimeError("Assertions required.")
 
 def permutations(n,i):
     # Right composition convention as in SymPy. Treat each group separately,
