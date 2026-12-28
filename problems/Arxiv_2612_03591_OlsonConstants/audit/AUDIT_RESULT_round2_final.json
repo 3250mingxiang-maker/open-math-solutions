@@ -1,0 +1,20 @@
+{
+  "problem_id": "Arxiv_2612.03591_OlsonConstants",
+  "verdict": "VERIFIED_AFTER_FIXES",
+  "fatal_flaws": [],
+  "fixed_gaps": [
+    "Gave the equality-case proof for the fixed-count restricted-sum exception.",
+    "Made the minimal-lift generation, prefix reordering, wraparound and restoration endpoints explicit.",
+    "Separated the original open specification from the 530 proof modules and provided a portable CPU-only verification package.",
+    "All 142 outstanding direct exclusions have fresh exact checks across the 48 orders.",
+    "Independently checked all 643 direct types at their required targets or stronger.",
+    "Replayed all 162 required initial-selection stages and checked the three rank exclusions.",
+    "Recomputed all 19,237 paths, including 187,149 steps and 15,483 interval tests, and checked the nine corruptions.",
+    "All 530 Lean 4.36.0 proof modules (2,274 theorem reports) freshly compiled from scratch with only standard axioms and 100% theorem-by-theorem agreement."
+  ],
+  "remaining_gaps": [],
+  "citation_audit_passed": true,
+  "code_audit_passed": true,
+  "lean_audit_passed": true,
+  "summary": "All 9,964 of 9,964 finite abelian group types through order 4,557 are independently discharged under the conservative completion rule, all analytic and citation checks passed with zero fatal flaws after Round 2 clarifications, and all 530 of 530 Lean 4.36.0 proof modules (2,274 theorem axiom reports, including Conclusion, Through79, SharpProof, and FiniteInputs) freshly compiled from scratch on Linux x86_64 with zero non-standard axioms and 100% theorem-by-theorem agreement. The two universal Lean statements remain explicitly conditional on the independently verified external finite ranges (RangeExcluded 80 323 and RangeExcluded 324 4557)."
+}

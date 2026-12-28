@@ -1,0 +1,17 @@
+{
+  "problem_id": "Arxiv_2612.03591_OlsonConstants",
+  "verdict": "GAPS_REMAIN",
+  "fatal_flaws": [],
+  "fixed_gaps": [
+    "Made the submitted Lean verifier portable in patched/ by allowing the supplied checkout, specifying UTF-8 and normalizing CRLF for content hashes. Rechecked stored reports and tested a corrupted inequality. No mathematical statement changed."
+  ],
+  "remaining_gaps": [
+    "A complete fresh Lean 4.36.0 build through Through79, SharpProof and FiniteInputs has not been established. The archive combines multiple runs.",
+    "An independent end-to-end replay of the finite upper exclusions has not been established for all types. See evidence/run_status.json and evidence/alternate_routes.json for the scope of the checks.",
+    "The manual proof audit is incomplete for the normalized lift, two-representation and restoration refinements. The unavailable historical CUDA device source is outside the replacement CPU proof."
+  ],
+  "citation_audit_passed": true,
+  "code_audit_passed": false,
+  "lean_audit_passed": false,
+  "summary": "The exact census and all three joins pass. I found no counterexample or demonstrably unsound pruning rule, but the current evidence does not establish a complete fresh kernel build and every finite exclusion. I would withhold acceptance."
+}
