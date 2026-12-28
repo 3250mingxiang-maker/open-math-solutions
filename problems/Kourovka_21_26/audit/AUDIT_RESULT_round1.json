@@ -1,0 +1,14 @@
+{
+  "problem_id": "Kourovka_21_26",
+  "verdict": "VERIFIED_AFTER_FIXES",
+  "fatal_flaws": [],
+  "fixed_gaps": [
+    "audit_extensions.g:243 failed on the shipped CRLF simple_cases.tsv under Linux GAP. Normalized CRLF before splitting the records and reverified all 47 socles using the original table.",
+    "audit_sporadic.g:107 had the same CRLF parsing defect for sporadic.tsv. Reverified the corrected reader on the original table using GAP 4.16.1 and CTblLib 1.3.11."
+  ],
+  "remaining_gaps": [],
+  "citation_audit_passed": true,
+  "code_audit_passed": true,
+  "lean_audit_passed": true,
+  "summary": "I found no counterexample or unresolved mathematical defect in the paper proof of the inclusion-minimal statement, subject to its stated classification and computational inputs. Two GAP readers required line-ending fixes, and both passed fresh tests on the shipped tables. All 56 Lean proof modules and 1,600 declarations passed the kernel audit. The unrestricted theorem remains a paper and computer-assisted result, with additional premises in every general Lean reduction."
+}

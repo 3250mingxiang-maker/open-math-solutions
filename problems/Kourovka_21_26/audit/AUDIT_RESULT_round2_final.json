@@ -1,0 +1,15 @@
+{
+  "problem_id": "Kourovka_21_26",
+  "verdict": "VERIFIED_AFTER_FIXES",
+  "fatal_flaws": [],
+  "fixed_gaps": [
+    "Round 1 already normalized CRLF records in audit_extensions.g and audit_sporadic.g. Round 2 reverified both readers on valid and corrupted CRLF copies and on regenerated tables.",
+    "Made the change from hyperbolic to common orthonormal unitary coordinates explicit in §81.2 and defined the twisting automorphism in §97.2.",
+    "Separated the historical 1,476-check combined log from the later 1,600-check Lean log in §10 and clarified the scope of the cited results in §1."
+  ],
+  "remaining_gaps": [],
+  "citation_audit_passed": true,
+  "code_audit_passed": true,
+  "lean_audit_passed": true,
+  "summary": "I recommend publication of the corrected CFSG-based, computer-assisted proof of the inclusion-minimal statement. I found no unresolved mathematical gap in the audited steps, and the CPU, GAP and mutation replays passed. A fresh scoped Lean 4.36.0 run checked 1,600 named results from all 56 proof sources with no axioms beyond the standard three. The unrestricted conclusion in Lean still has explicit hypotheses, so the full theorem relies on the paper argument."
+}

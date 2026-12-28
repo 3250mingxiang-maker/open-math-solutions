@@ -1,0 +1,92 @@
+{
+  "outer": [
+    {
+      "q": 8,
+      "p": 3,
+      "inner_sylow": 9,
+      "outer_sylow": 3,
+      "inner_cells": 6,
+      "orbit_lengths": {
+        "3": 2
+      },
+      "free_orbits": 2,
+      "excluded": 18
+    },
+    {
+      "q": 9,
+      "p": 2,
+      "inner_sylow": 8,
+      "outer_sylow": 4,
+      "inner_cells": 4,
+      "orbit_lengths": {
+        "2": 2
+      },
+      "free_orbits": 0,
+      "excluded": 360
+    },
+    {
+      "q": 16,
+      "p": 2,
+      "inner_sylow": 16,
+      "outer_sylow": 4,
+      "inner_cells": 15,
+      "orbit_lengths": {
+        "1": 1,
+        "2": 1,
+        "4": 3
+      },
+      "free_orbits": 3,
+      "excluded": 1008
+    },
+    {
+      "q": 25,
+      "p": 2,
+      "inner_sylow": 8,
+      "outer_sylow": 4,
+      "inner_cells": 114,
+      "orbit_lengths": {
+        "2": 13,
+        "4": 22
+      },
+      "free_orbits": 22,
+      "excluded": 2168
+    },
+    {
+      "q": 49,
+      "p": 2,
+      "inner_sylow": 16,
+      "outer_sylow": 4,
+      "inner_cells": 216,
+      "orbit_lengths": {
+        "2": 30,
+        "4": 39
+      },
+      "free_orbits": 39,
+      "excluded": 18864
+    }
+  ],
+  "eight": {
+    "order": [
+      3,
+      2,
+      7
+    ],
+    "first_choices": 2,
+    "pairs_per_first": 104976,
+    "options_at_second": {
+      "7": 209952
+    }
+  },
+  "seventeen": {
+    "3": {
+      "orbit_reps": 13,
+      "max_cell": 22,
+      "max_excluded": 8
+    },
+    "17": {
+      "orbit_reps": 3,
+      "max_cell": 42,
+      "max_excluded": 64
+    }
+  }
+}
