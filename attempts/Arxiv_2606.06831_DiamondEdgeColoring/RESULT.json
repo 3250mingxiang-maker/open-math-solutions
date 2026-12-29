@@ -1,0 +1,28 @@
+{
+  "problem_id": "Arxiv_2606.06831_DiamondEdgeColoring",
+  "status": "PARTIAL_PROGRESS",
+  "direction": "open",
+  "lean_verified": false,
+  "python_verified": true,
+  "progress_in_last_round": "major_breakthrough",
+  "hard_barrier": false,
+  "promising_next_angle": "For degree 19, the only surviving cross-component types in (6) give exactly one conflict outside the component per affected edge. Exploit this matching by proving a list-color extension with one color omitted at its endpoints. For connected support, combine the shared-neighbor test (10) with the layer-4 and boundary counts instead of optimizing them separately.",
+  "summary": "The unrestricted conjecture remains open. The paper arguments and exhaustive integer checks establish the proposed bound for maximum degree at most 18 or at most d(d+1) edges, and a general upper bound of binom(d+1,2) + floor(d^2/32). Lean verifies three supporting results, and all 8,840 search instances admitted verified colorings.",
+  "files": [
+    "solution.md",
+    "partial.lean",
+    "lean_check.log",
+    "verify_bounds.py",
+    "bounds_check.log",
+    "audit_counts.py",
+    "audit.log",
+    "explore.py",
+    "explore.json",
+    "switched.py",
+    "switched.log",
+    "chain.py",
+    "chain.log",
+    "RESULT.json"
+  ],
+  "verification_notes": "lean_verified refers to the original theorem, which remains unproved. python_verified refers only to the finite computations and coloring checks described here. The general combinatorial arguments are paper proofs.\nFrom the attempt directory, python -B -u explore.py exited 0 with total 8780, including 123 nonempty K-cores and 34 SAT calls. All colorings and conflict relations were checked by enumerating stars and books.\npython -B -u switched.py exited 0. PASS {'instances': 60, 'nonempty_core': 24, 'combined_core_over_2K': 19, 'component_over_2K': 15}. The smallest degree in the last group was 25.\npython -B verify_bounds.py exited 0. PASS: all integer cases for 1 <= d <= 18; d=0 is edgeless. PASS: 1 <= d <= 49, 703741 tuples for the exterior estimate.\npython -B audit_counts.py exited 0. PASS {'closed_neighborhoods': 23519, 'two_step_identities': 93936, 'third_layer_charges': 22959, 'graphs': 360, 'layer_3_inequalities': 14785, 'layer_4_inequalities': 3519, 'designated_intermediaries': 1002}.\npython -B chain.py exited 0. PASS n=270 d=74 m=9726 core_edges=9720 K=2775 g=171 min_closed=2951 max_closed=2952 colors=363.\nFrom E:\\AI\\open-math-hunter\\datasets\\formal-conjectures with LEAN_NUM_THREADS=2, lake env lean -j2 \"E:\\AI\\open-math-hunter\\attempts\\Arxiv_2606.06831_DiamondEdgeColoring\\partial.lean\" exited 0. #print axioms for isDColoring_iff_sees, conflictClique_card_le and exterior_estimate each returned [propext, Classical.choice, Quot.sound].\nA final consistency check compared original.lean to the checkout, checked the copied definitions and Lean log, matched the degree table to bounds_check.log, and verified the degree-19 survivors and polynomial identities with exact arithmetic."
+}

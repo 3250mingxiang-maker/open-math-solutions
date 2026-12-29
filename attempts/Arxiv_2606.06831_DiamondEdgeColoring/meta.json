@@ -1,0 +1,56 @@
+{
+  "problem_id": "Arxiv_2606.06831_DiamondEdgeColoring",
+  "started_at": "2026-12-29T13:06:16.293064+00:00",
+  "effort": "max",
+  "model": "gpt-6.3-astra",
+  "fast": true,
+  "min_minutes": 60,
+  "max_rounds": 6,
+  "original_lean_path": "E:\\AI\\open-math-hunter\\datasets\\formal-conjectures\\FormalConjectures\\Arxiv\\2606.06831\\DiamondEdgeColoring.lean",
+  "original_lean_sha256": "51fa6610ad9c71a23da52d058fc9a1eda324353a75f6d3f1c27696e749001dd7",
+  "candidate": {
+    "id": "Arxiv_2606.06831_DiamondEdgeColoring",
+    "lean": {
+      "rel_path": "Arxiv/2606.06831/DiamondEdgeColoring.lean",
+      "abs_path": "E:\\AI\\open-math-hunter\\datasets\\formal-conjectures\\FormalConjectures\\Arxiv\\2606.06831\\DiamondEdgeColoring.lean",
+      "source_group": "Arxiv",
+      "categories": [
+        "research open, AMS 5"
+      ],
+      "has_research_open": true,
+      "has_research_solved": false,
+      "theorems": [
+        "d_chromatic_index_le"
+      ],
+      "theorem_count": 1,
+      "sorry_count": 1,
+      "line_count": 74,
+      "uses_answer_sorry": false,
+      "computational_hints": [
+        "finite",
+        "graph",
+        "chromatic",
+        "coloring"
+      ],
+      "ultra_hard_hints": [],
+      "doc_snippet": "# Proper edge colorings with rainbow diamonds A *diamond* is the graph $K_4$ minus an edge. A *D-coloring* of a graph $G$ is a proper edge coloring such that every diamond subgraph of $G$ is rainbow, meaning that its five edges get distinct colors. The *D-chromatic index* $\\chi'_D(G)$ is the least number of colors in a D-coloring of $G$. This is a weakening of the B-coloring of Gyárfás and Sárközy"
+    },
+    "erdos": null,
+    "strict_open": true,
+    "tractability_score": 90.0
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "elapsed_sec": 4174.6,
+      "exit_code": 0,
+      "status": "PARTIAL_PROGRESS",
+      "progress_in_last_round": "major_breakthrough",
+      "hard_barrier": false,
+      "promising_next_angle": "For degree 19, the only surviving cross-component types in (6) give exactly one conflict outside the component per affected edge. Exploit this matching by proving a list-color extension with one color omitted at its endpoints. For connected support, combine the shared-neighbor test (10) with the layer-4 and boundary counts instead of optimizing them separately."
+    }
+  ],
+  "finished_at": "2026-12-29T14:15:50.868776+00:00",
+  "total_elapsed_sec": 4174.6,
+  "exit_code": 0
+}

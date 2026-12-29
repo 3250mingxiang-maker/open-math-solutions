@@ -1,0 +1,1 @@
+PASS {'cut_rows': 337699, 'exterior_edges': 112100, 'graphs': 174, 'two_paths': 45443, 'four_stars': 10918, 'fourth_layer': 1632, 'later_layers': 783, 'forced_links': 66469}

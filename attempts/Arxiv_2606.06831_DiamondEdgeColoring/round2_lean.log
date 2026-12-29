@@ -1,0 +1,8 @@
+'DiamondRoundTwo.pathPointwise' depends on axioms: [propext, Quot.sound]
+'DiamondRoundTwo.pathOverlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiamondRoundTwo.sideBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiamondRoundTwo.overlap445' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiamondRoundTwo.localConstants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiamondRoundTwo.cutPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiamondRoundTwo.regularAppearance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiamondRoundTwo.volumeSquare' depends on axioms: [propext, Classical.choice, Quot.sound]

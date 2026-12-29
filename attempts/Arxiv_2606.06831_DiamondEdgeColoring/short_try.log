@@ -1,0 +1,196 @@
+d=19 mu=0 T=8 L=8 L0=9 triples=1288 checked=2 minY=4 sp: 3 15 14 14 n: 0 5 0 3 0 0 0 7 6 0 0 1 3 2 5 0
+d=19 mu=1 T=8 L=10 L0=10 triples=1057 checked=45 minY=21
+d=19 mu=2 T=7 L=13 L0=13 triples=306 checked=0 minY=21
+d=20 mu=0 T=9 L=8 L0=9 triples=1771 checked=1 minY=4 sp: 3 15 14 14 n: 0 4 0 3 0 0 0 9 7 0 1 1 4 2 3 0
+d=20 mu=1 T=9 L=10 L0=10 triples=1495 checked=181 minY=22
+d=20 mu=2 T=8 L=14 L0=14 triples=542 checked=0 minY=22
+d=20 mu=3 T=6 L=17 L0=17 triples=31 checked=0 minY=22
+d=21 mu=0 T=9 L=9 L0=10 triples=1894 checked=2 minY=4 sp: 3 15 14 14 n: 0 5 0 3 0 1 0 8 7 0 0 2 4 1 5 0
+d=21 mu=1 T=9 L=10 L0=10 triples=1648 checked=1118 minY=23
+d=21 mu=2 T=8 L=14 L0=14 triples=572 checked=0 minY=23
+d=21 mu=3 T=7 L=17 L0=17 triples=79 checked=0 minY=23
+d=22 mu=0 T=10 L=9 L0=10 triples=2527 checked=3 minY=4 sp: 3 15 14 14 n: 0 5 0 3 0 1 0 9 8 0 0 2 4 1 5 0
+d=22 mu=1 T=10 L=10 L0=10 triples=2203 checked=1740 minY=24
+d=22 mu=2 T=9 L=14 L0=14 triples=997 checked=7 minY=24
+d=22 mu=3 T=8 L=17 L0=17 triples=169 checked=0 minY=24
+d=23 mu=0 T=10 L=10 L0=10 triples=2745 checked=3 minY=4 sp: 3 15 14 14 n: 0 6 0 3 0 1 0 9 8 0 0 2 4 1 6 0
+d=23 mu=1 T=10 L=11 L0=11 triples=2442 checked=1173 minY=25
+d=23 mu=2 T=10 L=15 L0=15 triples=1392 checked=70 minY=25
+d=23 mu=3 T=8 L=18 L0=18 triples=209 checked=0 minY=25
+d=24 mu=0 T=11 L=10 L0=11 triples=3512 checked=2 minY=4 sp: 3 15 14 14 n: 0 6 0 4 0 1 0 9 8 0 0 2 5 1 6 0
+d=24 mu=1 T=11 L=11 L0=11 triples=3166 checked=1584 minY=5 sp: 3 15 14 14 n: 0 5 0 2 0 0 0 11 7 0 4 0 2 5 4 0
+d=24 mu=2 T=10 L=15 L0=15 triples=1565 checked=7 minY=26
+d=24 mu=3 T=9 L=18 L0=18 triples=404 checked=0 minY=26
+d=25 mu=0 T=11 L=10 L0=11 triples=3772 checked=4 minY=4 sp: 3 15 14 14 n: 0 6 0 4 0 1 0 10 9 0 0 2 5 1 6 0
+d=25 mu=1 T=11 L=11 L0=11 triples=3429 checked=1466 minY=6 sp: 3 15 14 14 n: 0 3 0 4 0 1 0 10 7 0 4 0 5 3 1 3
+d=25 mu=2 T=11 L=15 L0=15 triples=2206 checked=1106 minY=27
+d=25 mu=3 T=10 L=18 L0=18 triples=720 checked=0 minY=27
+d=26 mu=0 T=12 L=10 L0=11 triples=4760 checked=3 minY=4 sp: 3 15 14 14 n: 0 7 0 4 0 1 0 10 9 0 0 2 5 1 7 0
+d=26 mu=1 T=12 L=11 L0=11 triples=4366 checked=1719 minY=5 sp: 3 15 14 14 n: 0 6 0 2 0 0 0 12 8 0 4 0 2 5 5 0
+d=26 mu=2 T=11 L=15 L0=15 triples=2411 checked=285 minY=28
+d=26 mu=3 T=10 L=19 L0=19 triples=802 checked=0 minY=28
+d=26 mu=4 T=8 L=22 L0=22 triples=47 checked=0 minY=28
+d=27 mu=0 T=12 L=11 L0=12 triples=5121 checked=3 minY=4 sp: 3 15 14 14 n: 0 7 0 5 0 1 0 10 9 0 0 2 6 1 7 0
+d=27 mu=1 T=12 L=11 L0=12 triples=4746 checked=2048 minY=6 sp: 7 15 15 14 n: 0 4 0 5 0 0 0 11 7 0 4 1 6 4 3 0
+d=27 mu=2 T=12 L=16 L0=16 triples=3181 checked=1261 minY=29
+d=27 mu=3 T=11 L=19 L0=19 triples=1179 checked=0 minY=29
+d=27 mu=4 T=9 L=22 L0=22 triples=150 checked=0 minY=29
+d=28 mu=0 T=13 L=11 L0=12 triples=6287 checked=4 minY=4 sp: 3 15 14 14 n: 0 7 0 5 0 1 0 11 10 0 0 2 6 1 7 0
+d=28 mu=1 T=13 L=12 L0=12 triples=5846 checked=1026 minY=5 sp: 3 15 14 14 n: 0 6 0 3 0 0 0 13 9 0 4 0 3 5 5 0
+d=28 mu=2 T=12 L=16 L0=16 triples=3619 checked=7346 minY=30
+d=28 mu=3 T=11 L=19 L0=19 triples=1393 checked=5 minY=30
+d=28 mu=4 T=10 L=22 L0=22 triples=304 checked=0 minY=30
+d=29 mu=0 T=13 L=12 L0=12 triples=6762 checked=4 minY=4 sp: 3 15 14 14 n: 0 8 0 5 0 1 0 11 10 0 0 2 6 1 8 0
+d=29 mu=1 T=13 L=12 L0=12 triples=6356 checked=2469 minY=6 sp: 3 15 14 14 n: 0 5 0 4 0 0 0 13 9 0 3 1 5 4 4 1
+d=29 mu=2 T=13 L=16 L0=16 triples=4546 checked=12414 minY=31
+d=29 mu=3 T=12 L=20 L0=20 triples=1934 checked=31 minY=31
+d=29 mu=4 T=10 L=23 L0=23 triples=312 checked=0 minY=31
+d=30 mu=0 T=14 L=12 L0=13 triples=8170 checked=4 minY=4 sp: 3 15 14 14 n: 0 8 0 6 0 1 0 11 10 0 0 2 7 1 8 0
+d=30 mu=1 T=14 L=12 L0=13 triples=7707 checked=2239 minY=6 sp: 7 15 15 14 n: 0 4 0 6 0 1 0 12 9 0 5 0 7 3 2 2
+d=30 mu=2 T=13 L=16 L0=16 triples=4971 checked=7158 minY=32
+d=30 mu=3 T=12 L=20 L0=20 triples=2281 checked=7 minY=32
+d=30 mu=4 T=11 L=23 L0=23 triples=648 checked=0 minY=32
+d=31 mu=0 T=14 L=12 L0=13 triples=8755 checked=4 minY=4 sp: 3 15 14 14 n: 0 8 0 6 0 1 0 12 11 0 0 2 7 1 8 0
+d=31 mu=1 T=14 L=12 L0=13 triples=8290 checked=1957 minY=6 sp: 7 15 15 14 n: 0 5 0 6 0 0 0 13 9 0 4 1 7 4 4 0
+d=31 mu=2 T=14 L=17 L0=17 triples=6260 checked=16918 minY=33
+d=31 mu=3 T=13 L=20 L0=20 triples=3068 checked=71 minY=33
+d=31 mu=4 T=12 L=23 L0=23 triples=975 checked=0 minY=33
+d=31 mu=5 T=9 L=27 L0=27 triples=16 checked=0 minY=33
+d=32 mu=0 T=15 L=12 L0=13 triples=10480 checked=5 minY=4 sp: 3 15 14 14 n: 0 9 0 6 0 1 0 12 11 0 0 2 7 1 9 0
+d=32 mu=1 T=15 L=12 L0=13 triples=9972 checked=2809 minY=6 sp: 3 15 14 14 n: 0 5 0 5 0 0 0 15 10 0 3 2 7 4 4 0
+d=32 mu=2 T=14 L=17 L0=17 triples=6817 checked=50966 minY=8 sp: 3 7 14 12 n: 0 7 0 1 0 7 0 6 7 0 7 0 1 0 6 10
+d=32 mu=3 T=13 L=21 L0=21 triples=3284 checked=372 minY=34
+d=32 mu=4 T=12 L=24 L0=24 triples=1059 checked=0 minY=34
+d=32 mu=5 T=10 L=27 L0=27 triples=112 checked=0 minY=34
+d=33 mu=0 T=15 L=13 L0=14 triples=11182 checked=4 minY=5 sp: 3 15 14 14 n: 0 7 0 6 0 1 0 14 12 0 0 3 8 1 7 0
+d=33 mu=1 T=15 L=13 L0=14 triples=10696 checked=2210 minY=6 sp: 3 15 14 14 n: 0 6 0 5 0 0 0 15 11 0 3 1 6 4 5 1
+d=33 mu=2 T=15 L=17 L0=17 triples=8423 checked=74074 minY=8 sp: 3 7 14 12 n: 0 7 0 1 0 0 0 14 8 0 7 0 1 7 6 3
+d=33 mu=3 T=14 L=21 L0=21 triples=4540 checked=1726 minY=35
+d=33 mu=4 T=13 L=24 L0=24 triples=1691 checked=0 minY=35
+d=33 mu=5 T=11 L=27 L0=27 triples=216 checked=0 minY=35
+d=34 mu=0 T=16 L=13 L0=14 triples=13189 checked=5 minY=4 sp: 3 15 14 14 n: 0 9 0 7 0 1 0 13 12 0 0 2 8 1 9 0
+d=34 mu=1 T=16 L=13 L0=14 triples=12642 checked=2861 minY=6 sp: 3 15 14 14 n: 0 6 0 5 0 0 0 16 11 0 3 2 7 4 5 0
+d=34 mu=2 T=15 L=17 L0=17 triples=9129 checked=66082 minY=36
+d=34 mu=3 T=14 L=21 L0=21 triples=4865 checked=386 minY=36
+d=34 mu=4 T=13 L=24 L0=24 triples=1843 checked=0 minY=36
+d=34 mu=5 T=12 L=27 L0=27 triples=411 checked=0 minY=36
+d=35 mu=0 T=16 L=14 L0=15 triples=14047 checked=6 minY=4 sp: 3 15 14 14 n: 0 10 0 7 0 1 0 13 12 0 1 1 7 2 10 0
+d=35 mu=1 T=16 L=14 L0=15 triples=13515 checked=2704 minY=6 sp: 7 15 15 14 n: 0 7 0 7 0 0 0 14 11 0 3 1 7 4 7 0
+d=35 mu=2 T=16 L=18 L0=18 triples=10939 checked=115171 minY=8 sp: 3 7 14 12 n: 0 9 0 0 0 7 0 8 8 0 0 8 1 0 15 2
+d=35 mu=3 T=15 L=21 L0=21 triples=6337 checked=15971 minY=37
+d=35 mu=4 T=14 L=25 L0=25 triples=2616 checked=46 minY=37
+d=35 mu=5 T=13 L=27 L0=27 triples=755 checked=0 minY=37
+d=36 mu=0 T=17 L=14 L0=15 triples=16326 checked=5 minY=5 sp: 3 15 14 14 n: 0 8 0 7 0 1 0 15 13 0 0 3 9 1 8 0
+d=36 mu=1 T=17 L=14 L0=15 triples=15752 checked=2258 minY=6 sp: 3 15 14 14 n: 0 7 0 5 0 0 0 17 12 0 3 2 7 4 6 0
+d=36 mu=2 T=16 L=18 L0=18 triples=11726 checked=81407 minY=9 sp: 3 7 14 12 n: 0 5 0 4 0 2 0 13 8 0 8 0 5 5 3 6
+d=36 mu=3 T=15 L=22 L0=22 triples=6701 checked=4966 minY=38
+d=36 mu=4 T=15 L=25 L0=25 triples=3763 checked=280 minY=38
+d=36 mu=5 T=13 L=28 L0=28 triples=863 checked=0 minY=38
+d=37 mu=0 T=17 L=14 L0=15 triples=17432 checked=5 minY=5 sp: 3 15 14 14 n: 0 9 0 7 0 1 0 15 13 0 0 3 9 1 9 0
+d=37 mu=1 T=17 L=14 L0=15 triples=16853 checked=1777 minY=6 sp: 7 15 15 14 n: 0 7 0 8 1 0 0 15 13 0 3 1 7 4 7 0
+d=37 mu=2 T=17 L=18 L0=18 triples=14104 checked=141619 minY=8 sp: 3 7 14 12 n: 0 10 0 0 0 7 0 9 9 0 0 8 1 0 16 2
+d=37 mu=3 T=16 L=22 L0=22 triples=8527 checked=15760 minY=39
+d=37 mu=4 T=15 L=25 L0=25 triples=4062 checked=31 minY=39
+d=37 mu=5 T=14 L=28 L0=28 triples=1348 checked=0 minY=39
+d=37 mu=6 T=11 L=32 L0=32 triples=65 checked=0 minY=39
+d=38 mu=0 T=18 L=14 L0=15 triples=20208 checked=6 minY=5 sp: 3 15 14 14 n: 0 9 0 8 0 1 0 15 13 0 0 3 10 1 9 0
+d=38 mu=1 T=18 L=14 L0=15 triples=19577 checked=2003 minY=6 sp: 3 15 14 14 n: 0 6 0 7 0 1 0 17 13 0 4 1 8 4 5 1
+d=38 mu=2 T=17 L=18 L0=18 triples=15152 checked=122477 minY=9 sp: 3 7 14 12 n: 0 6 0 4 0 1 0 15 9 0 8 0 5 6 4 5
+d=38 mu=3 T=17 L=22 L0=22 triples=10705 checked=156287 minY=10 sp: 3 7 14 12 n: 0 7 0 1 0 9 0 7 7 0 10 0 2 0 5 13
+d=38 mu=4 T=16 L=26 L0=26 triples=5328 checked=5500 minY=40
+d=38 mu=5 T=14 L=29 L0=29 triples=1502 checked=0 minY=40
+d=38 mu=6 T=12 L=32 L0=32 triples=153 checked=0 minY=40
+d=39 mu=0 T=18 L=15 L0=16 triples=21438 checked=6 minY=5 sp: 3 15 14 14 n: 0 10 0 8 0 1 0 15 13 0 1 2 9 2 10 0
+d=39 mu=1 T=18 L=15 L0=16 triples=20811 checked=2132 minY=6 sp: 7 15 15 14 n: 0 8 0 8 0 0 0 16 13 0 3 1 8 4 8 0
+d=39 mu=2 T=18 L=19 L0=19 triples=17665 checked=118781 minY=8 sp: 3 15 14 14 n: 0 9 0 2 0 0 0 18 11 0 7 0 2 8 8 1
+d=39 mu=3 T=17 L=23 L0=23 triples=11192 checked=92047 minY=10 sp: 3 7 14 12 n: 0 7 0 2 0 10 0 6 8 0 9 0 1 0 7 13
+d=39 mu=4 T=16 L=26 L0=26 triples=5791 checked=1495 minY=41
+d=39 mu=5 T=15 L=29 L0=29 triples=2150 checked=0 minY=41
+d=39 mu=6 T=13 L=32 L0=32 triples=374 checked=0 minY=41
+d=40 mu=0 T=19 L=15 L0=16 triples=24480 checked=6 minY=5 sp: 3 15 14 14 n: 0 10 0 8 0 1 0 16 14 0 0 3 10 1 10 0
+d=40 mu=1 T=19 L=15 L0=16 triples=23795 checked=2119 minY=6 sp: 7 15 15 14 n: 0 7 0 9 0 1 0 16 14 0 3 1 8 4 8 0
+d=40 mu=2 T=18 L=19 L0=19 triples=19015 checked=151895 minY=8 sp: 3 7 14 12 n: 0 11 0 1 0 7 0 10 9 0 0 9 3 0 17 1
+d=40 mu=3 T=18 L=23 L0=23 triples=13835 checked=258365 minY=10 sp: 3 7 14 12 n: 0 8 0 1 0 10 0 7 8 0 10 0 1 0 7 13
+d=40 mu=4 T=17 L=26 L0=26 triples=7525 checked=5354 minY=42
+d=40 mu=5 T=16 L=29 L0=29 triples=3277 checked=5 minY=42
+d=40 mu=6 T=14 L=32 L0=32 triples=656 checked=0 minY=42
+d=41 mu=0 T=19 L=15 L0=17 triples=26016 checked=6 minY=5 sp: 3 15 14 14 n: 0 11 0 8 0 1 0 16 14 0 1 2 9 2 11 0
+d=41 mu=1 T=19 L=15 L0=17 triples=25346 checked=1783 minY=6 sp: 7 15 15 14 n: 0 8 0 8 0 0 0 18 14 0 4 1 9 4 7 0
+d=41 mu=2 T=19 L=19 L0=19 triples=21973 checked=123988 minY=8 sp: 3 15 14 14 n: 0 10 0 2 0 0 0 19 12 0 7 0 2 8 9 1
+d=41 mu=3 T=18 L=23 L0=23 triples=14752 checked=129544 minY=43
+d=41 mu=4 T=17 L=27 L0=27 triples=8006 checked=1724 minY=43
+d=41 mu=5 T=16 L=30 L0=30 triples=3346 checked=0 minY=43
+d=41 mu=6 T=15 L=32 L0=32 triples=984 checked=0 minY=43
+d=42 mu=0 T=20 L=15 L0=17 triples=29552 checked=7 minY=5 sp: 3 15 14 14 n: 0 11 0 9 0 1 0 16 14 0 1 2 10 2 11 0
+d=42 mu=1 T=20 L=15 L0=17 triples=28833 checked=1600 minY=6 sp: 3 15 14 14 n: 0 7 0 8 0 1 0 19 15 0 4 1 9 4 6 1
+d=42 mu=2 T=19 L=19 L0=19 triples=23437 checked=154043 minY=8 sp: 7 7 15 12 n: 0 12 0 2 0 7 0 10 10 0 0 9 3 0 19 0
+d=42 mu=3 T=19 L=23 L0=23 triples=17519 checked=368469 minY=11 sp: 3 7 14 12 n: 0 8 0 1 0 8 0 10 8 0 11 0 4 0 4 14
+d=42 mu=4 T=18 L=27 L0=27 triples=10306 checked=42741 minY=44
+d=42 mu=5 T=17 L=30 L0=30 triples=4621 checked=350 minY=44
+d=42 mu=6 T=15 L=33 L0=33 triples=1225 checked=0 minY=44
+d=43 mu=0 T=20 L=16 L0=17 triples=31311 checked=7 minY=5 sp: 3 15 14 14 n: 0 12 0 8 0 1 0 17 15 0 0 3 10 1 12 0
+d=43 mu=1 T=20 L=16 L0=17 triples=30583 checked=1558 minY=6 sp: 7 15 15 14 n: 0 8 0 9 0 1 0 18 15 0 4 1 9 4 8 0
+d=43 mu=2 T=20 L=19 L0=19 triples=27175 checked=147680 minY=8 sp: 3 15 14 14 n: 0 10 0 3 0 0 0 20 13 0 7 0 3 8 9 1
+d=43 mu=3 T=19 L=24 L0=24 triples=18751 checked=388995 minY=11 sp: 3 15 14 14 n: 0 8 0 2 0 10 0 9 9 0 10 0 3 0 6 13
+d=43 mu=4 T=18 L=27 L0=27 triples=10962 checked=17804 minY=45
+d=43 mu=5 T=17 L=30 L0=30 triples=5077 checked=46 minY=45
+d=43 mu=6 T=16 L=33 L0=33 triples=1736 checked=0 minY=45
+d=43 mu=7 T=13 L=37 L0=37 triples=89 checked=0 minY=45
+d=44 mu=0 T=21 L=16 L0=17 triples=35381 checked=7 minY=5 sp: 3 15 14 14 n: 0 12 0 9 0 1 0 17 15 0 1 2 10 2 12 0
+d=44 mu=1 T=21 L=16 L0=17 triples=34606 checked=1634 minY=6 sp: 7 15 15 14 n: 0 8 0 10 0 1 0 18 15 0 4 1 10 4 8 0
+d=44 mu=2 T=20 L=20 L0=20 triples=28678 checked=150877 minY=8 sp: 7 7 15 12 n: 0 13 0 2 0 7 0 11 11 0 0 9 3 0 20 0
+d=44 mu=3 T=20 L=24 L0=24 triples=22044 checked=558158 minY=11 sp: 3 7 14 12 n: 0 9 0 1 0 9 0 10 9 0 11 0 3 0 6 14
+d=44 mu=4 T=19 L=27 L0=27 triples=13488 checked=42945 minY=46
+d=44 mu=5 T=18 L=31 L0=31 triples=6670 checked=280 minY=46
+d=44 mu=6 T=17 L=33 L0=33 triples=2600 checked=0 minY=46
+d=44 mu=7 T=14 L=37 L0=37 triples=289 checked=0 minY=46
+d=45 mu=0 T=21 L=17 L0=18 triples=37305 checked=8 minY=5 sp: 3 15 14 14 n: 0 12 0 10 0 1 0 17 15 0 1 2 11 2 12 0
+d=45 mu=1 T=21 L=17 L0=18 triples=36534 checked=1349 minY=6 sp: 7 15 15 14 n: 0 9 0 10 0 1 0 18 16 0 3 1 9 4 10 0
+d=45 mu=2 T=21 L=20 L0=20 triples=32726 checked=125873 minY=8 sp: 3 15 14 14 n: 0 11 0 3 0 0 0 21 14 0 7 0 3 8 10 1
+d=45 mu=3 T=20 L=24 L0=24 triples=23752 checked=795163 minY=11 sp: 3 7 14 12 n: 0 10 0 1 0 10 0 9 10 0 10 0 1 0 9 14
+d=45 mu=4 T=19 L=28 L0=28 triples=14468 checked=107548 minY=12 sp: 3 7 14 12 n: 0 7 0 3 0 12 0 6 7 0 12 0 3 0 6 16
+d=45 mu=5 T=18 L=31 L0=31 triples=7255 checked=1118 minY=47
+d=45 mu=6 T=17 L=34 L0=34 triples=2863 checked=0 minY=47
+d=45 mu=7 T=15 L=37 L0=37 triples=534 checked=0 minY=47
+d=46 mu=0 T=22 L=17 L0=18 triples=41935 checked=8 minY=5 sp: 3 15 14 14 n: 0 12 0 10 0 1 0 18 16 0 1 2 11 2 12 0
+d=46 mu=1 T=22 L=17 L0=18 triples=41110 checked=1530 minY=6 sp: 7 15 15 14 n: 0 9 0 10 0 1 0 19 16 0 4 1 10 4 9 0
+d=46 mu=2 T=21 L=20 L0=20 triples=34837 checked=135284 minY=8 sp: 3 15 14 14 n: 0 11 0 4 0 0 0 21 14 0 7 0 3 9 11 0
+d=46 mu=3 T=21 L=24 L0=24 triples=27588 checked=1071043 minY=11 sp: 3 7 14 12 n: 0 10 0 1 0 10 0 10 10 0 11 0 2 0 8 14
+d=46 mu=4 T=20 L=28 L0=28 triples=17449 checked=231148 minY=12 sp: 3 7 14 12 n: 0 8 0 2 0 12 0 7 8 0 12 0 2 0 7 16
+d=46 mu=5 T=19 L=31 L0=31 triples=9414 checked=5575 minY=48
+d=46 mu=6 T=18 L=34 L0=34 triples=4047 checked=19 minY=48
+d=46 mu=7 T=16 L=37 L0=37 triples=840 checked=0 minY=48
+d=47 mu=0 T=22 L=17 L0=18 triples=44367 checked=8 minY=5 sp: 3 15 14 14 n: 0 13 0 10 0 1 0 18 16 0 1 2 11 2 13 0
+d=47 mu=1 T=22 L=17 L0=18 triples=43534 checked=1373 minY=6 sp: 7 15 15 14 n: 0 11 0 10 0 0 0 19 16 0 3 1 10 4 11 0
+d=47 mu=2 T=22 L=20 L0=20 triples=39516 checked=153424 minY=8 sp: 3 7 14 12 n: 0 10 0 5 0 1 0 20 14 0 8 0 3 9 11 1
+d=47 mu=3 T=21 L=25 L0=25 triples=29013 checked=1135461 minY=12 sp: 3 7 14 12 n: 0 10 0 1 0 0 0 20 10 0 11 0 4 8 6 7
+d=47 mu=4 T=20 L=28 L0=28 triples=18615 checked=117287 minY=49
+d=47 mu=5 T=19 L=32 L0=32 triples=9961 checked=1768 minY=49
+d=47 mu=6 T=18 L=35 L0=35 triples=4263 checked=0 minY=49
+d=47 mu=7 T=17 L=37 L0=37 triples=1442 checked=0 minY=49
+d=48 mu=0 T=23 L=17 L0=19 triples=49387 checked=8 minY=5 sp: 3 15 14 14 n: 0 15 0 11 0 1 0 16 15 0 1 1 10 3 16 0
+d=48 mu=1 T=23 L=17 L0=19 triples=48510 checked=1430 minY=6 sp: 7 15 15 14 n: 0 10 0 10 0 1 0 20 17 0 4 1 10 4 10 0
+d=48 mu=2 T=22 L=20 L0=20 triples=41638 checked=169376 minY=8 sp: 3 15 14 14 n: 0 12 0 4 0 0 0 22 15 0 7 0 3 9 12 0
+d=48 mu=3 T=22 L=25 L0=25 triples=33719 checked=1693129 minY=11 sp: 3 7 14 12 n: 0 11 0 1 0 11 0 10 11 0 11 0 1 0 10 14
+d=48 mu=4 T=21 L=29 L0=29 triples=22438 checked=331519 minY=50
+d=48 mu=5 T=20 L=32 L0=32 triples=12692 checked=5483 minY=50
+d=48 mu=6 T=19 L=35 L0=35 triples=6004 checked=5 minY=50
+d=48 mu=7 T=17 L=38 L0=38 triples=1572 checked=0 minY=50
+d=49 mu=0 T=23 L=18 L0=19 triples=51996 checked=9 minY=5 sp: 3 15 14 14 n: 0 14 0 10 0 1 0 19 17 0 1 2 11 2 14 0
+d=49 mu=1 T=23 L=18 L0=19 triples=51112 checked=1240 minY=6 sp: 7 15 15 14 n: 0 10 0 11 0 1 0 20 17 0 4 1 11 4 10 0
+d=49 mu=2 T=23 L=21 L0=21 triples=46963 checked=167936 minY=8 sp: 3 15 14 14 n: 0 10 0 6 0 1 0 22 15 0 8 0 5 9 10 0
+d=49 mu=3 T=22 L=25 L0=25 triples=35679 checked=1572124 minY=12 sp: 3 7 14 12 n: 0 10 0 2 0 0 0 21 11 0 11 0 4 9 7 6
+d=49 mu=4 T=21 L=29 L0=29 triples=23569 checked=303105 minY=13 sp: 3 7 14 12 n: 0 9 0 2 0 11 0 9 8 0 13 0 4 0 6 17
+d=49 mu=5 T=21 L=32 L0=32 triples=15749 checked=111547 minY=13 sp: 3 7 14 12 n: 0 7 0 3 0 14 0 6 7 0 14 0 3 0 6 18
+d=49 mu=6 T=19 L=35 L0=35 triples=6159 checked=46 minY=51
+d=49 mu=7 T=18 L=38 L0=38 triples=2294 checked=0 minY=51
+d=49 mu=8 T=15 L=42 L0=42 triples=200 checked=0 minY=51
+d=50 mu=0 T=24 L=18 L0=19 triples=57826 checked=9 minY=5 sp: 3 15 14 14 n: 0 14 0 11 0 1 0 19 17 0 1 2 12 2 14 0
+d=50 mu=1 T=24 L=18 L0=19 triples=56884 checked=1307 minY=6 sp: 3 7 14 12 n: 0 13 0 10 0 0 0 19 15 0 1 4 12 3 14 0
+d=50 mu=2 T=23 L=21 L0=21 triples=49555 checked=248574 minY=9 sp: 3 15 14 14 n: 0 10 0 6 0 0 0 23 15 0 6 2 7 8 10 0
+d=50 mu=3 T=23 L=25 L0=25 triples=40724 checked=1885873 minY=12 sp: 3 7 14 12 n: 0 8 0 4 0 2 0 20 11 0 12 0 6 8 5 7
+d=50 mu=4 T=22 L=29 L0=29 triples=27859 checked=790196 minY=13 sp: 3 7 14 12 n: 0 9 0 2 0 12 0 9 9 0 13 0 3 0 7 17
+d=50 mu=5 T=21 L=33 L0=33 triples=16423 checked=44512 minY=52
+d=50 mu=6 T=20 L=36 L0=36 triples=8418 checked=487 minY=52
+d=50 mu=7 T=19 L=38 L0=38 triples=3442 checked=0 minY=52
+d=50 mu=8 T=16 L=42 L0=42 triples=375 checked=0 minY=52

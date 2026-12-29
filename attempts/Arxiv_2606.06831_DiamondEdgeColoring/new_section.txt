@@ -1,0 +1,56 @@
+### Why the shorter lists suffice
+
+The following statement works independently of the degree range of the computation.
+
+**Short-list lemma.** In a \(d\)-regular host with \(d\ge16\), consider selected edges of types \(1\le t\le\lfloor d/2\rfloor-1\). Let \(a\ge1\) be an integer satisfying
+\[
+                       5(a-1)<2(d-2).
+\]
+Any at most \(2(K-a)\) such edges are \((K-a)\)-choosable in the ambient conflict graph. In particular we may take \(a=\lceil 2(d-2)/5\rceil\). The restriction on types is inherited from the original critical set in this application.
+
+**Proof.** By the list consequence of Ohba's theorem it suffices to prove ordinary \((K-a)\)-colorability. Suppose a vertex-minimal obstruction \(H[F']\) inside this set has chromatic number \(k=K-b\), with \(b=a-1\). In this proof use degrees, support and counts for \(F'\). Its order \(m\le 2k-2\) forces a disconnected complement by Gallai. Put \(q=m-K\), so the excess is \(m-k=q+b\ge0\). The upper bound \(h_e\le K+Q\) from the identity of Section 1 holds for any selection of edges. Exactly as in Section 2, the excess outside each factor is at most \(Q+b\), hence \(m-k\le2(Q+b)\). The number \(\ell\) of universal edges satisfies
+\[
+ \ell\ge k-\lfloor 3(q+b)/2\rfloor\ge k-3(Q+b)>0.
+\]
+The last inequality follows from \(Q\le d^2/16,\ b<2(d-2)/5,\ d\ge16\). At a universal edge \(m\le K+Q\). Denote by \(L'\) the graph consisting of the universal edges and by \(T'\) its endpoints. In particular,
+\[
+              K-\ell\le (3q+5b)/2,\qquad m-\ell\le 5(q+b)/2 .
+\]
+
+**Case 1. \(q>0\).** The argument of (4) gives support size \(M+r\), \(1\le r\le d/2-1\), \(|T'|=M-p\), \(p\ge1\), and \(q\le rp\). Here the upper bound on \(r\) uses the type of a universal edge. From \(\ell\le\binom{M-p}{2}\),
+\[
+ p(2d+1-p)\le 3q+5b<3d^2/16+2d-4.
+\]
+The left side is increasing up to \(p=d\), and at \(d/4\) it already exceeds the right side. Thus \(p<d/4\). Moreover,
+\[
+ p(d/2+4-p)\le p(2d+1-p-3r)\le5b<2d-4.
+\]
+On \(4\le p\le d/4\) the first expression is at least \(2d\). Thus \(1\le p\le3\). If \(r\le p\), then \(5b\ge p(2d+1-4p)\ge2d-3\), which is impossible.
+
+It remains that \(r>p\). At most \(((M-p)d-2\ell)/r\le 3p+((2-p)d-4)/r\) members of \(T'\) have deficit at least \(r\) in \(F'\). Let \(v\) count the others. We have \(v\ge d/2-1\) for \(p=1\), using \(r\ge2\), and \(v\ge d-11\) for \(p=2,3\). Either way \(v\ge d/2-3\). The star of each of these low vertices contains \(T'\), by Section 2. No two can support a universal edge, since the union of their stars has size at most \(M+p<M+r\). Therefore
+\[
+ \binom v2\le\binom{M-p}2-\ell
+ <\tfrac12\big[2d-4-p(d/2+4-p)\big]\le 3d/4-7/2 .
+\]
+But \((d/2-3)(d/2-4)/2>3d/4-7/2\) for \(d\ge16\).
+
+**Case 2. \(q\le0,\ |T'|\le M\).** Since \(K-\ell\le 5b/2<d-2\), we have \(|T'|=M\). Choose a maximal matching of size \(s\) among the pairs missing from the **host** on \(T'\). Among its \(2s\) endpoints at least \(s^2\) pairs are missing from \(L'\). Indeed, each matching pair is missing and for each two matching pairs at least two of the four cross-pairs are missing. Otherwise two disjoint cross-pairs would be universal edges with at least two missing host links between them.
+
+The remaining \(c=M-2s\) vertices form a host clique. At least \(c-1\) further missing \(L'\)-pairs touch that clique. To see this, suppose \(h\) clique vertices are host-adjacent to the whole rest of \(T'\). Their closed stars are all \(T'\), so no edge between them belongs to \(F'\), by positive type. Each of the other \(c-h\) vertices misses a host link outside the clique. This gives at least \(\binom h2+c-h\ge c-1\) distinct missing pairs, none counted on the matching endpoints. Hence
+\[
+                 K-\ell\ge s^2+c-1=d-1+(s-1)^2,
+\]
+a contradiction.
+
+**Case 3. \(q\le0,\ |T'|>M\).** Write the support size as \(M+r\), \(r\ge1\). Every support vertex \(v\) misses a vertex \(x\in T'\setminus S_v\). For every universal edge \(xy\) at this \(x\), the support is contained in \(S_x\cup S_y\), while \(N_{F'}(v)\cup\{x\}\subseteq S_x\cap S_y\). Thus \(f'(v)\le d-r\). The slack satisfies
+\[
+       0\le S_*=(M+r)(d-r)-2m=-2q-r(r+1)\le2b-2<M+r.
+\]
+Some \(v\) has degree \(d-r\). Choose \(x\) for this \(v\) as above. Equality forces \(S_x\cap S_y=N_{F'}(v)\cup\{x\}\) and \(S_x\cup S_y\) equal to the support for every \(y\in N_{L'}(x)\). Thus all these \(y\) have identical closed stars. They are independent in \(F'\). With \(z=|N_{L'}(x)|\ge1\), each of them has degree at most \(M+r-z\), and \(x\) has degree at most \(z+(m-\ell)\). Necessarily
+\[
+ -2q-r(r+1)=S_*\ge d-r-z-5(q+b)/2 + z(z-2r-1)_+ .
+\]
+Since \(z(z-2r-1)_+-z\ge -2r-1\) for integer \(z\), this gives \(5b/2\ge d+r^2-2r-1-q/2\ge d-2\), the final contradiction. This proves the lemma.
+
+For the application, when \(a=0\) use Section 2. Every computed \(a>0\) satisfies the lemma's hypotheses. Thus **any at most \(2P_0\) members of \(F\) are \(P_0\)-choosable**. The loop `critical` in `round2_verify.py` additionally checks these cases numerically. Its redundant check in Case 2 uses high \(L'\)-degrees. With \(A=\lfloor 5b/2\rfloor\), at least \(M-\lfloor 2A/(s+1)\rfloor\) members of \(T'\) have degree at least \(d-s\) in \(L'\). Either they form a host clique or two are host-nonadjacent. In the latter case their common \(L'\)-neighborhood has size at least \(M-2s\) and is a host clique, by universality applied to two distinct common neighbors. As above, a clique of size \(c\) forces at least \(c-1\) missing pairs. The code finds an \(s\) with \(A<d-\max(2s,\lfloor2A/(s+1)\rfloor)\) for each relevant degree through 65. The matching proof avoids this numerical restriction.
+

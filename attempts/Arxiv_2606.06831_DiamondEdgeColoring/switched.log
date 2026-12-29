@@ -1,0 +1,7 @@
+through 4 parts {'instances': 15, 'nonempty_core': 5, 'combined_core_over_2K': 3, 'component_over_2K': 0}
+through 5 parts {'instances': 30, 'nonempty_core': 12, 'combined_core_over_2K': 9, 'component_over_2K': 5}
+through 6 parts {'instances': 42, 'nonempty_core': 17, 'combined_core_over_2K': 13, 'component_over_2K': 9}
+through 7 parts {'instances': 51, 'nonempty_core': 21, 'combined_core_over_2K': 16, 'component_over_2K': 12}
+through 8 parts {'instances': 60, 'nonempty_core': 24, 'combined_core_over_2K': 19, 'component_over_2K': 15}
+smallest (d,n,m,K,parts,size,noise,seed,largest_component,used) (25, 60, 750, 325, 6, 5, 0, 260613331, 743, 87)
+PASS {'instances': 60, 'nonempty_core': 24, 'combined_core_over_2K': 19, 'component_over_2K': 15}

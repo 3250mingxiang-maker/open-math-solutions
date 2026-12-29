@@ -1,0 +1,35 @@
+d= 1  no edge type
+d= 2  no edge type
+d= 3  no edge type
+d= 4 mu=0 T=1 L= 4 layer3=[0] bad4=0 degree_sum<=24 limit=40
+d= 5 mu=0 T=1 L= 5 layer3=[0] bad4=0 degree_sum<=35 limit=60
+d= 6 mu=0 T=2 L= 5 layer3=[0] bad4=0 degree_sum<=54 limit=84
+d= 7 mu=0 T=2 L= 5 layer3=[0] bad4=0 degree_sum<=70 limit=112
+d= 8 mu=0 T=3 L= 5 layer3=[1, 0] bad4=0 degree_sum<=104 limit=144
+d= 9 mu=0 T=3 L= 6 layer3=[0] bad4=0 degree_sum<=126 limit=180
+d= 9 mu=1 T=3 L= 6 layer3=[0] bad4=0 degree_sum<=124 limit=180
+d=10 mu=0 T=4 L= 6 layer3=[1, 0] bad4=0 degree_sum<=170 limit=220
+d=10 mu=1 T=3 L= 7 layer3=[0] bad4=0 degree_sum<=154 limit=220
+d=11 mu=0 T=4 L= 6 layer3=[1, 0] bad4=0 degree_sum<=209 limit=264
+d=11 mu=1 T=4 L= 7 layer3=[0] bad4=0 degree_sum<=202 limit=264
+d=12 mu=0 T=5 L= 6 layer3=[5, 0] bad4=0 degree_sum<=276 limit=312
+d=12 mu=1 T=5 L= 7 layer3=[2, 0] bad4=0 degree_sum<=256 limit=312
+d=13 mu=0 T=5 L= 7 layer3=[1, 0] bad4=0 degree_sum<=301 limit=364
+d=13 mu=1 T=5 L= 7 layer3=[2, 0] bad4=0 degree_sum<=304 limit=364
+d=14 mu=0 T=6 L= 7 layer3=[5, 0] bad4=0 degree_sum<=378 limit=420
+d=14 mu=1 T=6 L= 8 layer3=[2, 0] bad4=0 degree_sum<=367 limit=420
+d=14 mu=2 T=4 L=10 layer3=[0] bad4=0 degree_sum<=315 limit=420
+d=15 mu=0 T=6 L= 7 layer3=[5, 0] bad4=0 degree_sum<=435 limit=480
+d=15 mu=1 T=6 L= 8 layer3=[2, 0] bad4=0 degree_sum<=421 limit=480
+d=15 mu=2 T=5 L=10 layer3=[0] bad4=0 degree_sum<=381 limit=480
+d=16 mu=0 T=7 L= 7 layer3=[15, 6, 3, 0] bad4=0 degree_sum<=530 limit=544
+d=16 mu=1 T=7 L= 8 layer3=[10, 0] bad4=0 degree_sum<=513 limit=544
+d=16 mu=2 T=6 L=10 layer3=[0] bad4=0 degree_sum<=466 limit=544
+d=17 mu=0 T=7 L= 8 layer3=[5, 0] bad4=0 degree_sum<=571 limit=612
+d=17 mu=1 T=7 L= 8 layer3=[10, 0] bad4=0 degree_sum<=589 limit=612
+d=17 mu=2 T=6 L=11 layer3=[0] bad4=0 degree_sum<=544 limit=612
+d=18 mu=0 T=8 L= 8 layer3=[15, 9, 4, 0] bad4=0 degree_sum<=684 limit=684
+d=18 mu=1 T=8 L= 9 layer3=[10, 0] bad4=0 degree_sum<=663 limit=684
+d=18 mu=2 T=7 L=11 layer3=[0] bad4=0 degree_sum<=640 limit=684
+PASS: all integer cases for 1 <= d <= 18; d=0 is edgeless.
+PASS: 1 <= d <= 49, 703741 tuples for the exterior estimate.

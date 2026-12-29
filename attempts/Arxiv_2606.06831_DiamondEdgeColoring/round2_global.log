@@ -1,0 +1,3 @@
+PASS volume 51444 rectangles; excess times 32 N^3 <= -1625758333269500000
+PASS exterior d=56..74 2356305 integer tuples
+PASS exterior d>=75 1133065 boxes including internal nodes
