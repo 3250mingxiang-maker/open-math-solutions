@@ -1,6 +1,7 @@
 # Kourovka Notebook Problem 20.100 (Z.-W. Sun, 2018)
 
 - **Author:** Bohao Xue (Zhejiang University)
+- **Zenodo Preprint DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25760487.svg)](https://doi.org/10.5281/zenodo.25760487) ([Record `25760487`](https://zenodo.org/records/25760487); Concept DOI `10.5281/zenodo.25760486`)
 - **PDF Preprint & arXiv Source:** [`preprint/kourovka_20_100_preprint.pdf`](preprint/kourovka_20_100_preprint.pdf) | [`preprint/kourovka_20_100_arxiv_src.tar.gz`](preprint/kourovka_20_100_arxiv_src.tar.gz)
 
 ## Problem Statement

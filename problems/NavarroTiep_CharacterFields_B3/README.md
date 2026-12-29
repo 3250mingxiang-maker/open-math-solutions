@@ -1,6 +1,7 @@
 # Navarro–Tiep Conjecture B3 on Character Fields of $p'$-Degree Characters
 
 - **Author:** Bohao Xue (Zhejiang University)
+- **Zenodo Preprint DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25760134.svg)](https://doi.org/10.5281/zenodo.25760134) ([Record `25760134`](https://zenodo.org/records/25760134); Concept DOI `10.5281/zenodo.25760133`)
 - **PDF Preprint & arXiv Source:** [`preprint/navarro_tiep_b3_preprint.pdf`](preprint/navarro_tiep_b3_preprint.pdf) | [`preprint/navarro_tiep_b3_arxiv_src.tar.gz`](preprint/navarro_tiep_b3_arxiv_src.tar.gz)
 
 ## Problem Statement
