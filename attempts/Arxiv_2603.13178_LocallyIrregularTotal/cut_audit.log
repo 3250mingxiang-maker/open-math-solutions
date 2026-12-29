@@ -1,0 +1,21 @@
+n 1 count 1 full centers 1 exhaustive residues 0
+n 2 count 2 full centers 2 exhaustive residues 0
+n 3 count 4 full centers 4 exhaustive residues 0
+n 4 count 11 full centers 11 exhaustive residues 0
+n 5 count 34 full centers 34 exhaustive residues 0
+n 6 count 156 full centers 156 exhaustive residues 0
+n 7 count 1044 full centers 1044 exhaustive residues 0
+n 8 count 12346 full centers 12341 exhaustive residues 5
+n 9 count 274668 full centers 274532 exhaustive residues 136
+progress 10 1048576 46
+progress 10 2097152 130
+progress 10 3145728 275
+progress 10 4194304 614
+progress 10 5242880 861
+progress 10 6291456 1261
+progress 10 7340032 1871
+progress 10 8388608 2307
+progress 10 9437184 3244
+progress 10 10485760 4184
+progress 10 11534336 5678
+n 10 count 12005168 full centers 11998541 exhaustive residues 6627

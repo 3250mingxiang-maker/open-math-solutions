@@ -1,0 +1,10 @@
+50 Counter({'flow': 50})
+100 Counter({'flow': 100})
+150 Counter({'flow': 150})
+200 Counter({'flow': 200})
+250 Counter({'flow': 250})
+300 Counter({'flow': 300})
+350 Counter({'flow': 349, 'sat': 1})
+total 379 Counter({'flow': 378, 'sat': 1}) Counter({'random': 160, 'regular': 48, 'one_deleted': 48, 'perturbed': 48, 'blocks': 27, 'multipartite': 8, 'clique': 8, 'clique_pair': 8, 'cycle_power': 8, 'wheel': 8, 'line': 8})
+largest order (269, 2187) most edges (269, 2187)
+replayed 379

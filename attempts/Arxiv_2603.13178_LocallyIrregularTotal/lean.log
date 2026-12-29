@@ -1,0 +1,4 @@
+'Arxiv.«2603.13178».binary_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arxiv.«2603.13178».tlir_of_parity_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arxiv.«2603.13178».ordered_thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arxiv.«2603.13178».tlir_of_realizable_targets' depends on axioms: [propext, Classical.choice, Quot.sound]

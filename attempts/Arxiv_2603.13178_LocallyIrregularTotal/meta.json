@@ -1,0 +1,43 @@
+{
+  "problem_id": "Arxiv_2603.13178_LocallyIrregularTotal",
+  "started_at": "2026-12-29T14:30:00.266438+00:00",
+  "effort": "max",
+  "model": "gpt-6.3-astra",
+  "fast": true,
+  "min_minutes": 60,
+  "max_rounds": 6,
+  "original_lean_path": "E:\\AI\\open-math-hunter\\datasets\\formal-conjectures\\FormalConjectures\\Arxiv\\2603.13178\\LocallyIrregularTotal.lean",
+  "original_lean_sha256": "9668a22a99fcca54f20a8c7352bc1f0f69df78e65c01a23533daebf9ef99a728",
+  "candidate": {
+    "id": "Arxiv_2603.13178_LocallyIrregularTotal",
+    "lean": {
+      "rel_path": "Arxiv/2603.13178/LocallyIrregularTotal.lean",
+      "abs_path": "E:\\AI\\open-math-hunter\\datasets\\formal-conjectures\\FormalConjectures\\Arxiv\\2603.13178\\LocallyIrregularTotal.lean",
+      "source_group": "Arxiv",
+      "categories": [
+        "research open, AMS 5"
+      ],
+      "has_research_open": true,
+      "has_research_solved": false,
+      "theorems": [
+        "tlir_le_two"
+      ],
+      "theorem_count": 1,
+      "sorry_count": 1,
+      "line_count": 65,
+      "uses_answer_sorry": false,
+      "computational_hints": [
+        "finite",
+        "graph",
+        "coloring",
+        "colouring"
+      ],
+      "ultra_hard_hints": [],
+      "doc_snippet": "# Locally irregular total colorings Colour both the vertices and the edges of a graph $G$ with $k$ colours. A colour class $i$ gives a total subgraph: its edges, its full vertices (the vertices of colour $i$) and its empty vertices (the ends of its edges that have another colour). The *total degree* of a vertex in a class is the number of edges of that colour at the vertex, plus $1$ if the vertex "
+    },
+    "erdos": null,
+    "strict_open": true,
+    "tractability_score": 90.0
+  },
+  "rounds": []
+}

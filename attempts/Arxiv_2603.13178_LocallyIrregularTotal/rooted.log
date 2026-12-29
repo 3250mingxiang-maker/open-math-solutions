@@ -1,0 +1,12 @@
+n 1 count 1 full centers 1 exhaustive residues 0
+n 2 count 2 full centers 2 exhaustive residues 0
+n 3 count 4 full centers 4 exhaustive residues 0
+n 4 count 11 full centers 11 exhaustive residues 0
+n 5 count 34 full centers 34 exhaustive residues 0
+n 6 count 156 full centers 156 exhaustive residues 0
+n 7 count 1044 full centers 1044 exhaustive residues 0
+n 8 count 12346 full centers 12341 exhaustive residues 5
+order, max slack set size, sets used [((8, 2, 2), 3), ((8, 2, 3), 2)]
+n 9 count 274668 full centers 274532 exhaustive residues 136
+order, max slack set size, sets used [((8, 2, 2), 3), ((8, 2, 3), 2), ((9, 2, 2), 39), ((9, 2, 3), 97)]
+progress 10 1048576 46
