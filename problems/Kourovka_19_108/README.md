@@ -1,6 +1,7 @@
 # Kourovka Notebook Problem 19.108 (T. Wilde) — Disproved (Unconditional Lean 4.36.0 Proof)
 
 - **Author:** Bohao Xue (Zhejiang University)
+- **Zenodo Preprint DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25759658.svg)](https://doi.org/10.5281/zenodo.25759658) ([Record `25759658`](https://zenodo.org/records/25759658); Concept DOI `10.5281/zenodo.25759657`)
 - **PDF Preprint & arXiv Source:** [`preprint/kourovka_19_108_preprint.pdf`](preprint/kourovka_19_108_preprint.pdf) | [`preprint/kourovka_19_108_arxiv_src.tar.gz`](preprint/kourovka_19_108_arxiv_src.tar.gz)
 
 ## Problem Statement
