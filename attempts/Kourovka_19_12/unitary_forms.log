@@ -1,0 +1,6 @@
+'Kourovka.«19.12».UnitaryForms.transfer_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«19.12».UnitaryForms.norm_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«19.12».UnitaryForms.isometry' depends on axioms: [propext, Quot.sound]
+'Kourovka.«19.12».UnitaryForms.observable' depends on axioms: [propext, Quot.sound]
+'Kourovka.«19.12».UnitaryForms.no_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«19.12».UnitaryForms.sign_shift' depends on axioms: [propext, Quot.sound]

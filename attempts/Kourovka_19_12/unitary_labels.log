@@ -1,0 +1,12 @@
+n 1 full 3 det-one labels 1 split 0 projective 1 mass 1/3
+n 2 full 9 det-one labels 3 split 0 projective 3 mass 1/3
+n 3 full 24 det-one labels 10 split 3 projective 6 mass 1/3
+n 4 full 60 det-one labels 20 split 0 projective 20 mass 1/3
+n 5 full 141 det-one labels 47 split 0 projective 47 mass 1/3
+n 6 full 324 det-one labels 114 split 9 projective 46 mass 1/3
+n 7 full 717 det-one labels 239 split 0 projective 239 mass 1/3
+n 8 full 1560 det-one labels 520 split 0 projective 520 mass 1/3
+n 9 full 3330 det-one labels 1126 split 24 projective 402 mass 1/3
+n 10 full 7020 det-one labels 2340 split 0 projective 2340 mass 1/3
+Contested-mark replacement checks passed.
+{'class_labels': 13188, 'log_rows': 5969450, 'log_dimensions': 7, 'failed_predecessors': 15750, 'nontrivial_paths': 214, 'weights': 750}

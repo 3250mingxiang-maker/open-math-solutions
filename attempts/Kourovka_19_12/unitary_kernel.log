@@ -1,0 +1,10 @@
+q 2 N 7 mod 297991 cyclic polynomials 192 levels 0.. 3 OK
+q 2 N 9 mod 866256931 cyclic polynomials 100 levels 0.. 4 OK
+q 3 N 6 mod 888161 cyclic polynomials 972 levels 0.. 2 OK
+q 4 N 5 mod 6795751 cyclic polynomials 160 levels 0.. 2 OK
+q 2 unipotent recurrence through 9 OK
+q 3 unipotent recurrence through 9 OK
+q 4 unipotent recurrence through 9 OK
+q 7 unipotent recurrence through 9 OK
+{'schur_diagrams': 186, 'kernel_coefficients': 3108608, 'signed_degrees': 388, 'fixed_space_pivots': 348, 'hall_schur_equalities': 14796, 'positive_local_factors': 27216}
+All Fourier, character and rational kernel checks passed.

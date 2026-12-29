@@ -1,0 +1,13 @@
+verified windows over 2
+verified windows over 3
+verified windows over 4
+verified windows over 5
+verified windows over 7
+verified windows over 8
+verified windows over 9
+verified windows over 11
+verified restriction 4 to 2
+verified restriction 8 to 2
+verified restriction 9 to 3
+{'trace_only': 121, 'negative_mixed': 79, 'repeated_input': 52, 'scaled_input': 20}
+all trace-field checks passed

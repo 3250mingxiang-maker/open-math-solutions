@@ -1,0 +1,712 @@
+{
+  "max_support": 26,
+  "cutoff": 27,
+  "targets": 1205,
+  "layers": [
+    {
+      "n": 1,
+      "source_types": 1,
+      "even_pairs": 1205
+    },
+    {
+      "n": 2,
+      "source_types": 2,
+      "even_pairs": 1205
+    },
+    {
+      "n": 3,
+      "source_types": 3,
+      "even_pairs": 2410
+    },
+    {
+      "n": 4,
+      "source_types": 5,
+      "even_pairs": 3615
+    },
+    {
+      "n": 5,
+      "source_types": 7,
+      "even_pairs": 4820
+    },
+    {
+      "n": 6,
+      "source_types": 11,
+      "even_pairs": 7222
+    },
+    {
+      "n": 7,
+      "source_types": 15,
+      "even_pairs": 9621
+    },
+    {
+      "n": 8,
+      "source_types": 22,
+      "even_pairs": 14404
+    },
+    {
+      "n": 9,
+      "source_types": 30,
+      "even_pairs": 19165
+    },
+    {
+      "n": 10,
+      "source_types": 42,
+      "even_pairs": 26228
+    },
+    {
+      "n": 11,
+      "source_types": 56,
+      "even_pairs": 34412
+    },
+    {
+      "n": 12,
+      "source_types": 77,
+      "even_pairs": 47130
+    },
+    {
+      "n": 13,
+      "source_types": 101,
+      "even_pairs": 60735
+    },
+    {
+      "n": 14,
+      "source_types": 135,
+      "even_pairs": 79495
+    },
+    {
+      "n": 15,
+      "source_types": 176,
+      "even_pairs": 102003
+    },
+    {
+      "n": 16,
+      "source_types": 231,
+      "even_pairs": 130833
+    },
+    {
+      "n": 17,
+      "source_types": 297,
+      "even_pairs": 162866
+    },
+    {
+      "n": 18,
+      "source_types": 385,
+      "even_pairs": 202200
+    },
+    {
+      "n": 19,
+      "source_types": 490,
+      "even_pairs": 244871
+    },
+    {
+      "n": 20,
+      "source_types": 627,
+      "even_pairs": 292731
+    },
+    {
+      "n": 21,
+      "source_types": 792,
+      "even_pairs": 338077
+    },
+    {
+      "n": 22,
+      "source_types": 1002,
+      "even_pairs": 376054
+    },
+    {
+      "n": 23,
+      "source_types": 1255,
+      "even_pairs": 394152
+    },
+    {
+      "n": 24,
+      "source_types": 1575,
+      "even_pairs": 373134
+    },
+    {
+      "n": 25,
+      "source_types": 1958,
+      "even_pairs": 282003
+    },
+    {
+      "n": 26,
+      "source_types": 370,
+      "even_pairs": 67754
+    },
+    {
+      "n": 27,
+      "source_types": 364,
+      "even_pairs": 66663
+    },
+    {
+      "n": 28,
+      "source_types": 595,
+      "even_pairs": 111851
+    },
+    {
+      "n": 29,
+      "source_types": 578,
+      "even_pairs": 110674
+    },
+    {
+      "n": 30,
+      "source_types": 590,
+      "even_pairs": 115082
+    },
+    {
+      "n": 31,
+      "source_types": 634,
+      "even_pairs": 123312
+    },
+    {
+      "n": 32,
+      "source_types": 649,
+      "even_pairs": 129670
+    },
+    {
+      "n": 33,
+      "source_types": 694,
+      "even_pairs": 137094
+    },
+    {
+      "n": 34,
+      "source_types": 736,
+      "even_pairs": 144886
+    },
+    {
+      "n": 35,
+      "source_types": 755,
+      "even_pairs": 148883
+    },
+    {
+      "n": 36,
+      "source_types": 809,
+      "even_pairs": 157941
+    },
+    {
+      "n": 37,
+      "source_types": 910,
+      "even_pairs": 162721
+    },
+    {
+      "n": 38,
+      "source_types": 930,
+      "even_pairs": 156392
+    },
+    {
+      "n": 39,
+      "source_types": 956,
+      "even_pairs": 141623
+    },
+    {
+      "n": 40,
+      "source_types": 867,
+      "even_pairs": 130623
+    },
+    {
+      "n": 41,
+      "source_types": 886,
+      "even_pairs": 124374
+    },
+    {
+      "n": 42,
+      "source_types": 850,
+      "even_pairs": 119923
+    },
+    {
+      "n": 43,
+      "source_types": 883,
+      "even_pairs": 118537
+    },
+    {
+      "n": 44,
+      "source_types": 819,
+      "even_pairs": 119842
+    },
+    {
+      "n": 45,
+      "source_types": 834,
+      "even_pairs": 120228
+    },
+    {
+      "n": 46,
+      "source_types": 773,
+      "even_pairs": 118526
+    },
+    {
+      "n": 47,
+      "source_types": 746,
+      "even_pairs": 114122
+    },
+    {
+      "n": 48,
+      "source_types": 791,
+      "even_pairs": 127653
+    },
+    {
+      "n": 49,
+      "source_types": 870,
+      "even_pairs": 135077
+    },
+    {
+      "n": 50,
+      "source_types": 812,
+      "even_pairs": 134355
+    },
+    {
+      "n": 51,
+      "source_types": 845,
+      "even_pairs": 150389
+    },
+    {
+      "n": 52,
+      "source_types": 1051,
+      "even_pairs": 170266
+    },
+    {
+      "n": 53,
+      "source_types": 1508,
+      "even_pairs": 198675
+    },
+    {
+      "n": 54,
+      "source_types": 637,
+      "even_pairs": 80833
+    },
+    {
+      "n": 55,
+      "source_types": 388,
+      "even_pairs": 41737
+    },
+    {
+      "n": 56,
+      "source_types": 250,
+      "even_pairs": 23438
+    },
+    {
+      "n": 57,
+      "source_types": 143,
+      "even_pairs": 9124
+    },
+    {
+      "n": 58,
+      "source_types": 106,
+      "even_pairs": 3205
+    },
+    {
+      "n": 59,
+      "source_types": 110,
+      "even_pairs": 3892
+    },
+    {
+      "n": 60,
+      "source_types": 72,
+      "even_pairs": 1201
+    },
+    {
+      "n": 61,
+      "source_types": 77,
+      "even_pairs": 1205
+    },
+    {
+      "n": 62,
+      "source_types": 88,
+      "even_pairs": 2383
+    },
+    {
+      "n": 63,
+      "source_types": 65,
+      "even_pairs": 1181
+    },
+    {
+      "n": 64,
+      "source_types": 73,
+      "even_pairs": 1188
+    },
+    {
+      "n": 65,
+      "source_types": 83,
+      "even_pairs": 1670
+    },
+    {
+      "n": 66,
+      "source_types": 64,
+      "even_pairs": 1179
+    },
+    {
+      "n": 67,
+      "source_types": 73,
+      "even_pairs": 1184
+    },
+    {
+      "n": 68,
+      "source_types": 83,
+      "even_pairs": 1650
+    },
+    {
+      "n": 69,
+      "source_types": 64,
+      "even_pairs": 1105
+    },
+    {
+      "n": 70,
+      "source_types": 72,
+      "even_pairs": 970
+    },
+    {
+      "n": 71,
+      "source_types": 80,
+      "even_pairs": 652
+    },
+    {
+      "n": 72,
+      "source_types": 56,
+      "even_pairs": 500
+    },
+    {
+      "n": 73,
+      "source_types": 55,
+      "even_pairs": 202
+    },
+    {
+      "n": 74,
+      "source_types": 51,
+      "even_pairs": 175
+    },
+    {
+      "n": 75,
+      "source_types": 21,
+      "even_pairs": 58
+    },
+    {
+      "n": 76,
+      "source_types": 22,
+      "even_pairs": 60
+    },
+    {
+      "n": 77,
+      "source_types": 27,
+      "even_pairs": 36
+    },
+    {
+      "n": 78,
+      "source_types": 4,
+      "even_pairs": 19
+    },
+    {
+      "n": 79,
+      "source_types": 10,
+      "even_pairs": 11
+    },
+    {
+      "n": 80,
+      "source_types": 20,
+      "even_pairs": 19
+    },
+    {
+      "n": 81,
+      "source_types": 1,
+      "even_pairs": 2
+    },
+    {
+      "n": 82,
+      "source_types": 10,
+      "even_pairs": 11
+    },
+    {
+      "n": 83,
+      "source_types": 20,
+      "even_pairs": 19
+    },
+    {
+      "n": 84,
+      "source_types": 0,
+      "even_pairs": 0
+    },
+    {
+      "n": 85,
+      "source_types": 9,
+      "even_pairs": 9
+    },
+    {
+      "n": 86,
+      "source_types": 18,
+      "even_pairs": 18
+    },
+    {
+      "n": 87,
+      "source_types": 0,
+      "even_pairs": 0
+    },
+    {
+      "n": 88,
+      "source_types": 7,
+      "even_pairs": 8
+    },
+    {
+      "n": 89,
+      "source_types": 18,
+      "even_pairs": 18
+    },
+    {
+      "n": 90,
+      "source_types": 0,
+      "even_pairs": 0
+    },
+    {
+      "n": 91,
+      "source_types": 6,
+      "even_pairs": 6
+    },
+    {
+      "n": 92,
+      "source_types": 18,
+      "even_pairs": 18
+    },
+    {
+      "n": 93,
+      "source_types": 0,
+      "even_pairs": 0
+    },
+    {
+      "n": 94,
+      "source_types": 5,
+      "even_pairs": 6
+    },
+    {
+      "n": 95,
+      "source_types": 18,
+      "even_pairs": 18
+    },
+    {
+      "n": 96,
+      "source_types": 0,
+      "even_pairs": 0
+    },
+    {
+      "n": 97,
+      "source_types": 4,
+      "even_pairs": 4
+    },
+    {
+      "n": 98,
+      "source_types": 18,
+      "even_pairs": 18
+    },
+    {
+      "n": 99,
+      "source_types": 0,
+      "even_pairs": 0
+    },
+    {
+      "n": 100,
+      "source_types": 3,
+      "even_pairs": 4
+    },
+    {
+      "n": 101,
+      "source_types": 18,
+      "even_pairs": 18
+    },
+    {
+      "n": 102,
+      "source_types": 0,
+      "even_pairs": 0
+    },
+    {
+      "n": 103,
+      "source_types": 2,
+      "even_pairs": 2
+    },
+    {
+      "n": 104,
+      "source_types": 18,
+      "even_pairs": 18
+    },
+    {
+      "n": 105,
+      "source_types": 0,
+      "even_pairs": 0
+    },
+    {
+      "n": 106,
+      "source_types": 1,
+      "even_pairs": 2
+    },
+    {
+      "n": 107,
+      "source_types": 18,
+      "even_pairs": 18
+    },
+    {
+      "n": 108,
+      "source_types": 0,
+      "even_pairs": 0
+    },
+    {
+      "n": 109,
+      "source_types": 0,
+      "even_pairs": 0
+    },
+    {
+      "n": 110,
+      "source_types": 18,
+      "even_pairs": 18
+    },
+    {
+      "n": 111,
+      "source_types": 0,
+      "even_pairs": 0
+    },
+    {
+      "n": 112,
+      "source_types": 0,
+      "even_pairs": 0
+    },
+    {
+      "n": 113,
+      "source_types": 14,
+      "even_pairs": 18
+    },
+    {
+      "n": 114,
+      "source_types": 0,
+      "even_pairs": 0
+    },
+    {
+      "n": 115,
+      "source_types": 0,
+      "even_pairs": 0
+    },
+    {
+      "n": 116,
+      "source_types": 10,
+      "even_pairs": 10
+    },
+    {
+      "n": 117,
+      "source_types": 0,
+      "even_pairs": 0
+    },
+    {
+      "n": 118,
+      "source_types": 0,
+      "even_pairs": 0
+    },
+    {
+      "n": 119,
+      "source_types": 7,
+      "even_pairs": 10
+    },
+    {
+      "n": 120,
+      "source_types": 0,
+      "even_pairs": 0
+    },
+    {
+      "n": 121,
+      "source_types": 0,
+      "even_pairs": 0
+    },
+    {
+      "n": 122,
+      "source_types": 4,
+      "even_pairs": 4
+    },
+    {
+      "n": 123,
+      "source_types": 0,
+      "even_pairs": 0
+    },
+    {
+      "n": 124,
+      "source_types": 0,
+      "even_pairs": 0
+    },
+    {
+      "n": 125,
+      "source_types": 2,
+      "even_pairs": 4
+    },
+    {
+      "n": 126,
+      "source_types": 0,
+      "even_pairs": 0
+    },
+    {
+      "n": 127,
+      "source_types": 0,
+      "even_pairs": 0
+    },
+    {
+      "n": 128,
+      "source_types": 0,
+      "even_pairs": 0
+    },
+    {
+      "n": 129,
+      "source_types": 0,
+      "even_pairs": 0
+    }
+  ],
+  "attempts_per_pair": 100,
+  "extra_swaps": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    36,
+    106,
+    1490,
+    10053,
+    43692,
+    156021,
+    510652,
+    1716618
+  ],
+  "unresolved_from_38": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "first_examples": {}
+}

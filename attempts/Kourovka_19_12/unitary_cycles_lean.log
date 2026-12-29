@@ -1,0 +1,54 @@
+E:\AI\open-math-hunter\attempts\Kourovka_19_12\UnitaryCycles.lean:42:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∏ j, A (π i) j
+in the target expression
+  Equiv.Perm.sign π • ∏ i, A (π i) i = 0
+
+K : Type u_1
+X : Type u_2
+inst✝² : Field K
+inst✝¹ : Fintype X
+inst✝ : DecidableEq X
+A : Matrix X X K
+h : A.det ≠ 0
+hn : ∀ (π : Equiv.Perm X), ∃ i, A (π i) i = 0
+π : Equiv.Perm X
+a✝ : π ∈ univ
+i : X
+hi : A (π i) i = 0
+⊢ Equiv.Perm.sign π • ∏ i, A (π i) i = 0
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    A (π i)
+E:\AI\open-math-hunter\attempts\Kourovka_19_12\UnitaryCycles.lean:58:40: error(lean.unknownIdentifier): Unknown constant `Matrix.mul_nsmul`
+E:\AI\open-math-hunter\attempts\Kourovka_19_12\UnitaryCycles.lean:58:15: error: unsolved goals
+K : Type u_1
+X : Type u_2
+W : Type u_3
+inst✝⁷ : Field K
+inst✝⁶ : Fintype X
+inst✝⁵ : DecidableEq X
+inst✝⁴ : Fintype W
+inst✝³ : DecidableEq W
+ι : Type u_4
+inst✝² : Nonempty W
+p k : ℕ
+inst✝¹ : Fact (Nat.Prime p)
+inst✝ : CharP K p
+s : Finset ι
+D : ι → Matrix W W K
+A : Matrix X X K
+B : Matrix X W K
+J : Matrix W X K
+hc : ∀ (i j : ι), Commute (D i) (D j)
+ho : ∀ (i : ι), D i ^ p ^ k = 1
+hj : B * J = 1
+he : A * B = B * ∑ i ∈ s, D i
+hs : ↑(#s) ≠ 0
+hd : A ^ p ^ k * B = B * ∑ _i ∈ s, 1
+⊢ B * #s • 1 * J = ↑(#s) • 1
+'Kourovka.«19.12».UnitaryCycles.shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«19.12».UnitaryCycles.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«19.12».UnitaryCycles.permutation' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Kourovka.«19.12».UnitaryCycles.packet_matching' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

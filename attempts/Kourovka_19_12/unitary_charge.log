@@ -1,0 +1,5 @@
+'Kourovka.«19.12».UnitaryCharge.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«19.12».UnitaryCharge.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«19.12».UnitaryCharge.downward' depends on axioms: [propext, Quot.sound]
+'Kourovka.«19.12».UnitaryCharge.batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«19.12».UnitaryCharge.escape' depends on axioms: [propext, Quot.sound]

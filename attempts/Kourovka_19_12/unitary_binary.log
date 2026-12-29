@@ -1,0 +1,7 @@
+n 4 SU labels 20 split 0 PSU classes 20 targets 20 rows 400 probes 1364 primary checks 1288 split checks 0 passed
+n 5 SU labels 47 split 0 PSU classes 47 targets 47 rows 2209 probes 8055 primary checks 7767 split checks 0 passed
+n 6 SU labels 114 split 9 PSU classes 46 targets 46 rows 2116 probes 8324 primary checks 9902 split checks 1877 passed
+n 7 SU labels 239 split 0 PSU classes 239 targets 239 rows 57121 probes 306521 primary checks 232940 split checks 0 passed
+n 8 SU labels 520 split 0 PSU classes 520 targets 520 rows 270400 probes 1909806 primary checks 1167957 split checks 0 passed
+n 9 SU labels 1126 split 24 PSU classes 402 targets 402 rows 161604 probes 1497208 primary checks 810496 split checks 74364 passed
+n 10 SU labels 2340 split 0 PSU classes 2340 targets 2340 rows 5475600 probes 68682120 primary checks 25745018 split checks 0 passed

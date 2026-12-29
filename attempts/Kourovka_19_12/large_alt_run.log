@@ -1,0 +1,13 @@
+converted_partitions 175280
+first_blocks 64
+incidence_products 720
+incidence_q_le_4 180
+marked_products 5049
+moved_targets 6167
+ordinary_products 17910
+reservations 52582
+restorations 2000
+simultaneous_joins 354
+star_leaf_reroutes 62
+tree_switches 625
+all local checks passed

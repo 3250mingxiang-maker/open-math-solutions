@@ -1,0 +1,28 @@
+PSp4(3) expected 25920
+  classes 20
+  verified 400 rows, 19332 proposed products, longest search 6 rounds
+PSp4(4) expected 979200
+  classes 27
+  verified 729 rows, 177483 proposed products, longest search 7 rounds
+Sp6(2) expected 1451520
+  classes 30
+  verified 900 rows, 789503 proposed products, longest search 11 rounds
+PSp4(5) expected 4680000
+  classes 34
+  verified 1156 rows, 903789 proposed products, longest search 9 rounds
+G2(3) expected 4245696
+  classes 23
+  verified 529 rows, 267863 proposed products, longest search 9 rounds
+PSL4(3) expected 6065280
+  classes 29
+  verified 841 rows, 294141 proposed products, longest search 8 rounds
+PSL5(2) expected 9999360
+  classes 27
+  verified 729 rows, 1006345 proposed products, longest search 11 rounds
+PSU4(3) expected 3265920
+  classes 20
+  verified 400 rows, 145036 proposed products, longest search 9 rounds
+PSU5(2) expected 13685760
+  classes 47
+  verified 2209 rows, 5296645 proposed products, longest search 12 rounds
+all verified

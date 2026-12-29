@@ -1,0 +1,9 @@
+verified q 3
+verified q 4
+verified q 5
+verified q 7
+verified q 8
+verified q 9
+verified q 11
+{'oriented_products': 2240, 'split_cyclic_targets': 1043, 'full_determinant_sets': 392, 'quadratic_products': 24024, 'quadratic_menus': 20}
+Cyclic factorization and exceptional quadratic checks passed

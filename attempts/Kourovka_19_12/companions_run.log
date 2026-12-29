@@ -1,0 +1,10 @@
+verified q 2
+verified q 3
+verified q 4
+verified q 5
+verified q 7
+verified q 8
+verified q 9
+verified q 11
+{'merged_matrices': 24817, 'exclusions': 876, 'full_menus': 154, 'nonidentity_det': 1905, 'fixed_space_on_image': 1874, 'exhaustive_actions': 3528, 'basis_menus': 3630, 'substitution_products': 1400, 'scalar_invariance': 20138, 'decoded_polynomials': 12524}
+All companion and substitution checks passed

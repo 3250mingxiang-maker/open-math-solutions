@@ -1,0 +1,2 @@
+'Kourovka.«19.12».CyclicHall.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«19.12».CyclicHall.deletion' depends on axioms: [propext, Classical.choice, Quot.sound]

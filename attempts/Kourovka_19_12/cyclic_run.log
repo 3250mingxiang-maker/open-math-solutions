@@ -1,0 +1,17 @@
+Exact binary primary counts through n=255 passed from n=11
+Uniform bounds for 252 dimensions n=4..255 passed with the field cutoffs in the note
+Large-dimension estimate at n=256 passed
+n q 4 4 labels 84 K T U A E split 84 64 29 6 29 0
+n q 4 5 labels 163 K T U A E split 49 30 23 14 15 10
+n q 4 7 labels 407 K T U A E split 217 167 73 25 91 18
+n q 4 8 labels 584 K T U A E split 584 512 157 8 278 0
+n q 4 9 labels 831 K T U A E split 219 180 69 19 101 14
+n q 5 3 labels 116 K T U A E split 116 81 31 6 32 0
+n q 5 4 labels 335 K T U A E split 335 256 75 6 119 0
+n q 5 5 labels 774 K T U A E split 774 625 163 6 315 0
+n q 6 3 labels 372 K T U A E split 204 117 69 38 49 24
+n q 6 4 labels 1370 K T U A E split 470 340 106 30 158 15
+n q 6 5 labels 3930 K T U A E split 2010 1550 401 80 788 60
+n q 7 3 labels 1076 K T U A E split 1076 729 171 14 288 0
+n q 8 3 labels 3303 K T U A E split 1716 1077 319 119 435 86
+All 13 small determinant-slice counts passed

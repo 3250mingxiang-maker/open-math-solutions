@@ -1,0 +1,9 @@
+q 2 through degree 5 rank-one pairs cumulative 1230
+q 3 through degree 4 rank-one pairs cumulative 9102
+q 4 through degree 3 rank-one pairs cumulative 13922
+q 5 through degree 3 rank-one pairs cumulative 31952
+q 7 through degree 2 rank-one pairs cumulative 34640
+q 8 through degree 2 rank-one pairs cumulative 39176
+q 9 through degree 2 rank-one pairs cumulative 46376
+{'rank_one': 47396, 'transvection': 7896, 'exhaustive_coprime_pairs': 46376, 'unitary_substitution': 435, 'nontrivial_stabilizer': 273, 'decoded_polynomials': 14154}
+All Hermitian matrix and polynomial tests passed.

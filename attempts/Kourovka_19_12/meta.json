@@ -1,0 +1,81 @@
+{
+  "problem_id": "Kourovka_19_12",
+  "started_at": "2026-12-29T10:38:09.631395+00:00",
+  "effort": "max",
+  "model": "gpt-6.3-astra",
+  "fast": true,
+  "min_minutes": 60,
+  "max_rounds": 6,
+  "original_lean_path": "E:\\AI\\open-math-hunter\\datasets\\formal-conjectures\\FormalConjectures\\Kourovka\\19_12.lean",
+  "original_lean_sha256": "2ed02d542a835f6938bbae50350dee056daf052ea8df4753ff6ba6dbbbb57046",
+  "candidate": {
+    "id": "Kourovka_19_12",
+    "lean": {
+      "rel_path": "Kourovka/19_12.lean",
+      "abs_path": "E:\\AI\\open-math-hunter\\datasets\\formal-conjectures\\FormalConjectures\\Kourovka\\19_12.lean",
+      "source_group": "Kourovka",
+      "categories": [
+        "research open, question, AMS 20"
+      ],
+      "has_research_open": true,
+      "has_research_solved": false,
+      "theorems": [
+        "kourovka_19_12"
+      ],
+      "theorem_count": 1,
+      "sorry_count": 1,
+      "line_count": 59,
+      "uses_answer_sorry": false,
+      "computational_hints": [
+        "finite",
+        "subset"
+      ],
+      "ultra_hard_hints": [],
+      "doc_snippet": "# Conjecture 19.12 by M. Bezerra, Z. Halasi, A. Maróti, S. Sidki *Reference:* [The Kourovka Notebook](https://arxiv.org/abs/1401.0300v52), Problem 19.12."
+    },
+    "erdos": null,
+    "strict_open": true,
+    "tractability_score": 84.0
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "elapsed_sec": 3631.8,
+      "exit_code": 0,
+      "status": "PARTIAL_PROGRESS",
+      "progress_in_last_round": "major_breakthrough",
+      "hard_barrier": false,
+      "promising_next_angle": "For alternating groups, extend the cycle enlargement and packing argument to sources with fewer than m letters in cycles of length at least three. Try merging a mixture of fixed points and transpositions and prove that any collision forces a loop at one input. For symplectic groups, study characteristic-polynomial images with reciprocal eigenvalue pairs and bound the number of sources sharing a forced eigenvalue."
+    },
+    {
+      "round": 2,
+      "elapsed_sec": 3609.0,
+      "exit_code": 0,
+      "status": "PARTIAL_PROGRESS",
+      "progress_in_last_round": "major_breakthrough",
+      "hard_barrier": false,
+      "promising_next_angle": "For PSL_n(q), use the invariant-factor tree in linear_homology.md for rank-two deviations from a scalar. Prove a two-column replacement lemma with prescribed relative similarity type on the moving plane, then bound the leaf imbalances for the tree with two leading cyclic summands removed. In alternating groups, exploit the internal arrows of half.md across consecutive allocations to reduce the factor two for large-support mixed targets. Audit the bounded-rank proof independently, especially the restricted reflection parameters and small-characteristic exceptional classes."
+    },
+    {
+      "round": 3,
+      "elapsed_sec": 3696.5,
+      "exit_code": 0,
+      "status": "PARTIAL_PROGRESS",
+      "progress_in_last_round": "major_breakthrough",
+      "hard_barrier": false,
+      "promising_next_angle": "For PSL_n(q), combine the disjoint-window constructions for a real multiplier with a unipotent component at 1 and a semisimple reciprocal component away from 1. For inputs supported on short primary factors, ensure the new large elementary divisor from the unipotent merger can be recognized despite the second component and prove the projective weight inequality. For determinant-changing rank three, extend the moving-plane identity to a three-dimensional image. In alternating groups replace asymptotic coverage and character estimates by explicit cycle constructions to address the finite gap of unknown length above 37."
+    },
+    {
+      "round": 4,
+      "elapsed_sec": 2910.2,
+      "exit_code": 0,
+      "status": "PARTIAL_PROGRESS",
+      "progress_in_last_round": "major_breakthrough",
+      "hard_barrier": false,
+      "promising_next_angle": "For growing-rank unitary groups, prove the analogue of the strict characteristic-polynomial growth bound (6) for self-dual polynomials on nondegenerate blocks. For effective PSL coverage, handle target invariant-factor degrees (n-1,1) by adding a fixed line to the cyclic factorization and count the excluded partners. The unknown alternating and bounded-rank cutoffs still need effective proofs or certificates."
+    }
+  ],
+  "finished_at": "2026-12-29T14:28:57.249293+00:00",
+  "total_elapsed_sec": 13847.6,
+  "exit_code": 0
+}

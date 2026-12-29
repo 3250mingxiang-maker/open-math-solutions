@@ -1,0 +1,30 @@
+[
+  {
+    "n": 36,
+    "classes": 9038,
+    "representative_targets": 9005,
+    "certified_rows": 81387190,
+    "diagonal": 77050258,
+    "swaps": 2144852,
+    "trial_products": 3754200,
+    "fallback": 39,
+    "worst_missing": 1036,
+    "seconds": 252.038,
+    "table_seconds": 67.133,
+    "loop_seconds": 34.25
+  },
+  {
+    "n": 37,
+    "classes": 10871,
+    "representative_targets": 10836,
+    "certified_rows": 117798156,
+    "diagonal": 111858615,
+    "swaps": 2926520,
+    "trial_products": 5279597,
+    "fallback": 68,
+    "worst_missing": 1036,
+    "seconds": 732.404,
+    "table_seconds": 100.314,
+    "loop_seconds": 136.311
+  }
+]

@@ -1,0 +1,4 @@
+'Kourovka.«19.12».Windows.shear_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«19.12».Windows.full_deviation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«19.12».Windows.long_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«19.12».Windows.dimension_bound' depends on axioms: [propext, Quot.sound]
