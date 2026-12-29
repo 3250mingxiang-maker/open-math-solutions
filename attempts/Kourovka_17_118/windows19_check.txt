@@ -1,0 +1,16 @@
+sha256 2391e9b8898b5efc82021d5869df0af157289256ae2de241c1208a810441511f
+nonzero orbits 2445584 support 14673504 seconds 7.36
+left context 0 lengths 1 through 18 errors 0 seconds 14.17
+left context 1 lengths 1 through 17 errors 0 seconds 18.83
+left context 2 lengths 1 through 16 errors 0 seconds 22.86
+left context 3 lengths 1 through 15 errors 0 seconds 26.45
+left context 4 lengths 1 through 14 errors 0 seconds 29.43
+left context 5 lengths 1 through 13 errors 0 seconds 32.21
+left context 6 lengths 1 through 12 errors 0 seconds 34.39
+left context 7 lengths 1 through 11 errors 0 seconds 36.11
+left context 8 lengths 1 through 10 errors 0 seconds 37.65
+left context 9 lengths 1 through 9 errors 0 seconds 38.97
+left context 10 lengths 1 through 8 errors 0 seconds 40.02
+left context 11 lengths 1 through 7 errors 0 seconds 40.78
+left context 12 lengths 1 through 6 errors 0 seconds 41.33
+PASS 91 windows of length at least six, 260155896 orbit tests, covering 1560935376 words with windows.

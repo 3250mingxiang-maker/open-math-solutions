@@ -1,0 +1,994 @@
+# Kourovka 17.118 — Round 3
+
+**PARTIAL_PROGRESS.** The assertion for all primes remains open in this work. A counterexample would require unbounded characteristic index at one fixed prime. None of the finite examples below is such a counterexample.
+
+**New in Round 3.** I found a positive solution of the full degree-19 test at 7. In particular
+\[
+      B_7\ge 7^{19}=11,398,895,185,373,143,\qquad
+      L_7\ge 343,\qquad \Delta_7\le 6/2401 .
+\]
+Section 12 gives the construction and two independent exact replays of a 145,192-byte certificate. The first checks 308,756,448 entries on all balanced words. The second checks all 91 windows of length at least six by a different recurrence. The construction also gives a four-generator group of class 19 and exponent 49 whose Hughes subgroup has index exactly \(7^3\), as requested in [Kourovka 8.85](https://arxiv.org/pdf/1401.0300v52#page=32). The corresponding Lie law \(K_{19}\) is new. Section 12.7 reduces the last generator family of the determinant search to at most 30 shapes in every rank at 7. The next open test here is degree 25. Section 13 explains what remains and how to reproduce the checks.
+
+**Round 2.** I obtain the sharp value \(B_5=5^9\) by a group argument and a local, independently replayed finite calculation. It needs no presentation or order computation for a restricted Burnside group. Section 9 gives an exact criterion for realizing a degree in the smallest possible class and necessary conditions for it to occur only in higher class. Section 10 proves the bound at 5 and deduces that the entire family of multilinear \(K_m\) laws follows from \(K_5,K_9\) in **every rank** at this prime. The first prime without an unrestricted upper bound here is 7.
+
+Section 11 reduces the minimum-class test to one vector modulo a right ideal. At 7 it rules out all solutions of (2) whose support has a common three-letter block at any fixed position, and all with a common two-letter block at any of the 13 starting positions 3 through 15. The largest family checked in this way has 2,018,016 coefficients. The new certificate mixes these patterns and has 14,673,504 nonzero coefficients.
+
+Let \(B_p\) be the supremum of the *least* permissible characteristic index over the groups in the question, allowing infinity. I obtain the following results.
+
+| Prime or restriction | Result | Basis |
+|---|---:|---|
+| \(2\) | \(B_2=4\) | Lean upper bound, explicit lower example |
+| \(3\) | \(B_3=27\) | Lean upper bound, explicit lower example |
+| \(5\) | \(B_5=5^9=1,953,125\) | Lower certificates in Section 7, upper proof in Section 10 with 256,147 independently checked pivots |
+| \(7\) | \(B_7\ge 7^{19}=11,398,895,185,373,143\) | Full tensor certificate in Section 12, two independent replays |
+| Every prime | \(B_p\ge p^p\) | Explicit group of class at most \(p\) |
+| Class at most \(c\ge1\) | Index at most \(p^c\) | Lean proof for all primes. Section 4 sharpens the exponent on paper. |
+
+The main paper result relates three quantities. Let \(L_p\) be the supremum of indices of nontrivial Hughes subgroups of **all** finite \(p\)-groups. Let \(\Delta_p\) be the infimum of the positive fractions of elements with \(x^p\ne1\) in these groups. I obtain
+\[
+                    B_p=pL_p^{p-1},\qquad \Delta_p=\frac{p-1}{pL_p}.
+\]
+The key step is to extract a monomial from a group power map one central subgroup of order \(p\) at a time. This keeps track of both the good hyperplanes and the fraction of nontrivial powers. The reverse construction equips the examples with enough automorphisms to force the characteristic index. Sections 2–5 give the paper arguments. Section 5.2 turns each proposed bound \(p^{1+k(p-1)}\) into a single orbit-span question in rank \(k+2\). The first unsettled test here at \(p=7\) is now in rank five.
+
+## 1. Interpretation and a common subgroup
+
+The source is [Kourovka 17.118](https://arxiv.org/pdf/1401.0300v52#page=125). The supplied file and the reference Lean file agree line by line after normalizing line endings. I inspected the umbrella import and the definitions in the repository's Mathlib.
+
+* In `GroupTheory/PGroup.lean`, `IsPGroup p G` requires each \(g\) to satisfy \(g^{p^k}=1\) for some \(k\). For finite groups and prime \(p\) this is equivalent to order a power of \(p\).
+* The index in `GroupTheory/Index.lean` is the natural cardinality of the coset space. All indices here are finite.
+* In `Algebra/Group/Subgroup/Basic.lean`, characteristic means equality with the comap under every group automorphism. This agrees with invariance under all automorphisms. The power condition permits the trivial subgroup.
+
+Call an index-\(p\) subgroup **good** if all its elements have \(p\)th power one. Every such subgroup is normal, since maximal subgroups of finite \(p\)-groups are normal. Its quotient has order \(p\). Thus good subgroups are kernels of nonzero linear forms on the Frattini quotient \(G/\Phi(G)\), where \(\Phi(G)=G'G^p\) and \(G^p\) denotes the subgroup generated by the \(p\)th powers.
+
+Let \(C\) be the intersection of all good subgroups. If there is any good subgroup then \(C\) is characteristic and has exponent dividing \(p\). If the corresponding forms span dimension \(r\), then \([G:C]=p^r\). Choose \(r\) independent ones and identify their joint map with an epimorphism
+\[
+  \pi:G\longrightarrow V=\mathbb F_p^r.
+\]
+All elements whose image has even one zero coordinate have trivial \(p\)th power. If \(G^p=1\), take \(G\) itself, regardless of the size of \(r\). Below, the ranks of interest always have \(G^p\ne1\).
+
+The Lean proof uses an equivalent construction with intersections and the maximality of an index-\(p\) subgroup. Its theorem `coordinates` gives a product decomposition \(g=x_1\cdots x_n\) with \(x_i\in H_j\) for \(i\ne j\), whenever \([G:C]>p^{n-1}\). It does not require choosing linear forms explicitly.
+
+## 2. Extracting a monomial from a power map
+
+Here and below call an element **bad** if its \(p\)th power is nontrivial. Put \(q=p-1\). For any finite group \(Q\) of exponent dividing \(p\), call a function \(P:Q\to\mathbb F_p\) **realizable** if there is a finite \(p\)-group \(X\), an epimorphism \(\rho:X\to Q\), and a central element \(z\in\ker\rho\) of order \(p\) such that
+\[
+                         x^p=z^{P(\rho x)}\qquad(x\in X).
+\]
+The formula must hold for *every* lift. The group \(Q\) can be nonabelian. We have \(P(w^a)=aP(w)\) for integer \(a\), by taking powers of a lift.
+
+**Reduction to a central power map.** Start with any finite \(p\)-group \(G\) with \(W=G^p\ne1\). The conjugation action of \(G\) on the dual of the nonzero vector space \(W/\Phi(W)\) has a nonzero fixed vector. Indeed non-singleton orbits have sizes divisible by \(p\), while the zero vector is fixed. Lift its kernel to \(L\le W\). Then \(L\trianglelefteq G\) and \(W/L\) is central of order \(p\) in \(G/L\). The map
+\[
+                         X=G/L\longrightarrow Q=G/W
+\]
+now realizes a **nonzero** \(P\). Multiplying a lift by an element of \(W/L\) does not alter its \(p\)th power, and the powers generate \(W/L\). The fraction of \(Q\) where \(P\ne0\) is at most the bad fraction in \(G\), since every lift in \(G\) of such a point must be bad. Every epimorphism from \(G\) onto a group of exponent dividing \(p\) factors through \(Q\). In particular all the good hyperplane constraints of Section 1 survive.
+
+**Closure operations.** Realizable functions are closed under homomorphic pullback and finite linear combination, allowing the witnessing group to change. For functions \(P_j\) on \(Q_j\), homomorphisms \(L_j:E\to Q_j\) with \(E\) finite of exponent dividing \(p\), and coefficients \(b_j\), form
+\[
+       D=\{(v,(x_j)_j)\in E\times\prod X_j:\rho_j(x_j)=L_jv\}.
+\]
+This finite \(p\)-group surjects onto \(E\). Its powers lie in the central subgroup \(Z=\prod\langle z_j\rangle\) with first coordinate one. Quotient by the kernel in \(Z\) of \((z_j^{a_j})\mapsto\sum b_j a_j\). For a nonzero vector of coefficients the surviving central factor has order \(p\) and the power function is \(\sum b_j P_j\circ L_j\). The zero function is realized by \(E\times C_p\). Also, if a realized function factors through an epimorphism then the function on the quotient is realized by composing the structure maps.
+
+**Leading coefficient along a central subgroup.** Choose \(c\in Z(Q)\) of order \(p\). Write uniquely
+\[
+                       P(wc^a)=\sum_{j=0}^{q} P_j(w)a^j
+                       \qquad(a\in\mathbb F_p)
+\]
+by interpolation over the field. Let \(e\) be the largest \(j\) for which \(P_j\) is nonzero somewhere. Replacing \(w\) by \(wc^b\) translates the variable by \(b\), so \(P_e\) is constant on cosets of \(\langle c\rangle\). Denote the induced function by \(P'\).
+
+For each \(a\in\mathbb F_p\) the map \((v,w)\mapsto wc^{av}\) from \(\mathbb F_p\times Q\) to \(Q\) is a homomorphism. Apply the linear combination of these pullbacks given by taking the coefficient of \(a^e\) in the interpolating polynomial. Because the degrees are at most \(q\), the result is exactly \(v^e P_e(w)\), including when \(v=0\) or \(e=0\) with \(v^0=1\). Factoring through the quotient gives the realizable function
+\[
+                 (v,\bar w)\longmapsto v^e P'(\bar w)
+                       \quad\text{on }\mathbb F_p\times Q/\langle c\rangle.
+\]
+If a product of powers of earlier variables was already present, it simply factors out. This procedure needs no homomorphic section of the central quotient.
+
+Iterate until \(Q\) is exhausted. At each step the residual function \(P'\) is nonzero. Writing \(|Q|=p^m\), this gives a realizable nonzero scalar multiple of
+\[
+                      v_1^{e_1}\cdots v_m^{e_m},
+                 \qquad 0\le e_j\le q.
+\]
+All groups in the procedure preserve an upper bound \(c_0\ge1\) on the starting nilpotency class, since the new base groups are products of quotients of \(Q\) with elementary abelian groups. Two facts about the procedure will be useful.
+
+* **Preservation of zero constraints.** For the map \(Q\to V\) from Section 1, first remove the entire kernel, one central subgroup of order \(p\) at a time. This is possible since any nontrivial normal subgroup of a finite \(p\)-group meets its center nontrivially, by the conjugation orbit count. Above any zero coordinate of \(V\), each interpolated row is identically zero. Its leading coefficient therefore vanishes there too. Once the residual group is \(V\), remove its coordinate directions in order. Each corresponding \(e_j\) is positive, since the residual function is nonzero but vanishes when that coordinate is zero. Thus \(D=\sum e_j\ge r\).
+* **Support estimate.** Every point with \(P'\ne0\) gives a row with at least \(p-e\) nonzero entries by the one-variable root bound. Counting successively gives
+\[
+       \frac{|\{x\in G:x^p\ne1\}|}{|G|}
+          \ \ge\ \frac{|\operatorname{supp}P|}{|Q|}
+          \ \ge\ \prod_{j=1}^m\frac{p-e_j}{p}.
+\]
+
+The checks in `verify_extraction.py` include the full power maps of \(UT_3(\mathbb F_2)\) and \(UT_4(\mathbb F_3)\), giving exponent lists \((1,1)\) and \((0,0,1,1,1)\) after dividing out the power subgroup. The 173 further scalar-homogeneous tables over Heisenberg groups are tests of the interpolation calculation only. No realizability assertion about those arbitrary tables is used.
+
+## 3. Polynomial extraction and the reverse construction
+
+On an elementary abelian base a function has a unique polynomial representation with each variable's degree at most \(p-1\), by interpolation and the one-variable root bound applied successively. For a realizable \(P\), the identity \(P(av)=aP(v)\) implies that every nonzero monomial has positive degree congruent to \(1\bmod (p-1)\), since \(P(0)=0\) and \(\mathbb F_p^\times\) is cyclic. This includes the convention modulo 1 for \(p=2\). In particular the monomial obtained in Section 2 has
+\[
+                    D\ge1,\qquad D\equiv1\bmod(p-1).
+\]
+
+Choose a top monomial with coefficient \(b\ne0\) and exponent vector \(\alpha\). Replace each input \(v_i\) by a sum of \(\alpha_i\) new variables with pairwise disjoint sets of labels. Take the alternating sum over retaining or zeroing each of the \(D\) labels. Terms missing a label cancel. Since the degree is at most \(D\), a survivor must use every label exactly once. Its coefficient is \(b\prod_i\alpha_i!\ne0\). Dividing by this scalar proves realizability of
+\[
+                         M_D(t)=t_1\cdots t_D .
+\]
+If \(1\le d\le D\) with \(d\equiv1\bmod(p-1)\), identifying \(D-d+1\) variables with the first variable gives \(M_d\), since \(a^{D-d+1}=a\) on \(\mathbb F_p\).
+
+**Reverse implication with the characteristic condition.** Suppose \(M_D\) is realizable on \(E=\mathbb F_p^D\) by \(X,\rho,z\). Let \(M\) be the group of monomial matrices, allowing arbitrary nonzero diagonal entries and all permutations. Form
+\[
+       Y=\{(v,(x_a)_{a\in M})\in E\times X^M:\rho(x_a)=a v\}.
+\]
+Projection onto \(E\) is surjective. For \(b\in M\), the map \((v,(x_a))\mapsto (bv,(x_{ab}))\) is an automorphism. The preimages of the coordinate hyperplanes are good, and all lifts of full-support vectors have nontrivial \(p\)th power. For odd \(p\), any nonzero \(M\)-invariant subspace contains a coordinate vector by subtracting a single-coordinate rescaling from a vector nonzero there. Permutations then give the entire space. For \(p=2\), a nonzero invariant subspace contains the all-ones vector or contains \(e_i+e_j\) by subtracting a transposition. In the latter case the even-weight subspace is contained in it, so for **even** \(D\) it contains the all-ones vector as well. We only need \(D=2\) at \(p=2\), because Section 6 rules out all \(D>2\) directly.
+
+Thus in these cases a characteristic subgroup of exponent dividing \(p\) must project to zero. The kernel has index \(p^D\), and is characteristic here since it is exactly the intersection of all good subgroups. To see the last assertion, an element in the kernel can be multiplied by an arbitrary lift of a full-support vector without changing its power status. If a good index-\(p\) subgroup did not contain the kernel, its product with the kernel would be \(Y\), so it would project onto all of \(E\), which is impossible. Conversely the coordinate hyperplanes intersect in the kernel.
+
+## 4. A filtration argument and consequences for all primes
+
+Write \(\gamma_1(G)=G\), \(\gamma_{i+1}=[\gamma_i,G]\). For a finite set \(\Omega\), use the group of functions \(2^\Omega\to G\) with pointwise product. Write \(e_T(x)(U)=x\) if \(T\subseteq U\), and \(1\) otherwise. A word made by multiplying singleton functions can be differentiated once in each coordinate by
+\[
+                \partial_i f(U)=f(U) f(U\setminus\{i\})^{-1}.
+\]
+After applying each coordinate once the value at \(\Omega\) lies in \(\gamma_{|\Omega|}(G)\), for nonempty \(\Omega\).
+
+Here is a proof, including the normality detail. Let \(P_S\) be generated by all left-normed commutators of singleton functions whose set of indices contains \(S\), including words of length one. A commutator with index set \(T\) has the form \(e_T(w)\), since
+\[
+             [e_T(x),e_L(y)]=e_{T\cup L}([x,y]).
+\]
+The value \(w\) lies in \(\gamma_{|T|}(G)\), even if an index repeats. Each \(P_S\) is normalized by every singleton function \(a\). In the convention \([u,a]=uau^{-1}a^{-1}\), conjugating a generator \(u\) gives \([u,a]^{-1}u\), and \(a^{-1}\) is again a singleton function. Deleting index \(i\) either kills a generator or fixes it. Hence \(\partial_i P_S\subseteq P_{S\cup\{i\}}\) on generators and then on the entire subgroup by normality and the product and inverse rules for differences. This proves the assertion since all generators of \(P_\Omega\) have values in \(\gamma_{|\Omega|}\).
+
+If \(f\) is one on all proper subsets then each difference leaves \(f\) unchanged. Apply this to
+\[
+                  f(U)=\left(\prod_{i\in U}^{\text{in order}}x_i\right)^p
+\]
+using the coordinates of Section 1. It follows that for every \(m\ge0\)
+\[
+      [G:C]>p^m\quad\Longrightarrow\quad G^p\le\gamma_{m+1}(G).
+\]
+In particular, if the class is at most \(c\) we may use \(C\) or \(G\) to get index at most \(p^c\). The file `partial.lean` proves this under the names `deep_powers` and `kourovka_of_class`. In Lean the subgroup \(\gamma_{m+1}\) is `lowerCentralSeries ⊤ m`.
+
+There is a refinement. For a nonzero realizable function of degree \(D\), take the extracted \(M_D\) and choose any lifts of the \(D\) standard basis vectors. On proper subsets the preceding \(f\) is trivial, whereas at the full set it equals \(z\). Thus \(D\) cannot exceed the class of the realizing group, since the extraction preserves the class bound. For \(c\ge1\), the characteristic index can therefore be bounded by
+\[
+                  p^{1+(p-1)\lfloor (c-1)/(p-1)\rfloor}.
+\]
+For \(c<p\) the exponent of this bound is 1. For \(p\le c\le2p-2\) the exponent is \(p\), sharp by Section 6.
+
+**Deeper powers for a Hughes subgroup.** Suppose \(H\le G\) is any subgroup of index \(p^h\) containing all the bad elements. Then in the original group one has
+\[
+                            G^p\le\gamma_{1+h(p-1)}(G).
+\]
+Here is the direct proof formalized as `hughes_deep`. For \(x\in H\), give \(x\) the distinguished label 0. Choose an ascending chain \(H=H_0<\dots<H_h=G\) with successive indices \(p\), which exists by the subgroup theorem for finite \(p\)-groups. At step \(j\), choose \(a_j\in H_j\setminus H_{j-1}\) and append \(p\) copies of \(a_j\) to the word. Give one copy label 0 and the others \(p-1\) new, distinct labels. Evaluate by retaining letters with selected labels. The full value is \(x\), as \(a_j^p=1\).
+
+Inductively, after step \(j\) the value lies in \(H_j\), and any evaluation in \(H\) is the identity unless all labels used so far were selected. In fact for an evaluation in \(H\), the last block must lie in \(H_{j-1}\). A nonzero proper number of copies would generate \(\langle a_j\rangle\) and is impossible. Thus the block contributes one as a group element, and the shorter word is in \(H\). If the shorter word is nonidentity, its labels were all retained, including label 0. Hence the last block must have all of its labels retained as well. This proves the induction. Raising the word to the \(p\)th power gives a function trivial on all proper subsets, to which the difference argument applies. For \(x\notin H\) the assertion is immediate.
+
+Consequently, when a bad element exists the class is at least \(1+h(p-1)\), also checked in Lean as `hughes_class`. No normality hypothesis on \(H\) is necessary.
+
+**Bounded derived length.** In fact any counterexample family must have unbounded derived lengths even among its given good subgroups. Here are elementary bounds. A finite exponent-dividing-\(p\) group of derived length at most \(s\) has class at most \(c_s\), where \(c_0=0\) and \(c_{s+1}=c_s+(p-1)^{c_s}\). For the induction let \(A\) be the \(s\)th derived subgroup of a group of length at most \(s+1\). Then \(A\) is elementary abelian and the conjugation action on it factors through a group of class at most \(c_s\). Every acting element \(u\) satisfies
+\[
+                  (u-1)^{p-1}=1+u+\cdots+u^{p-1}=0
+\]
+on \(A\), by comparing the powers of \(g\) and \(ga\) for lifts \(g\) and \(a\in A\).
+
+More generally, for an acting \(p\)-group \(Q\) of class at most \(c\) with this norm condition, the ideal \(J\) generated by the \(u-1\) in the image of \(\mathbb F_p Q\) satisfies \(J^{(p-1)^c}=0\). For \(c=0\) this is immediate. For the step let \(I\) be the ideal generated by \(z-1\) for \(z\in Z(Q)\). These elements are central. Modulo \(I^2\), any \(\mathbb F_p\)-linear combination of them is a single \(z-1\) by multiplication of central group elements. Taking the \((p-1)\)st power and polarizing shows that every product of \(p-1\) such generators lies in \(I^p\), since \((p-1)!\) is invertible. Thus \(I^{p-1}=I^p=0\), where the last conclusion follows by iteration since \(I\) is generated by finitely many commuting nilpotents. In the algebra modulo \(I\) the action factors through \(Q/Z(Q)\). Induction now gives \(J^{(p-1)^{c-1}}\subseteq I\), as required. Applied to \(A\), this kills all commutators after at most \((p-1)^{c_s}\) further entries, proving the recursion.
+
+Finally, if \(H\) is good of class at most \(c_s\), then \(G'\le H\). On each \(\gamma_i(H)/\gamma_{i+1}(H)\) the \(G\)-action factors through the cyclic group \(G/H\) of order \(p\). Its augmentation ideal has \(p\)th power zero over \(\mathbb F_p\). Thus every \(p\) further commutators in \(G\) send \(\gamma_i(H)\) inside \(\gamma_{i+1}(H)\), giving class at most \(1+p c_s\) for \(G\). This cannot resolve the unrestricted problem by itself. Finite groups of exponent \(p\ge5\) can have unbounded derived length by [Razmyslov's theorem](https://doi.org/10.1093/oso/9780198537861.003.0004).
+
+## 5. An exact test for a proposed bound
+
+Put \(q=p-1\). The realizable degrees form an initial segment of \(1,1+q,1+2q,\ldots\), or the whole progression. Here a degree means the degree of a nonzero realizable function in some number of variables. This follows from Section 3. The reverse construction there and the upper bound \(r\le D\) show that for odd \(p\)
+\[
+         B_p=p^{D_p}, \qquad D_p=\sup\{D:M_D\text{ is realizable}\},
+\]
+with \(p^\infty=\infty\). The same formula holds at 2 by the direct argument below.
+
+For \(d\ge2\) put \(N_d=1+(d-1)q\). The monomial \(M_{N_d}\) is realizable if and only if the following single function is realizable on \(\mathbb F_p^d\):
+\[
+                F_d(v)=v_1\prod_{i=2}^d v_i^{q}.
+\]
+One direction identifies variables and the other uses polarization. Moreover, if \(M_{N_d}\) is realizable, then **every** function \(P:\mathbb F_p^d\to\mathbb F_p\) with \(P(av)=aP(v)\) is realizable. Every reduced monomial in it has degree congruent to 1 and at most \(N_d\), so each is obtained by identifying variables in a realizable product. The largest possible total degree is \(dq\) before the congruence restriction, and \(N_d\) after it for odd \(p\). For \(p=2\), \(N_d=d\).
+
+There is a concrete finite linear system. Let \(R=R(d,p)\) be the largest finite \(d\)-generator group of exponent dividing \(p\), with specified free generators. Its existence follows from the restricted Burnside theorem for prime exponent, as recalled in [Vaughan-Lee, *Lie rings of groups of prime exponent*, pp. 386–387](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/321A4927A0155934C4961A96DF380485/S1446788700032407a.pdf/lie-rings-of-groups-of-prime-exponent.pdf). Its abelianization is \(\mathbb F_p^d\). Seek \(c:R\times R\to\mathbb F_p\) with
+\[
+\begin{aligned}
+ c(1,x)&=c(x,1)=0,\\
+ c(x,y)+c(xy,t)&=c(y,t)+c(x,yt),\\
+ \sum_{j=0}^{p-1} c(x^j,x)&=F_d(\bar x).
+\end{aligned}
+\tag{*}
+\]
+
+**Proof of equivalence.** A solution gives the central extension with multiplication \((a,x)(b,y)=(a+b+c(x,y),xy)\). The first two equations give a group and the last gives the power formula. Conversely, from a realization of \(F_d\), take the subgroup generated by lifts of the basis. It contains \(z\) by the power of a lift of the all-ones vector. Its quotient by \(\langle z\rangle\) has exponent dividing \(p\), so there is a surjection from \(R\) respecting the specified generators. Pull back the central extension along that surjection. A normalized section of this pullback gives the required \(c\), because the abelianized coordinates of lifts are unchanged. \(\square\)
+
+Consequently for any \(k\ge0\), the bound \(p^{1+kq}\) works for all the groups at this prime **if and only if** \((*)\) is inconsistent at \(d=k+2\). Solvability for every \(d\) at one fixed odd prime is equivalent to a disproof. This test is finite for each \(d\) but direct enumeration is prohibitive.
+
+### 5.1. The Hughes index and the probability gap
+
+For **any** finite \(p\)-group \(G\) define
+\[
+    H_p(G)=\langle x\in G:x^p\ne1\rangle,\qquad
+    \delta(G)=|\{x:x^p\ne1\}|/|G|.
+\]
+Define \(L_p=\sup_{H_p(G)\ne1}[G:H_p(G)]\) and \(\Delta_p=\inf_{\delta(G)>0}\delta(G)\) over all finite \(p\)-groups. No good subgroup is assumed in these definitions. For background on the Hughes subgroup see [Kourovka 8.85](https://arxiv.org/pdf/1401.0300v52#page=32) and [Havas and Vaughan-Lee](https://staff.itee.uq.edu.au/havas/hughes/hpp.pdf). The question of a probability gap for powers appears in [Amir et al., Question 13.1](https://arxiv.org/pdf/2304.09144#page=37). The [construction for non-square-free exponents](https://arxiv.org/pdf/2612.39889) leaves the prime case open.
+
+**Theorem.** With \(1/\infty=0\), the exact relations are
+\[
+                  \boxed{\displaystyle B_p=p L_p^{p-1},
+                              \qquad \Delta_p=\frac{p-1}{p L_p}}.
+\]
+In particular finiteness in Kourovka 17.118 at a fixed prime is equivalent both to bounded nontrivial Hughes index and to a probability gap at that prime.
+
+**Proof.** Start with any \(G\) contributing to \(L_p\) or \(\Delta_p\). Section 2 extracts exponents \(e_i\) with \(D=\sum e_i=1+kq\) and Section 3 gives \(M_D\). The support estimate implies
+\[
+                       \delta(G)\ \ge\ \prod_i(1-e_i/p)
+                                \ \ge\ \frac{p-1}{p^{k+1}}.
+\]
+For the second inequality, whenever \(0<a\le b<q\) occur as two entries, move one unit from \(a\) to \(b\). The product of the corresponding numerators changes by \(a-b-1<0\). Iteration leaves \(k\) entries equal to \(q\) and one equal to 1, the others zero. For \(p=2\) there are just \(k+1\) ones.
+
+If \([G:H_p(G)]=p^h\), every bad element belongs to \(H_p(G)\) and the identity is good, so \(\delta(G)<p^{-h}\). Thus \(h\le k\), including at \(p=2\) by strictness. In particular a Hughes index \(p^h\) forces the realizability of \(M_{1+hq}\), and by Section 4 forces class at least \(1+hq\).
+
+Conversely, given \(M_{1+kq}\), Section 5 realizes every scalar-homogeneous function in \(k+1\) variables, in particular
+\[
+                          t\prod_{j=1}^k(1-u_j^q).
+\]
+For \(k=0\) use \(C_{p^2}\). In a realizing group the elements of order \(p^2\) are exactly the lifts of the nonzero vectors on the first coordinate line. They generate the full preimage of that line, since ratios of two lifts of the same nonzero vector fill the kernel. Thus the Hughes index is exactly \(p^k\), the quotient by the Hughes subgroup is elementary abelian, and the bad fraction is exactly \((p-1)/p^{k+1}\). These examples have exponent \(p^2\) and central power subgroup of order \(p\).
+
+The two directions identify \(L_p\) with the supremum of \(p^k\) over realizable \(M_{1+kq}\). They also determine \(\Delta_p\), including when that supremum is unbounded. The formula for \(B_p\) follows from Section 5. \(\square\)
+
+**Extension to all finite groups for the probability statement.** [Laffey's theorem](https://doi.org/10.1017/S0305004100052865) gives \(\delta(G)\ge1/(p+1)\) for finite groups of order divisible by \(p\) which are not \(p\)-groups. When \(p\) does not divide the group order, only the identity has \(p\)th power one and a nontrivial group has \(\delta(G)\ge1/2\). Section 6 realizes \(M_p\), so \(\Delta_p\le(p-1)/p^2<1/(p+1)\). Thus the infimum of positive bad fractions over **all finite groups** equals the same \(\Delta_p\).
+
+The formulas recover \(\Delta_2=1/4\) and \(\Delta_3=2/9\) from Section 6. Sections 7 and 10 give \(\Delta_5=4/125\). Section 12 improves the bound \(\Delta_7\le6/343\) from Section 7 to \(\Delta_7\le6/2401\).
+
+### 5.2. A single orbit test in the finite \(p\)-cover
+
+There is a version of the exact bound criterion that only uses the span of an automorphism orbit. Fix \(d\ge2\), let \(F\) be the free group on \(x_1,\ldots,x_d\), let \(N\) be the kernel of \(F\to R(d,p)\), and set
+\[
+              T=F/[F,N]N^p,\qquad W=N/[F,N]N^p .
+\]
+We keep the same generator names in \(T\). This is a finite \(p\)-group, since \(N\) is finitely generated by the finite-index subgroup theorem and \(W\) is central elementary abelian. In fact \(W=T^p\). One inclusion follows from the exponent of \(R\). For the other, \(T/T^p\) is a finite \(d\)-generator group of exponent dividing \(p\) mapping onto \(R\). It cannot have larger order than \(R\).
+
+The group \(T\) is universal on its \(d\) generators for finite \(p\)-groups whose power subgroup is central and elementary abelian. For any map from \(F\) to such a group, reduction modulo the power subgroup factors through \(R\). Thus the image of \(N\) is central of exponent dividing \(p\), proving the claim. In particular all generator substitutions define endomorphisms of \(T\). Its Frattini quotient has dimension \(d\), since it maps onto \(\mathbb F_p^d\) and is generated by \(d\) elements.
+
+Write \(A=\{\alpha\in\operatorname{Aut}T:\alpha(x_1)=x_1\}\). Then
+\[
+ \boxed{\quad B_p\le p^{1+(d-2)q}\quad\Longleftrightarrow\quad
+      x_1^p\in U:=\operatorname{span}_{\mathbb F_p}
+                       \{\alpha(x_2^p):\alpha\in A\}\ \subseteq W.\quad}
+\]
+To see this, \(U\) is exactly the span of all \(y^p\) for which the Frattini vector of \(y\) lies outside \(\langle\bar x_1\rangle\). Any such \(y\) can be placed second in a generating tuple starting with \(x_1\), by completing a basis in the Frattini quotient. The resulting endomorphism is surjective and hence invertible. The reverse inclusion follows from invertibility on the Frattini quotient.
+
+If \(x_1^p\notin U\), then \(T/U\) has a nontrivial Hughes subgroup contained in the preimage of the first line, giving Hughes index at least \(p^{d-1}\). This contradicts the displayed bound by Section 5.1. Conversely, if the bound fails, the function supported on the first line constructed in Section 5.1 is realizable in dimension \(d\). Map \(T\) to its realizing group by sending the generators to basis lifts. Every element of \(U\) is killed, while \(x_1^p\) survives. This proves the criterion. \(\square\)
+
+For an upper bound, a finite collection of orbit vectors spanning the one desired vector suffices. For a lower bound, a linear functional annihilating the whole orbit and nonzero on that vector suffices. The latter requires control of the full orbit. A search using only a few automorphisms cannot exclude membership.
+
+**A small explicit orbit certificate.** For \(p=3,d=3\) use the 14-step free-group reduction in Section 6 with \(a=x_3,\ b=x_2,\ c=x_3^{-1},\ d_0=(abc)^{-1}x_1\), where \(d_0\) is the letter called \(d\) there. Each step writes the current word as a product of conjugates of a cube and the next word. Hence in \(T\), where cubes are central, \(x_1^3\) is the product of the 14 listed cubes. For each listed root with exponent sums \(e_a,e_b,e_c,e_d\), its two transverse coordinates \((e_b-e_d,e_a-e_c)\) are nonzero as a pair modulo 3. This is checked by `cube_proof.py`. Every cube therefore lies in the displayed orbit. This verifies membership for the sharp bound 27 directly.
+
+## 6. Sharp small-prime bounds and a general lower bound
+
+For any prime \(p\), take the directed cycle on \(p\) vertices. Over \(\mathbb F_p\) let \(J\) be the associative algebra spanned by paths of lengths 1 through \(p\), with concatenation when possible and zero for unmatched endpoints or length greater than \(p\). Then \(J^{p+1}=0\). The algebra group \(1+J\) has order \(p^{p^2}\) and class at most \(p\) by the filtration \(1+J^i\). Its edge coefficients give a surjection onto \(\mathbb F_p^p\). For an element \(1+u\) with edge coefficients \(a_1,\ldots,a_p\), one has
+\[
+         (1+u)^p=1+u^p=1+(a_1\cdots a_p)\sum_{\text{length }p\text{ paths}} \text{path}.
+\]
+Indeed a product of \(p\) positive-length paths can only survive if all are edges. The sum of the length-\(p\) paths annihilates \(J\) on both sides. This realizes \(M_p\). In fact rotation and independent edge scalings already act by automorphisms, so the image argument of Section 3 applies directly, with rotation in place of arbitrary permutations for odd \(p\). Thus the minimum characteristic index of this particular group is \(p^p\).
+
+For \(p=2\), three coordinate elements lie pairwise in good subgroups. A group of exponent dividing 2 is abelian, so the product of all three has square one. This also immediately excludes a realization of \(M_3\). The upper bound 4 follows by Section 1, or from the Lean theorem `kourovka_two`.
+
+For \(p=3\) the following explicit relation was found by a search. Given four independent good subgroups, write \(g=abcd\) in their coordinate directions. Use capital letters for inverse letters. Each line of `cube_path.txt` after the initial word specifies a left cyclic rotation by the first number of letters. Let \(r\) be the prefix of the rotated word of the length in the second column. Multiply on the left by \(r^{-3}\), freely and cyclically reduce, and obtain the recorded next word. The third column records the matched prefix length with \(r^3\). The successive cube roots are
+\[
+ a,\ ab,\ B,\ AbcdB,\ bDC,\ cdA,\ a,\ c,\ CAb,\ BacdBaD,\ CdAbD,\ dBa,\ DAbD,\ d.
+\]
+Every root omits a coordinate or has total exponent zero there. Hence it lies in a good subgroup, using the cyclic quotient of order three. After 14 steps the word is empty. Since rotation and cyclic reduction preserve being the identity, \((abcd)^3=1\). The generated Lean proof uses only group cancellation and membership in the indicated normal subgroups. This proves \(B_3\le27\), and the cycle realizes equality.
+
+## 7. Higher lower bounds from finite algebra certificates
+
+The following calculation obtains \(M_{2p-1}\) for \(p=5,7\). The affine group idea is related to the construction used by [Sun and Hu, Section 4](https://hexagonmath.org/pdf/2612.05260v1#page=8). The certificates here were generated locally.
+
+Let \(q=p-1\) and let \(A\) be the unital associative \(\mathbb F_p\)-algebra with basis the binary words containing at most \(q\) copies of each of \(X,Y\), with the empty word as identity. Concatenate and discard words beyond these caps. Write \(J\) for the ideal of positive-length words, so \(J^{2q+1}=0\). For the homogeneous certificates set
+\[
+      E_X=\sum_{i=0}^q X^i/i!,\qquad E_Y=\sum_{i=0}^q Y^i/i!.
+\]
+For the separate nonhomogeneous certificate at 5 take \(E_X=1+X\), \(E_Y=1+Y\) instead. Each pair generates a finite \(p\)-group inside \(1+J\). For a positive word \(w\) in the two generators, let \(g(w)\) be its product and let \(a,b\) be its counts modulo \(p\), which are also its degree-one coefficients. Define
+\[
+          N(g)=1+g+\cdots+g^{p-1}=(g-1)^q.
+\]
+
+Each certificate lists a linear functional \(\lambda\) by its nonzero word coefficients. In the homogeneous files these all have bidegree \((q,q)\). The identity checked, for all context words \(u,v\), is
+\[
+     \lambda(u N(g(w))v)=
+     \begin{cases}
+        a^q b^q & u=v=\text{empty word},\\
+        0       & \text{otherwise}.
+     \end{cases}
+     \tag{1}
+\]
+
+**Why the finite check is exhaustive.** Each scalar entry on the left is a linear combination of counts of scattered subwords of the input \(w\), with at most \(q\) occurrences of each letter in the subword. To see this, expand \(g(w)^j\) as \(j\) consecutive copies of the product. Gather terms by the subset of *original positions* in \(w\) from which a nonconstant term was taken in at least one copy. Each such position contributes at least one occurrence of its own letter, so exceeding either cap kills the term. For fixed selected positions the coefficient only depends on their ordered letters. On the right the same claim follows by expanding the product of powers of the two counts and grouping by distinct positions used. On the capped input words, the matrix of subword counts is triangular by length with diagonal one. Thus equality on these words proves (1) on words of **every** length. The generators belong to a finite group, so positive words suffice for inverses as well. Finally \(|u|+|v|>q\) makes the left side zero since \(N(g)\in J^q\). For the other contexts the homogeneous verifier omits pairs that cannot occur as the prefix and suffix of any supported coefficient, where the left side is identically zero.
+
+**Passage to an actual group.** Define the two-sided ideal
+\[
+            I=\{s\in A:\lambda(u s v)=0\text{ for all }u,v\in A\}.
+\]
+This is proper by the nonzero certificate and lies in \(J\) since every element with nonzero augmentation is a unit. Choose a supported word of bidegree \((q,q)\) and rescale it to a vector \(Z\) with \(\lambda(Z)=1\). Such a word exists in each file. Then \(JZ=ZJ=0\) and \(Z\notin I\). By (1), in \(A/I\) one has \(N(g)=a^q b^q Z\), writing \(Z\) also for its class. It follows that \(g^p=1\) there.
+
+For the homogeneous certificates, \(I\) is multigraded since testing against fixed context words selects only one bidegree. It has zero degree-one part because both \(X\) and \(Y\) occur in a supported word. For the nonhomogeneous certificate, if a vector in \(I\) has a nonzero degree-one part, isolate one of its two coefficients by completing the corresponding letter to a supported top word with \(2q-1\) context letters. The other letter exceeds a cap and higher terms vanish, a contradiction. Thus \(a,b\) descend to the group \(H\) generated by the two units in \(A/I\).
+
+Use the additive group of \(A/I\) as a module for \(H\) by left multiplication. In the semidirect product, with \(t\) the augmentation of \(s\),
+\[
+                   (s,g)^p=(N(g)s,1)=(t a^q b^q Z,1).
+\]
+The three coordinates \(t,a,b\) give an epimorphism and the translation by \(Z\) is central of order \(p\). This realizes \(F_3\) of Section 5. Polarization yields \(M_{2p-1}\), and the monomial-matrix construction forces characteristic index at least \(p^{2p-1}\). The semidirect product itself has class at most \(2q+1\). Indeed, with \(J\) now denoting its image in \(A/I\), the subgroups with translation in \(J^{i-1}\) and linear part in \(1+J^i\) form a central filtration, using \(J^0=A/I\). So these examples are sharp for the class bound at \(c=2p-1\).
+
+**Computational record.** `explore.py` exhausts all elements of the two smallest cycle groups and all edge vectors for the 5-cycle. It also solves (1) in the \(1+X,1+Y\) model. The systems for 2 and 3 in that model are inconsistent. At 5 its 31,338 nonzero equations in 251 unknowns have rank 149, and the returned functional has support 77. `verify_norm5.py` independently inverts the subword matrix and checks 32,379 context and input identities, including vanishing ones.
+
+The program `norm_solve.c` solves in the exponential coordinates degree by degree. It propagates the spans of lower-degree norm entries by left and right multiplication by each letter before adding the next norm entries. The top bidegree carries the inhomogeneous targets. Ranks reported by the search are unnecessary for trusting the certificates. `verify_top.py` directly checks the listed coefficients, using exact integer arrays with modular reduction after each generator.
+
+| \(p\) | Top certificate support | Capped inputs | Contexts checked per input | Forced index |
+|---|---:|---:|---:|---:|
+| 5 | 32 | 251 | 83 | 1,953,125 |
+| 7 | 50 | 3,431 | 127 | 96,889,010,407 |
+
+**A different set of lower certificates in Round 2.** Use multilinear forms on \(2q\) vectors in \(\mathbb F_p^2\). Encode a noncrossing matching by balanced parentheses, each matched pair \(i<j\) contributing the factor \(\det(v_i,v_j)\). Take the product over the matching and then a linear combination of these products. Evaluating on the ordered standard basis vectors specified by a binary word gives its coefficient, necessarily zero unless both counts are \(q\). A common linear substitution \(A\) on all slots multiplies each tensor by \(\det(A)^q\), so the resulting tensors are invariant under \(\mathrm{GL}_2(\mathbb F_p)\). This is an extra symmetry one can impose on a search. I do not assume an arbitrary solution can be averaged to give such a tensor.
+
+The five matchings at 5 and sixteen at 7, with their coefficients, are in `verify_pairings.py`. I found them by linear elimination in the span of matchings of nesting depth at most two and three respectively. The verifier expands each matching into the \(2^q\) possible orientations, then calls the direct input checker of `verify_top.py`. This gives new supports of 40 and 344 words. The checks covered \(251\cdot107\) and \(3431\cdot575\) relevant input-context pairs, respectively. See `pairing_check.txt`. These examples give the same indices as the preceding certificates.
+
+For comparison, the examples of nontrivial Hughes index at least \(p^2\) for \(p=11,13,17,19\) reported by [Havas and Vaughan-Lee, pp. 1–4](https://staff.itee.uq.edu.au/havas/hughes/hpp.pdf#page=1) give \(B_p\ge p^{2p-1}\) at those primes by Section 5.1. I did not recreate their examples.
+
+## 8. A criterion giving the matching upper bound at 5
+
+Here is a sufficient condition on the associated Lie algebra of \(R(d,p)\). It uses mixed weights, including arguments already in the derived subgroup. I spell out the modification of the cube proof of [Sun and Hu, Lemma 3](https://hexagonmath.org/pdf/2612.05260v1#page=3), since the group to which we apply it need not have exponent \(p\).
+
+For this section use \([x,y]=x^{-1}y^{-1}xy\) and right conjugation \(x^y=y^{-1}xy\), as in that reference. Write \(uX_S\) for the left-normed bracket of \(u\) with the \(X_i\) for \(i\in S\) in increasing order. Set
+\[
+        K_m(X_1,\ldots,X_{m-1},u)=
+        \sum_{(S_1,\ldots,S_q)}uX_{S_1}\cdots X_{S_q},
+\]
+where the sum is over ordered partitions of \(\{1,\ldots,m-1\}\) into \(q=p-1\) nonempty blocks.
+
+**Criterion.** Suppose \(d\ge2\), \(N=N_d=1+(d-1)(p-1)\), and the associated lower central Lie algebra of \(R(d,p)\) is presented over \(\mathbb F_p\) on its \(d\) degree-one generators by values of \(K_m\) with \(p\le m<N\), or by a subset of these values. Then \((*)\) is inconsistent in rank \(d\).
+
+**Proof.** Assume a solution. Let \(E\) be the resulting central extension of \(R(d,p)\) by \(\langle z\rangle\) of order \(p\). Its power function is \(F_d\). First \(z\in\gamma_N(E)\). In the difference argument of Section 4 use \(N\) labels, one lift of the first basis vector and \(q\) copies of a lift of each other basis vector. Take the \(p\)th power of the ordered subproduct. All values are central. Its full difference at the full label set is \(z\) to the power \((q!)^{d-1}\), since the \(q\)th difference of \(t^q\) at zero is \(q!\). This is nonzero modulo \(p\), proving the claim.
+
+It follows that \(E\) is generated by the \(d\) lifts since the kernel is in its Frattini subgroup. Also \(E'\) has exponent dividing \(p\) since its vectors are zero, and \(E/E'\) has exponent dividing \(p\) since \(z\in E'\). Thus \(\operatorname{gr}E\) is a Lie algebra over \(\mathbb F_p\) generated by \(d\) elements.
+
+Fix \(p\le m<N\). Choose homogeneous arguments of positive weights \(r_i\), represented by \(g_i\in\gamma_{r_i}(E)\) for \(i\in\Omega=\{0,\ldots,m-1\}\), with \(g_0\) representing \(u\). Put \(r(S)=\sum_{i\in S} r_i\). In the group of functions on the subsets of \(\Omega\), take
+\[
+ P=\langle e_S(\gamma_{r(S)}(E)):\varnothing\ne S\subseteq\Omega\rangle,\qquad
+ L=\langle e_S(\gamma_{r(S)+1}(E)):\varnothing\ne S\subseteq\Omega\rangle .
+\]
+The commutator formula of Section 4 and \([\gamma_a,\gamma_b]\le\gamma_{a+b}\) give \(L\trianglelefteq P\). In \(P/L\), factors whose supports meet commute. Also
+\[
+                 e_\Omega(h)\in L\ \Longrightarrow\
+                 h\in\gamma_{r(\Omega)+1}(E).
+\]
+For this implication order the support sets by increasing size. Each defining subgroup of \(L\) normalizes the product of the subsequent ones, by the union formula and descending induction. Hence there is an ordered expression with one factor per set. Evaluation successively on the proper subsets forces every proper-set factor of an expression for \(e_\Omega(h)\) to be trivial.
+
+In \(P/L\), the factors with supports containing \(0\) generate an abelian normal subgroup \(M\). It has exponent dividing \(p\). Indeed a factor with \(r(S)\ge2\) is represented in \(E'\), and for \(r(S)=1\) the \(p\)th power belongs to \(\gamma_2(E)\). Let \(T_i\) be right conjugation on \(M\) by \(e_{\{i\}}(g_i)\), \(i>0\), and \(T=T_1\cdots T_{m-1}\), with products acting on the right. Write \(a\) for the corresponding ordered product of singleton functions and \(b=e_{\{0\}}(g_0)\). In additive notation for \(M\) the image of
+\[
+                  a^{-p}(ab)^p
+\]
+is \(b(1+T+\cdots+T^{p-1})=b(T-1)^q\).
+
+Apply the commuting differences that delete each label \(i>0\), which are linear on \(M\). On the right, expand \(T-1\) as the sum of nonempty increasing products of \(T_i-1\). Each \(T_i-1\) takes a factor \(e_S(h)\) to \(e_{S\cup\{i\}}([h,g_i])\) and gives zero if \(i\in S\). Keeping full support gives precisely the displayed ordered partitions for \(K_m\).
+
+On the left the original functions \(a^p,(ab)^p\) take central values in \(\langle z\rangle\). If some \(r_i>1\), the vector of \(g_i\) is zero. For \(i=0\) the two powers cancel, and for \(i>0\) deletion of that label changes neither power, so the full difference is trivial. If all weights are 1 the full difference has the form \(e_\Omega(z^\ell)\), since it is also trivial on subsets omitting 0. This belongs to \(L\) because \(z\in\gamma_N(E)\) and \(N\ge m+1\). In every case the full-support term is zero in \(P/L\). The preceding implication identifies its vanishing in the required lower central factor. This proves \(K_m=0\) on homogeneous arguments, and hence on all arguments.
+
+By the assumed presentation, \(\operatorname{gr}E\) is a quotient of \(\operatorname{gr}R(d,p)\). But \(|E|=p|R(d,p)|\), so the dimension of its associated Lie algebra is **one larger**, by multiplication of the lower central factor orders. This contradiction proves the criterion. \(\square\)
+
+**Alternative argument from Round 1.** For \(p=5,d=4\) one has \(N=13\). [Sun and Hu, Theorem 2, p. 2](https://hexagonmath.org/pdf/2612.05260v1#page=2) assert precisely the required presentation by \(K_5,K_9\). Assuming their theorem, \(M_{13}\) is impossible, and the degree progression stops at \(9\) by Section 7. This gives \(B_5=5^9\). I have not replayed their presentation computation. The authors explicitly distinguish Theorem 2 from the scope of their Lean calculation on [p. 14](https://hexagonmath.org/pdf/2612.05260v1#page=14). The separate proof in Section 10 below uses no dimension or presentation result from that paper.
+
+The independent argument of Section 10 now gives \(L_5=25\) and \(\Delta_5=4/125\) via Section 5.1. In particular it excludes a nontrivial Hughes subgroup of index \(125\) at this prime and gives the sharp maximum \(121/125\) for the proportion satisfying \(x^5=1\) in a finite group where this is not an identity.
+
+### 8.1. A necessary and sufficient finite calculation at the smallest possible class
+
+The homogeneous norm calculation in Section 7 has a converse when the nilpotency class is minimal. This gives a smaller finite test than \((*)\) for this restricted question. It does not use the externally computed presentation.
+
+Fix \(k\ge1\), put \(N=1+kq\), and use the algebra of Section 7 with **\(k\) letters** \(X_1,\ldots,X_k\), each capped at \(q\) copies. Use the exponential units. Look for a functional \(\lambda\) supported on words with exactly \(q\) copies of **each** letter, satisfying
+\[
+   \lambda\big(U\,N(g(w))\,V\big)=
+     \begin{cases}
+        \prod_{i=1}^k n_i(w)^q& U=V=\text{empty word},\\
+        0&\text{otherwise},
+     \end{cases}                                                   \tag{2}
+\]
+where \(n_i(w)\) counts the letters \(i\) in \(w\), \(U,V\) are context words, and \(N(g)=\sum_{j=0}^{p-1}g^j\) as before. The same scattered-subword proof makes this a finite system by capping the inputs too.
+
+**Claim.** This system is solvable if and only if \(F_{k+1}\) can be realized in class at most \(N\). Equivalently, in class at most \(N\) the optimal characteristic index can attain \(p^N\), or a nontrivial Hughes subgroup can have index \(p^k\).
+
+A solution gives a group by the identical quotient-algebra and affine construction of Section 7, with \(J^{kq+1}=0\). Each letter survives in degree one, since it occurs in a supported word. This proves sufficiency. The equivalences to the two index conditions follow from Sections 2–5 with the class bound retained throughout. For the converse from either index condition the extracted degree is at least \(N\) and at most the class, so it must be \(N\).
+
+For necessity, let \(E\) be a realizing group of class at most \(N\), with \(x^p=z^{F_{k+1}(\rho x)}\). Take just the subgroup generated by lifts of the standard basis. It contains \(z\) and maps onto the base. The difference argument at the start of Section 8 gives \(z\in\gamma_N(E)\), now with \(\gamma_{N+1}(E)=1\). Thus \(z\) represents a nonzero vector \(\bar z\) in degree \(N\). As in that section \(\operatorname{gr}E\) is over \(\mathbb F_p\), and \(K_m=0\) on homogeneous arguments for \(p\le m<N\). The argument proving these facts used only the power formula.
+
+Write \(u,X_1,\ldots,X_k\) also for the degree-one Lie elements given by the chosen lifts, with \(u\) in the first coordinate. If \(Y_1,\ldots,Y_{N-1}\) is any ordering of \(q\) copies of each \(X_i\), then
+\[
+                    K_N(Y_1,\ldots,Y_{N-1},u)=(q!)^k\bar z .
+\]
+Indeed, repeat the weighted calculation of Section 8 with all weights one and \(m=N\). The power of the product omitting \(u\) is trivial. With \(u\) retained, the power exponent is the product of the \(q\)th powers of the counts of retained labels of each type. Its full difference is \((q!)^k\) for every ordering. This time the full-support term survives in the last lower central factor.
+
+Choose a functional \(\ell\) on \(\operatorname{gr}_N E\) with \(\ell(\bar z)=1\). On a word \(W\) of multidegree \((q,\ldots,q)\) let \(\lambda(W)=\ell(uW)\), where juxtaposition on the Lie side means successive right brackets. Give all other words value zero. We check (2).
+
+For \(w=i_1\cdots i_b\), replace the \(j\)th exponential in \(g(w)\) by \(\exp(t_jX_{i_j})\) in the capped algebra. For a tuple of exponents \(\alpha_j\) contributing to the target multidegree after the contexts are appended, write \(r=\sum\alpha_j\). In particular all \(\alpha_j\le q\). The coefficient of \(t^\alpha\) in the norm, as a right-bracket operator on \(uU\), is
+\[
+            \frac{1}{\prod_j\alpha_j!}\,
+            K_{r+1}(\underbrace{X_{i_1},\ldots,X_{i_1}}_{\alpha_1},
+                     \ldots,\underbrace{X_{i_b},\ldots,X_{i_b}}_{\alpha_b},uU)
+\]
+for \(r\ge q\), and zero for \(r<q\). To verify it, expand the norm as \((g(w)-1)^q\). Each of its \(q\) factors selects a nonempty increasing list of input positions, with repetitions within positions from the exponential. For each position distribute its \(\alpha_j\) labelled copies among the \(q\) factors. The number of choices with fixed multiplicities is the product of the corresponding multinomial coefficients. Dividing by \(\prod\alpha_j!\) leaves exactly the exponential denominators. The resulting ordered nonempty blocks are the definition of \(K_{r+1}\). No truncation removes a term contributing to the specified final multidegree.
+
+If either context is nonempty then \(r+1<N\), and the coefficient vanishes before applying the final brackets from \(V\). If both are empty, \(r+1=N\), so applying \(\ell\) gives \((q!)^k/\prod\alpha_j!\). Set all \(t_j=1\) and sum over the multiplicities. For letter \(i\) the sum of the reciprocal factorial products with total \(q\) on its positions is \(n_i(w)^q/q!\) by the multinomial theorem. This gives precisely (2), proving necessity. \(\square\)
+
+In unrestricted class the analogous last calculation only captures the image of \(z\) in \(\gamma_N/\gamma_{N+1}\). It could be trivial there. Failure of (2) cannot on its own establish the unrestricted bound.
+
+### 8.2. Earlier restricted searches for degree 19 at 7
+
+In (2) with \(p=7,k=3\) the top component has \(18!/(6!)^3=17,153,136\) words. The input target is \(a^6b^6c^6\). I tested several smaller sets of allowed nonzero coefficients. Here a **separated** word is one in which every `x` precedes every `z`. A prefix or suffix length \(j\) requires the word to start with \(j\) copies of `x` and end with \(j\) copies of `z`. The other coefficients are fixed to zero. Each input word gives equations for *all* left and right contexts. For a fixed total context length the remaining middle substring is called the window.
+
+| Required prefix and suffix length | Separated | Columns | Input words | Outcome over \(\mathbb F_7\) |
+|---:|:---:|---:|---:|---|
+| 4 | no | 1,260 | 1 | Homogeneous rank 1,260 by window length 8 |
+| 3 | yes | 924 | 1 | Inconsistent, coefficient rank 901 |
+| 2 | yes | 3,003 | 6 | Consistent on this subset, rank 2,676 |
+| 2 | yes | 3,003 | 32 | Homogeneous rank 3,003 by window length 9 |
+| 0 | yes | 18,564 | 12 | Homogeneous rank 18,564 by window length 11 |
+| 3 | no | 18,480 | 12 | Consistent on this subset, rank 18,021 |
+| 3 | no | 18,480 | 32 | Homogeneous rank 18,480 by window length 10 |
+
+In each full homogeneous rank case only the zero functional survives, which violates the required value 1 for the input `xyz` with empty contexts. The input lists are the initial segments of `input_words` in `search19.py`. The small systems were also run with Python dictionary elimination. The larger runs used `fast19.py` and the single-threaded C kernel in `sparse7.c`. These are restricted search results. They do not rule out arbitrary support.
+
+Two near misses are saved.
+
+* `near_miss19.json` has 615 terms. It passes 19,626 relevant equations for the six permutations of `xyz`. On `xzyxz` with contexts `xxxx` and `yzzzzz` its value is 4, where (2) requires 0.
+* `near_miss19_large.json` has 3,841 terms. It passes 155,520 relevant equations on the first 12 inputs. On `yxzyyzx` with empty left context and right context `xyyyyyzzzz` it gives 2 instead of 0.
+
+`verify_near_miss.py` independently computes both failures using scalar arithmetic. Neither candidate is a certificate for a group.
+
+## 9. Round 2 — the first class of a power monomial
+
+Put \(q=p-1\). For \(m\ge p\), let \(c_p(m)\) be the smallest nilpotency class of a finite realization of \(M_m\), or \(\infty\) if none exists. Section 4 gives \(c_p(m)\ge m\). Say that \(K_m\) is **new** if it is nonzero in the free Lie algebra over \(\mathbb F_p\) on \(m\) letters modulo the ideal generated by all values of \(K_j\) for \(p\le j<m\). This is the usual notion of failure of a law to follow from the preceding laws. A zero expression there can be substituted in any Lie algebra satisfying the preceding laws.
+
+### 9.1. An exact equivalence, without assumptions on earlier degrees
+
+\[
+                         \boxed{\quad c_p(m)=m
+                          \quad\Longleftrightarrow\quad K_m\text{ is new}.\quad}
+\]
+
+In particular a *single* new \(K_m\) suffices for \(B_p\ge p^m\). This statement does not require every earlier eligible degree to be new. For the classical context see [Wall on the ascending sequence of Lie ideals](https://doi.org/10.1016/0021-8693(86)90230-9) and [Vaughan-Lee on Wall's dependence theorem](https://arxiv.org/abs/2002.00359).
+
+**From a group to a new law.** If \(M_m\) is realized in class \(m\), take the subgroup generated by basis lifts. Its central power generator \(z\) lies in \(\gamma_m\) by Section 4, and has nonzero image there modulo \(\gamma_{m+1}\). The proof of Section 8 applies with this monomial. The derived group has exponent dividing \(p\), the abelianization has exponent dividing \(p\), and all the lower \(K_j\) vanish on the associated Lie algebra, including mixed weights. With \(m\) distinct basis lifts the full difference of the powers at weight \(m\) is \(z\). Consequently \(K_m\) has a nonzero value.
+
+**From a new law to a group.** Use the Lie quotient in the definition of newness with letters \(u,X_1,\ldots,X_{m-1}\). In that quotient the value
+\[
+                      K_m(X_1,\ldots,X_{m-1},u)
+\]
+is unchanged under permutations of the first \(m-1\) entries. Indeed, swap adjacent entries \(A,B\) in the list. Terms where they lie in different blocks cancel in the difference, by matching the same labels. Terms in the same block differ by replacing the pair by \([A,B]\), by Jacobi. Contracting the pair is a bijection to the ordered partitions for \(K_{m-1}\), so the difference vanishes. When \(m=p\) no block can contain both.
+
+Take a linear functional \(\ell\) on the weight-\(m\) component giving this common value 1. In the associative word algebra on \(X_1,\ldots,X_{m-1}\) kill any word with a repeated letter. Put \(\lambda(W)=\ell(uW)\) on words using every letter and zero on shorter words. Here \(uW\) denotes successive right brackets, without imposing associative multiplication on the Lie quotient.
+
+Use units \(1+X_i\). For \(w\) an arbitrary positive input word, their product \(g(w)\) has
+\[
+          \lambda(U(g(w)-1)^qV)=
+        \begin{cases}
+           \prod_i n_i(w)&U,V\text{ empty},\\
+           0&\text{otherwise},
+        \end{cases}
+\]
+where \(n_i(w)\) counts input positions carrying letter \(i\). To see this, group the expansion by the set of selected original positions. No position or letter can be used twice in a surviving term. If there are \(b\) selected positions, the \(q\) nonempty factors put them into ordered nonempty blocks, reading each block in input order. For fixed positions that complete the contexts to the required multidegree, their contribution is \(\ell\) applied to \(K_{b+1}\) on the selected letters with initial element \(uU\), followed by the right brackets from \(V\). With positive context length this is zero, either because \(b<q\) or by a lower law. With empty contexts every selection of one occurrence of each letter contributes 1 by the permutation argument.
+
+Now use the annihilator ideal and affine group of Section 7. In the quotient the norm is \((\prod_i n_i)Z\) with \(Z\) annihilating the augmentation ideal, and the linear group has exponent dividing \(p\). Every letter survives independently in degree one since each occurs in a word on which \(\lambda\ne0\). The translation augmentation supplies the remaining variable. The resulting group realizes \(M_m\) in class at most \(m\), proving the equivalence. This construction works with \(m-1\) distinct letters even when their number is not a multiple of \(q\). Scalar homogeneity then proves directly that a new \(K_m\) requires \(m\equiv1\bmod q\). \(\square\)
+
+**Uniform consequence.** A positive answer at \(p\) implies that the \(K_m\) laws have a finite basis. More precisely, if \(B_p\le p^b\), every \(K_m\) with \(m>b\) follows from those with \(p\le j\le b\), by induction on \(m\). Infinitely many new laws at one fixed prime would disprove the original statement. A first dependent law alone does not prove a bound.
+
+### 9.2. What any realization in higher class must look like
+
+Fix any vector \(\beta=(\beta_1,\ldots,\beta_r)\) of positive integers at most \(q\) with \(\sum\beta_i=m\ge p\). In particular \(r\ge2\). Write \(P_\beta(v)=\prod_i v_i^{\beta_i}\). Identifying variables and polarizing as in Section 3 show that its minimum class is exactly \(c_p(m)\). Both operations preserve an upper bound on class.
+
+Here is a way to arrange the required scaling endomorphisms without appealing to any Burnside theorem. Given a realization, let \(g_i\) be basis lifts and \(z\) its central power generator. Each \(g_i\) has order \(p\) because \(P_\beta\) vanishes on each axis. In a direct power indexed by \(a\in\mathbb F_p^r\) let \(E\) be generated by the functions
+\[
+       h_i(a)=g_i^{a_i},\qquad Z(a)=z^{P_\beta(a)} .
+\]
+In fact the \(h_i\) alone generate \(E\), since \((h_1\cdots h_r)^p=Z\). Evaluation at the all-ones index followed by the original coordinate map gives the new epimorphism. A word of vector \(v\) has vector \((a_i v_i)_i\) at index \(a\), so its power is \(Z^{P_\beta(v)}\). Precomposing functions by multiplication of the \(j\)-th index coordinate by \(t\in\mathbb F_p\) gives an endomorphism \(S_{j,t}\) of \(E\), fixing the other generators and sending
+\[
+                h_j\longmapsto h_j^t,\qquad Z\longmapsto Z^{t^{\beta_j}}.
+\]
+This includes \(t=0\). No endomorphisms of the original realizing group were assumed.
+
+Let \(n\) be the largest integer such that \(Z\in\gamma_n(E)\). The full difference using \(\beta_i\) labelled copies of each \(h_i\) gives \(Z^{\prod\beta_i!}\), so \(n\ge m\). The quotient by \(\gamma_{n+1}\) still realizes \(P_\beta\), since \(Z\) survives and the coordinate map kills that subgroup. Starting with a realization of least class therefore gives \(n=c_p(m)\).
+
+As in Section 8, \(\operatorname{gr}E\) is a Lie algebra over \(\mathbb F_p\) generated by the images of the \(h_i\). The image \(\bar Z\ne0\) in weight \(n\) is a joint eigenvector for the \(S_{j,t}\), with eigenvalues \(t^{\beta_j}\). A Lie word of multidegree \(\alpha\) has eigenvalues \(t^{\alpha_j}\). In any spanning expression for \(\bar Z\), some nonzero summand must have all the prescribed eigenvalues. Indeed if a term has a wrong eigenvalue \(b\) for an operator \(S\), apply \(S-b\,\mathrm{id}\) to kill that term while scaling \(\bar Z\) nontrivially, and iterate. The Lean theorem `matching_character` in `weight_gap.lean` proves this for arbitrary linear operators and finite sums.
+
+Zero scalings exclude \(\alpha_j=0\). Nonzero scalings give congruence modulo \(q\). Thus a necessary multidegree is
+\[
+               \alpha=\beta+q\,b,\qquad b\in\mathbb N^r,\qquad
+               n=m+q\sum b_i .                                      \tag{3}
+\]
+This is a use of the functional grading discussed by [Vaughan-Lee, pp. 391–393](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/321A4927A0155934C4961A96DF380485/S1446788700032407a.pdf/lie-rings-of-groups-of-prime-exponent.pdf#page=6). The Lean theorems `positive_character` and `depth_progression` prove (3) from the linear operator and spanning hypotheses, for an arbitrary prime and positive \(\beta_i\le q\). It permits a different distribution of the same \(m\) among the generators for each test. For example, if a spanning calculation gives an occurrence cap \(a\) for each generator and \(\min\beta_i+q>a\), then only \(n=m\) is possible. All the spanning relations used must hold in the group under test.
+
+**A stronger necessary condition in the higher-class case.** Let \(W(r,p)\) be the relatively free Lie algebra on \(r\) letters subject to all \(K_j=0\), and put
+\[
+            D(r,p)=\ker\big(W(r,p)\longrightarrow\operatorname{gr}R(r,p)\big).
+\]
+Suppose \(m<c_p(m)=n<\infty\). Then for **every** such \(\beta\), the weight-\(n\) part of \(D(r,p)\) has a nonzero element in the sum of the multidegrees (3). In particular
+\[
+        \dim D(r,p)_n\ \ge\
+        [X^m](1+X+\cdots+X^{p-1})^r .                               \tag{4}
+\]
+Here we also allow zeros in \(\beta\) for the count in (4), requiring \(\alpha_i=0\) on its zero coordinates.
+
+To prove this, use the cover \(T\) with central subgroup \(W=T^p\) of Section 5.2 in rank \(r\). A realization on the nonzero coordinates gives a surjection \(W\to\mathbb F_p\) taking each \(y^p\) to \(P_\beta(\bar y)\), by sending the extra generators to 1. This homomorphism is uniquely determined since the powers generate \(W\). Divide \(T\) by its kernel in \(W\), obtaining a central extension \(E_\beta\) of \(R(r,p)\) by \(\langle Z\rangle\) with this power formula. The diagonal substitutions descend because the prescription on powers is homogeneous in each variable. They act on \(Z\) as before, with \(t^0=1\). The depth of \(Z\) is \(n\). It is at least \(n\) by the quotient argument above, and at most \(n\) because \(E_\beta\) maps to the subgroup of basis lifts of a minimum-class realization, with \(Z\) surviving.
+
+In this case **all** \(K_j\) vanish on \(\operatorname{gr}E_\beta\). In the weighted cube argument of Section 8, mixed higher weights still give zero, and for \(j\le m\) the powers disappear modulo \(\gamma_{j+1}\) by depth. For \(j>m\) with unit weights, taking the full difference of a polynomial of total degree \(m\) in the retained-label indicators gives zero, as each term misses some label. We have surjections
+\[
+                    W(r,p)\longrightarrow\operatorname{gr}E_\beta
+                      \longrightarrow\operatorname{gr}R(r,p).
+\]
+Lift \(\bar Z\) through the first map. This lift belongs to \(D(r,p)_n\). Project it to the indicated functional multidegree by the commuting diagonal substitutions. Explicitly, in coordinate \(i\) use \(S_{i,0}\) if \(\beta_i=0\), and otherwise use
+\[
+               (1-S_{i,0})\,q^{-1}
+                  \sum_{t\ne0}t^{-\beta_i}S_{i,t}.
+\]
+These operators preserve the kernel and fix the image \(\bar Z\) after projection. Distinct \(\beta\)'s have disjoint multidegree sets in the multigraded algebra \(W(r,p)\), which proves (4).
+
+Thus if the \(K_j\) have a finite basis and the canonical Lie maps above are isomorphisms in all ranks at this prime, then the answer at the prime is positive. The second property is [Vaughan-Lee's conjecture, p. 388](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/321A4927A0155934C4961A96DF380485/S1446788700032407a.pdf/lie-rings-of-groups-of-prime-exponent.pdf#page=3). Neither property is assumed in the proof below. For an earlier conditional implication from finite multilinear presentations to bounded Hughes index, see [Khukhro, 1994, pp. 221–223](https://www.mathnet.ru/eng/smj803).
+
+### 9.3. Removing inherited relations from the higher-class obstruction
+
+In (4) one can count just a quotient of \(D(r,p)_n\). This matters when the defect already has many relations in smaller weights. Let \(\mathcal F_s\) denote the free Lie algebra over \(\mathbb F_p\) on \(s\) generators, and \(J_{s,t}\) the kernel in weight \(t\) of its map to \(\operatorname{gr}R(s,p)\). Suppose again that \(m<c_p(m)=n<\infty\). In \(D(r,p)_n\) factor out the span \(U\) of the images of the following expressions from the free Lie algebra. In the last two operations the source rank \(s\) is arbitrary.
+
+1. Brackets of lower-weight relations in \(J_{r,t}\) with Lie polynomials, of total weight \(n\).
+2. For \(f\in J_{s,t}\), \(t<n\), take the coefficient of \(T\) in
+   \[
+                      f(A_1+T B_1,\ldots,A_s+T B_s),
+   \]
+   where the \(A_i\) are linear forms in the \(r\) generators and the \(B_i\) are homogeneous Lie polynomials of weight \(n-t+1\). Here \(T\) is a formal central indeterminate.
+3. Linear substitutions into \(f\in J_{s,n}\) if setting any one of some fixed set of more than \(m\) distinct generators to zero kills \(f\). This includes all substitutions into multilinear relations on \(n\) letters.
+
+Then
+\[
+          \boxed{\displaystyle\dim(D(r,p)_n/U)\ \ge\
+                    [X^m](1+X+\cdots+X^{p-1})^r .}                    \tag{4a}
+\]
+
+**Proof.** For each \(\beta\) used in (4), the map from \(D(r,p)_n\) to \(\operatorname{gr}_n E_\beta\) has image the line spanned by \(\bar Z\). In every weight \(t<n\) the map \(\operatorname{gr}_t E_\beta\to\operatorname{gr}_t R(r,p)\) is an isomorphism, since its group kernel lies in \(\gamma_n\). This handles operation 1.
+
+For the other operations, a relation \(f\in J_{s,t}\) can be represented by an actual relator \(w\in\gamma_t(F_s)\) of \(R(s,p)\), with \(F_s\) the free **group**. Indeed, represent its brackets by group commutators with integer coefficients lifting the field coefficients. The resulting word maps into \(\gamma_{t+1}R(s,p)\), so multiply by a correcting word in \(\gamma_{t+1}(F_s)\). This change leaves its initial Lie expression unchanged.
+
+On substituting arbitrary \(g_1,\ldots,g_s\in E_\beta\), the value of \(w\) depends only on their abelianized vectors \(v_i\). More precisely it is a power of \(Z\) whose exponent is a polynomial of total degree at most \(m\) in their entries. In the cover of Section 5.2 in rank \(s\), the image of \(w\) lies in the central power subgroup, so it is a fixed product of powers \(y_j^p\) with scalar coefficients. Every substitution into \(E_\beta\) factors through this cover. The exponent in question is therefore a linear combination of \(P_\beta(\sum_i a_{ji}v_i)\) for fixed coefficients \(a_{ji}\).
+
+For operation 2 lift \(A_i\) to \(g_i\) and \(B_i\) to \(b_i\in\gamma_e(E_\beta)\), where \(e=n-t+1\ge2\). The values of \(w\) at \(g_i\) and at \(g_i b_i\) agree by the preceding paragraph. The change in weight \(t+e-1\) is exactly the displayed coefficient of \(T\). To check the filtration statement, for a single letter the change has weight \(e\). In a bracket of weights \(a,b\), changing one entry starting \(e-1\) weights deeper gives its bracket with the unchanged other entry modulo \(\gamma_{a+b+e}\). The term changing both entries has weight at least \(a+b+2(e-1)\ge a+b+e\). Conjugations of the change also disappear there. This proves the rule inductively, with changes adding for products and negating for inverses. Words from \(\gamma_{t+1}\) have changes in \(\gamma_{t+e}\), since that subgroup is generated by commutators of length at least \(t+1\). Hence the correction cannot affect the calculation. The same argument in \(R(r,p)\) shows the coefficient belongs to \(J_{r,n}\).
+
+For operation 3 take the alternating sum over retaining or deleting the indicated generators in the substitution into \(w\), with deletion meaning substitution of the group identity. The values are central, and the alternating sum of their exponents is zero because each monomial of degree at most \(m\) misses at least one indicated generator. In weight \(n\) all terms with a deletion are already zero by the hypothesis on \(f\). The remaining term is the stipulated linear substitution into \(f\), proving its vanishing in \(\operatorname{gr}_n E_\beta\). Membership in \(J_{r,n}\) also follows by substituting into the relator in \(R(r,p)\).
+
+All three kinds of relations thus vanish under every one of the maps to the lines \(\langle\bar Z\rangle\). Together those maps are surjective onto the direct sum of the lines. Indeed the projection for \(\beta\) in Section 9.2 fixes its chosen image and kills every other character. This proves (4a). \(\square\)
+
+In particular, if the \(K_j\) have a finite basis at a prime, it would suffice to show that in every sufficiently high weight and every rank, all additional relations in \(D\) are generated by operations 1 and 2 and by linear substitutions into multilinear relations of that weight. This is weaker than requiring all the kernels \(D\) to be zero. I do not know this generation statement in general.
+
+### 9.4. A prescribed linear group quotient in the smallest rank
+
+Suppose in addition that \(m=1+kq\), \(r=k+1\) and \(c_p(m-q)<n\), with \(c_p(1)=1\). This last inequality holds, for example, at the first failure of equality between degree and minimum class among realizable eligible degrees. Let \(V=\mathbb F_p^r\). Then \(D(r,p)_n/U\) has a \(\mathrm{GL}(V)\)-equivariant **quotient**
+\[
+                            \operatorname{Sym}^{p-2}(V^*).           \tag{4b}
+\]
+We may further discard the images under all singular linear substitutions on \(V\) before taking this quotient.
+
+Here are details of the action, including the role of the smaller class. For \(f\in J_{r,n}\) take a relator \(w\) as in Section 9.3. Write its image in the cover as \(\prod_j(y_j^p)^{c_j}\), with \(v_j\in V\) the vectors of \(y_j\). Consider the functional
+\[
+                             P\longmapsto \sum_j c_j P(v_j)
+\]
+on scalar-homogeneous polynomial functions of reduced degree at most \(m\) on \(V\). On monomials of degree \(m\) these are precisely the coordinates of the maps to the lines in Section 9.3, with \(\bar Z\) identified with 1. On all lower monomials the functional is zero. Indeed their degrees are at most \(m-q\), so each has a realization of class strictly less than \(n\) by identification of variables. Evaluating \(w\in\gamma_n\) in this realization gives the identity, proving the assertion using the same expression in the cover. This argument makes the functional independent of the choices, and it factors through \(D(r,p)_n/U\) by Section 9.3.
+
+Write \(C=\mathbb F_p[X_1,\ldots,X_r]/(X_1^p,\ldots,X_r^p)\) with \(X_i\) coordinate functions. The highest degree of the polynomial functions just used, modulo smaller degrees, is the homogeneous piece \(C_m\). In fact reduction of a function uses \(X_i^p=X_i\), so a term reaching exponent \(p\) drops in degree. Under a linear substitution \(A\) on the Lie generators, the functional for \(Af\) is the functional for \(f\) applied to \(P\circ A\). This follows by lifting \(A\) to a substitution of the free group and applying it to \(w\). The defining subspace \(U\) is stable under these substitutions. Consequently (4a) and its proof give a surjection onto \(C_m^*\) with this action. A singular \(A\) acts by zero there, since it factors through \(r-1\) variables and \((r-1)q<m\).
+
+Multiplication followed by taking the coefficient of \(\prod X_i^q\) pairs \(C_m\) perfectly with \(C_{rq-m}\), by complementary monomials. The top coefficient in degree \(rq\) is invariant under invertible substitutions. Permutations fix the top monomial, nonzero diagonal scalings have \(q\)-th power 1, and a transvection gives only the original term after truncation. These generate the general linear group. Thus the action on the paired polynomial of degree \(rq-m=p-2\) is by precomposition with \(A^{-1}\) for invertible \(A\). No truncation is needed in that degree. This proves (4b).
+
+This quotient is simple. The diagonal group separates all monomials of degree \(p-2\), so a nonzero invariant subspace contains a monomial by character projection. Applying substitutions \(X_j\mapsto X_j+X_1\) for \(j>1\) and projecting again gives \(X_1^{p-2}\). Its orbit spans, since each multinomial coefficient at this degree is a unit and the coefficient functions on the possible linear forms are independent by interpolation. For \(p=7,r=4\), `check_gap7.py` checked the complementary pairing on 120 invertible substitutions including all the specified generator types, four coordinate deletions, the rank 56 of the span of fifth powers, and all weight-25 possibilities for \((5,5,5,4)\). See `gap7_check.txt`. The calculation verifies the proposed quotient's representation and the arithmetic. It does not show that the defect has such a quotient.
+
+## 10. Round 2 — closing the unrestricted case at 5
+
+**Theorem.** For finite \(5\)-groups the optimal characteristic index is \(5^9\). The largest nontrivial Hughes index is 25 and the smallest positive fraction of bad elements is \(4/125\).
+
+**Proof.** By Sections 3–7 the outstanding step is to exclude \(M_{13}\) in *any* class. If it exists, identify variables to obtain \(P_\beta\) for the balanced vector
+\[
+                              \beta=(4,3,3,3).
+\]
+Use \(E,h_i,Z,n\) of Section 9.2. Since \(n\ge13\), the associated Lie algebra satisfies \(K_5=K_9=0\) by the mixed-weight argument of Section 8. The two finite assertions checked below hold in every Lie algebra over \(\mathbb F_5\) with these two laws, on any four chosen elements \(a,b,c,d\).
+
+1. Every Lie word with at least seven copies of one of these letters is zero.
+2. Taking the initial element \(u=a\), one has
+   \[
+          K_{13}(a,a,a,b,b,b,c,c,c,d,d,d,a)=0 .
+   \]
+
+By (3) and the first assertion the only possible weight of \(\bar Z\) is 13. For a coordinate of exponent 3 the next positive possibility is 7, and for 4 it is 8. The Lean theorem `depth_five` checks this implication from the eigenvalue equations and the occurrence cap, including the zero scalings.
+
+Apply the weight-13 computation of Section 8 to the images \(a,b,c,d\) of \(h_1,h_2,h_3,h_4\) in the indicated order. Use one distinguished \(a\) and the twelve other labels displayed above. The full difference of the powers is
+\[
+                4!(3!)^3\,\bar Z=4\,\bar Z\ne0\qquad\text{over }\mathbb F_5.
+\]
+Indeed the retained counts occur in the product of one fourth and three third powers, and full support uses every labelled copy once. Terms omitting the distinguished label drop out. This contradicts the second assertion. It follows that \(M_{13}\) cannot occur, so \(B_5\le5^9\). Section 7 attains \(5^9\) and Section 5.1 gives the other two equalities. \(\square\)
+
+By Section 9.1 this also proves that **all** \(K_m\) identities at 5 are consequences of \(K_5,K_9\) over \(\mathbb F_5\). Indeed for \(m\ge13\) a new identity would realize \(M_m\), hence \(M_{13}\) by homogeneity and identification. For \(5\le m<13\) only 5 and 9 can be new, and both are new by Sections 6, 7 and 9.1. This consequence for the family of laws makes no assertion about nonmultilinear relations in an arbitrary restricted Burnside group.
+
+### 10.1. Reproducible certificate for both finite assertions
+
+The calculation takes place in the free Lie algebra on four letters modulo **all values** of \(K_5,K_9\). Only upper bounds on spans are needed. I use the differentiation idea of [Sun and Hu, Sections 2 and 3](https://hexagonmath.org/pdf/2612.05260v1#page=4), with a different set of rows. Here the only seeds are alternation in weight 2 and ordered letter evaluations in weights 5 and 9. I differentiate from the beginning and do not insert lists of Jacobi triples or a target dimension table. This suffices despite retaining an extra column in weight 8 compared with their calculation. The argument below justifies the rows directly.
+
+For each multidegree \(w\), the raw columns consist of \([b,x]\) with \(x\) one of the four letters and \(b\) in the previously retained list of weight \(w-e_x\). These span by Jacobi, which expands all brackets into left-normed ones. A rule matrix \(R_w\) gives expressions for all columns in the retained list, with the corresponding identity rows. It need not certify independence.
+
+* In weight 2 use \([x,x]=0\) and \([x,y]+[y,x]=0\).
+* In weights 5 and 9 use \(K_j\) with an initial letter \(u\) and the other \(j-1\) letters sorted. The generator `lie5.py` uses the exponential expansion of Section 8.1. The separate verifier `audit5.py` chooses subsets of the remaining labelled list four times, with every block nonempty. It groups identical resulting blocks by their exact multiplicities. Each append uses established shorter rules until the last letter, which gives a raw column. For the final test it does the same in weight 13. It never inserts the tested \(K_{13}\) as a relation.
+* For each assignment \(D(x_i)=[x_y,x_z]\), \(y<z\), and \(D(x_j)=0\) for \(j\ne i\), use the derivation rule. This is valid in the stated Lie quotient. Differentiating a value of either defining multilinear law is a sum of values with one argument differentiated, so the ideal is stable. The derivation is used in this free quotient, without assuming it descends to an arbitrary group or its associated Lie algebra.
+* For each raw column in the preceding weight evaluate
+  \[
+      D[b,x]=[Db,x]+\mathbf 1_{x=x_i}
+                       \big([[b,x_y],x_z]-[[b,x_z],x_y]\big).
+  \]
+  Let \(A\) be this array of rows in the new raw columns, \(J\) the retained indices of the preceding space and \(R\) its rule matrix. For a preceding column \(h\), the row \(A_h-R_hA_J\) is a valid relation by differentiation of the preceding rule. The new reduced derivative of the retained list is \(A_J R_w\). The base derivative on a generator is its assigned bracket. Each formula is homogeneous in the shifted multidegree.
+
+The compressed file `lie5_hints.json.gz` gives only the selected raw row sources and pivot positions. The verifier rebuilds every smaller list and matrix from scratch. Each record is a multidegree with rows `[pivot,op,source]`. Operation 0 is alternation, 1–4 specify the initial letter for a seed law, and 5–28 specify a derivation in lexicographic \((i,y,z)\) order, with the source column in the preceding multidegree. Indices into matrices start at zero. The verifier enumerates *all* multidegrees in each weight, including absent records for which it takes no relations.
+
+For the matrix \(H\) of chosen valid rows, pivot columns \(P\) and remaining columns \(J\), the verifier solves \(H_P R_P=-H_J\) by recursive block elimination and sets \(R_J=I\). Every pivot must be nonzero, even for blocks with no right-hand columns, and \(HR=0\) is checked. These conditions prove each claimed rule by invertibility. At top degree the verifier multiplies the test row by the checked rules and requires the entire result to be zero.
+
+| Weight | Raw columns | Retained | Largest count of any letter retained |
+|---:|---:|---:|---:|
+| 1 | 4 | 4 | 1 |
+| 2 | 16 | 6 | 1 |
+| 3 | 24 | 20 | 2 |
+| 4 | 80 | 60 | 3 |
+| 5 | 240 | 152 | 3 |
+| 6 | 608 | 460 | 4 |
+| 7 | 1,840 | 1,220 | 5 |
+| 8 | 4,880 | 3,101 | 5 |
+| 9 | 12,404 | 7,176 | 6 |
+| 10 | 28,704 | 12,732 | 6 |
+| 11 | 50,928 | 16,628 | 6 |
+| 12 | 66,512 | 15,686 | 6 |
+| 13 | 62,744 | 10,952 | 6 |
+| 14 | 43,808 | 8,004 | 6 |
+| 15 | 32,016 | 4,660 | 6 |
+| 16 | 18,640 | 2,660 | 6 |
+| 17 | 10,640 | 1,284 | 6 |
+| 18 | 5,136 | 408 | 6 |
+| 19 | 1,632 | 148 | 6 |
+| 20 | 592 | 20 | 6 |
+| 21 | 80 | 0 | — |
+
+Zero in weight 21 propagates to every higher weight by left-normed spanning. In the single multidegree \((4,3,3,3)\), the \(K_{13}\) row has 1,360 nonzero entries among 1,707 columns and reduces to **zero in all 354 retained coordinates**. Across all weights the replay used 10 alternation rows, 84 \(K_5\) rows, 298 \(K_9\) rows and 255,755 differentiated rows.
+
+The generating calculation uses integer arithmetic in `f5rows.c`. Its largest width is 2,144 and the program enforces width at most 4,095, so the unsigned 16-bit accumulators fit \(4+4095\cdot16=65524\). The independent Python verifier uses residues 0 through 4 and exact integer dot products. In its default mode each product and partial sum is an exactly representable integer below \(2^{16}\) in binary64, then converted to unsigned 16-bit before reduction. There are no numerical rank or tolerance tests. The `--integer` option uses unsigned 16-bit matrix products directly. Both runs passed with identical pivot counts and conclusions. See `lie5_check.txt`, `audit5_check.txt`, `audit5_integer.txt` and `weight_gap_check.txt`.
+
+## 11. Round 2 — a single associative vector and the search at 7
+
+### 11.1. Reducing the minimum-class question to a right ideal
+
+For \(k\ge1\) put \(h=kq\). Work first in the free unital associative algebra \(A=\mathbb F_p\langle X_1,\ldots,X_k\rangle\), and let \(L\) be its Lie subalgebra generated by these letters. Define
+\[
+ Q_b(Y_1,\ldots,Y_b)=
+ \sum_{(S_1,\ldots,S_q)}Y_{S_1}\cdots Y_{S_q}
+\]
+by the same ordered nonempty partitions as for \(K_{b+1}\), with ordinary products within blocks in increasing order. It is zero for \(b<q\). Let \(I_{<h}\) be the **right** ideal generated by all \(Q_b(L_1,\ldots,L_b)\) with \(q\le b<h\), \(L_i\in L\). It is multigraded by multilinearity. It is also a left ideal. Indeed the commutator of a letter with a generator is a sum of the same type with one input replaced by its commutator with the letter, so left multiplication by that letter preserves the right ideal.
+
+**Single-vector test.** The following are equivalent.
+
+1. \(c_p(1+h)=1+h\).
+2. The norm system (2) is soluble.
+3. The following vector is nonzero in \(A/I_{<h}\).
+   \[
+      Q_h(\underbrace{X_1,\ldots,X_1}_{q},\ldots,
+                    \underbrace{X_k,\ldots,X_k}_{q}).                    \tag{5}
+   \]
+
+The first equivalence is Section 8.1. To see the second, extend \(Q\) linearly from ordinary words, using \(Q_n\) on words of length \(n\). There is a useful identity
+\[
+                Q(L_1\cdots L_b)=Q_b(L_1,\ldots,L_b) \quad (L_i\in L).
+\]
+Map \(A\) into \(A^{\otimes q}\) by the algebra homomorphism sending each letter to the sum of its copies in the individual slots, with units elsewhere. Each Lie element has the same property because different slots commute. Project each slot onto its augmentation ideal and then concatenate. On words this gives precisely \(Q\), and applying the same procedure to the product of Lie elements proves the identity.
+
+Let \(\lambda\) solve (2). For a word \(Y_1\cdots Y_n\) in the letters use \(\prod_{j=1}^n\exp(t_jY_j)\) in (2) in the capped algebra. This is allowed for all \(t_j\in\mathbb F_p\), since \(\exp(t_jY_j)\) is the corresponding generator power. On the target component each parameter has degree at most \(q\), so interpolation recovers the coefficient of \(t_1\cdots t_n\). On the left it is \(\lambda(UQ_n(Y_1,\ldots,Y_n)V)\). It is zero for nonempty total context and is \((q!)^k\) for empty contexts and a word of multidegree \((q,\ldots,q)\).
+
+Thus \(\lambda\) kills \(I_{<h}\) in the target multidegree. In fact take homogeneous Lie inputs with a right context bringing their total to this multidegree. With positive context length apply the preceding zero statement to the expansion of their product. With no context and \(b<h\) at least one input has length greater than one, so the sum of its associative coefficients is zero, by commutativity after sending every letter to 1. The value on each expanded word is the same \((q!)^k\), hence the sum is zero. This proves necessity of (5).
+
+Conversely the class of (5) is independent of the order of its entries. As in Section 9.1, the difference on an adjacent interchange is a \(Q_{h-1}\) with a bracket input. Choose a linear functional on this multidegree modulo \(I_{<h}\) taking (5) to \((q!)^k\), and extend by zero on other multidegrees. The expansion with repeated labels in Section 8.1 applies verbatim with associative products. Below length \(h\) all coefficients in positive contexts vanish by the two-sided ideal property. At length \(h\) summing the coefficients yields the required product of counts to the \(q\)-th power. This proves (2). In computing (5) one can discard multidegrees with a coordinate above \(q\) throughout, since multiplication and bracket expansion cannot decrease a coordinate. \(\square\)
+
+**Only \(b=q,2q,\ldots,(k-1)q\) are needed.** Here is a proof that also explains the use of sorted tuples in the computation. In a free associative algebra on \(b\) distinct letters, suppose \(Q_b\) on those letters survives modulo \(I_{<b}\). Its class is symmetric in its entries by the adjacent interchange argument. Choose a functional taking this class to 1, supported in multidegree \((1,\ldots,1)\). Exactly as in the distinct-letter proof in Section 9.1, in the algebra with repeat letters killed, the norm of a product of \(1+X_i\) pairs with it to give the product of the counts, with all positive contexts giving zero. The same affine construction realizes \(M_{1+b}\). This forces \(q\mid b\) by scalar homogeneity. Consequently if \(q\nmid b\), the universal expression \(Q_b\) belongs to the earlier ideal. Substitution of Lie elements for these letters preserves the earlier ideal in every rank. Induction on \(b\) removes all the ineligible lengths. At each remaining length, symmetry modulo earlier generators permits a single order of each tuple of Lie basis elements.
+
+At \(p=7,k=3\) this leaves exactly the **six- and twelve-input** generators, and the one eighteen-input target (5). The six-input generators are ordinary symmetrizers. The twelve-input generators must also be taken into account for the equivalence. Dropping the latter gives necessary conditions on \(\lambda\) that suffice for the exclusions below.
+
+### 11.2. Checks of the single-vector test
+
+`wall_span.py` implements this calculation over small prime fields. In each multidegree append a letter to the previously retained words, which already propagates all right multiples of previous relations. Insert the sorted evaluations at the eligible numbers of inputs, then eliminate over the prime field. To evaluate \(Q_b\), choose the last nonempty block by subsets, group equal choices with their multiplicities, and recurse on the complement with one fewer block. Compute the right action of a bracket by the difference of the actions of its two ordered products. Keep the final append in raw columns. No reduction uses information from a higher degree.
+
+The script constructs homogeneous Lie bases by bracketing Lyndon words. It checks independence by expanding every chosen bracket and testing its leading word and coefficient. For completeness it multiplies the truncated Hilbert series by \((1-t^j)^{-1}\) for each of the chosen words of length \(j\). In each degree \(d\) the coefficient equals \(k^d\), as required by the Poincaré–Birkhoff–Witt theorem since the enveloping algebra of the free Lie algebra is the tensor algebra. Together with independence this proves spanning inductively in \(d\). The matrix products use unsigned 16-bit accumulation with at most \(1600\cdot6^2=57600\) before reduction.
+
+The independent run in `wall_span_check.txt` gave the following results. Raw columns are counted after the shorter rules have already propagated. The last column counts nonzero entries of (5) before and after the final reduction.
+
+| \(p\) | \(k\) | Top words | Raw columns | Retained | Target entries |
+|---:|---:|---:|---:|---:|---:|
+| 3 | 2 | 6 | 0 | 0 | \(0\to0\) |
+| 5 | 2 | 70 | 22 | 14 | \(19\to6\) |
+| 7 | 2 | 924 | 612 | 553 | \(537\to471\) |
+| 5 | 3 | 34,650 | 468 | 98 | \(217\to0\) |
+
+The final row independently excludes a class-13 realization at 5. To exclude **all** classes one still needs the depth argument of Section 10.
+
+### 11.3. Exclusions in the seventeen-million-word system at 7
+
+Here a fixed block means that **every** word on which \(\lambda\) is nonzero has the specified letters at the same specified positions. Other positions are unrestricted except for the total multidegree \((6,6,6)\). The calculation in `prefix7.py` uses only the six-input rows of Section 11.1.
+
+For a shorter window, take all multidegrees with at most six occurrences of each letter. At degree \(n\) append each possible letter to the retained words of degree \(n-1\), as above. Impose the six-factor symmetrizers of Lie words of total length \(n\). The code uses chosen Lyndon bracketings, and sums just the distinct orderings of each multiset of six factors. This differs from the full sum by an invertible product of factorials of multiplicities. At a prescribed position set all columns ending in a wrong letter to zero. These are valid additional relations for this support restriction. A prefix with a wrong letter remains disallowed on all right extensions. All earlier reductions are therefore valid inside the computation of a new row, including those made while multiplying by a Lie element on the right. No left multiplication of a relation involving a prescribed position is needed.
+
+If there are no retained words at some length, the restriction is impossible in any window that long with the indicated relative positions. To justify using the window inside a larger word, fix the two exterior contexts arbitrarily. The induced functional vanishes on wrong letters in the window and on all the symmetrizer rows and their right multiples by Section 11.1. Vanishing for every pair of exterior contexts forces \(\lambda=0\), contradicting its required value on (5). Reversal is allowed since reversal of an associative Lie monomial is a Lie monomial up to sign, reversal preserves the symmetrizer span, and left and right contexts exchange roles.
+
+The table gives the first length at which the whole retained list was empty. An offset is the number of unrestricted positions before the prescribed block in the tested window. Relabelling covers all possibilities.
+
+| Offset | `xxx` | `xxy` | `xyx` | `xyy` | `xyz` | `xx` | `xy` |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 13 | 14 | 13 | 14 | 13 | — | — |
+| 4 | 11 | 12 | 12 | 12 | 12 | — | — |
+| 2 | — | — | — | — | — | 14 | 14 |
+| 5 | — | — | — | — | — | 13 | 13 |
+
+* For a triple there are 15 positions outside it. If at least 11 are on one side, use offset 0 toward that side. Otherwise the shorter side has at least 5 positions and the longer at least 8, so offset 4 and length 12 fit. This rules out **every** prescribed triple at any of the 16 starts. The respective numbers of possible coefficients are \(420420,630630,756756\) for one, two and three distinct letters.
+* For a pair there are 16 positions outside it. If the shorter side has 2, 3 or 4 positions, use offset 2 toward the longer side, which has at least 12. If the shorter side has at least 5, offset 5 and length 13 fit. This covers **starts 3 through 15** in one-based numbering. For equal and distinct letters the numbers of possible coefficients are \(16!/(4!6!6!)=1,681,680\) and \(16!/(5!5!6!)=2,018,016\). The latter is over 108 times the largest family of Section 8.2.
+
+The logs are `prefix7_check.txt`, `block2_xx.txt` and `block2_xy.txt`. All calculations use integers. Dot products and row updates use unsigned 16-bit arithmetic for width at most 1,800 and unsigned 32-bit up to the enforced limit of 16,000, since each elimination step adds at most 36 per coordinate to a starting value of at most 6. The largest width in these tests was 1,614. No case covers solutions mixing the prescribed blocks arbitrarily. The full system of 17,153,136 coefficients is solved in Section 12.
+
+## 12. Round 3 — checking a power law on all words
+
+### 12.1. A test with only right contexts
+
+Here is a short sufficient test that can be verified independently of the Lie search. Work over \(\mathbb F_7\), use the three letters \(x,y,z\), and put \(\mathcal W=\{w:\deg w=(6,6,6)\}\). For \(w=w_1\cdots w_{18}\), set
+\[
+ T_{h,j}\lambda(w)=
+ \sum_{(S_1,\ldots,S_h)}\lambda(w_{S_1}\cdots w_{S_h}w_{j+1}\cdots w_{18}),
+\]
+where the \(S_i\) form an ordered partition of \([j]\) into nonempty blocks, each read in increasing order. The positions are labelled even when their letters agree. Extend \(\lambda\) by zero on all words outside \(\mathcal W\). The desired test is
+\[
+  \boxed{\quad T_{6,j}\lambda(w)=
+        \begin{cases}0&1\le j<18,\\6&j=18\end{cases}
+        \qquad (w\in\mathcal W).\quad} \tag{6}
+\]
+Here \(6=(6!)^3\bmod 7\). This is a sufficient test on the full set of words, with no restriction on the support within \(\mathcal W\).
+
+**Moving a left context to the right.** Write \(Q_j\) for the ordered six-block sum in Section 11.1 and work before truncation. For letters \(a,b_1,\ldots,b_j\), ordinary associative commutators satisfy
+\[
+ [a,Q_j(b_1,\ldots,b_j)] =
+ \sum_{i=1}^j
+ \big(Q_{j+1}(b_1,\ldots,a,b_i,\ldots,b_j)-
+      Q_{j+1}(b_1,\ldots,b_i,a,\ldots,b_j)\big).
+\]
+The two adjacent marked positions in distinct blocks cancel in the difference. In a common block they give the bracket, and summing over its place gives the commutator by the product rule.
+
+Thus (6) implies \(\lambda(UQ_j V)=0\) whenever the total context length is positive and the concatenated multidegree is \((6,6,6)\). Induct on \(|U|\). For \(U=U'a\), use \(aQ_j=Q_ja+[a,Q_j]\). The first term and any differences with positive remaining context vanish by induction. In a difference with empty remaining context both terms have value 6 and cancel. The base case is precisely the shorter prefixes in (6). Other multidegrees vanish by support.
+
+**Passage to arbitrary inputs.** In the capped algebra of Section 8.1, multiply the exponential units corresponding to any positive word \(w\). For a contribution of multiplicities \(d_i\) from its successive positions let \(j=\sum_i d_i\). The part of the norm \((g(w)-1)^6\) with these multiplicities is
+\[
+ \frac{1}{\prod_i d_i!}\,
+ Q_j(\underbrace{w_1,\ldots,w_1}_{d_1},\ldots,
+     \underbrace{w_{|w|},\ldots,w_{|w|}}_{d_{|w|}}).
+\]
+Indeed distributing the labelled copies at one position among the six blocks gives the multinomial coefficient that cancels the numerator factorial. Only \(d_i\le6\) can contribute. Thus positive contexts give zero. For empty contexts the top sum is
+\[
+ (6!)^3\prod_{a=x,y,z}\ 
+ \sum_{\substack{\sum_{i:w_i=a}d_i=6\\d_i\ge0}}\prod_{i:w_i=a}(d_i!)^{-1}
+ = n_x(w)^6 n_y(w)^6 n_z(w)^6.
+\]
+This proves (2) directly. All elements of the group generated by the three units are represented by positive words, allowing the empty word, since the group is finite. This verification does not require a presentation for a Burnside group, an assertion of independence of Lie words, or the ranks observed by the search.
+
+### 12.2. An exhaustive replay using ordered partitions
+
+A record `[s,c]` in `det19.json.gz` has a permutation \(s\) of the symbols `0123456789abcdefgh` (slot numbers 0 to 17) and a nonzero residue \(c\). Read the six consecutive triples of \(s\) as the ordered triples of a matching \(D\). For this encoding only, number slots from 0, so that \(v_i=e_{w_{i+1}}\in\mathbb F_7^3\). Put
+\[
+ d_D(w)=\prod_{(i,j,k)\in D}\det(v_i,v_j,v_k),\qquad
+ \lambda(w)=\sum_{[s,c]}c\,\big(d_D(w)+d_D(w^{\rm rev})\big).
+\]
+Only balanced words occur, since every nonzero determinant uses each basis vector once. This is a compact encoding of one explicit functional.
+
+The independent verifier `audit19.py` with `audit19.c` expands each determinant with its three positive and three negative permutations. It allocates a separate coefficient for **every** word in \(\mathcal W\). Each slot uses two bits with slot zero at the low end. The rank is an offset for the high nine symbols plus the rank of the low nine within their multidegree. A separate enumeration checks that these ranks are exactly \(0,\ldots,17153135\) in sequence, so the arrays neither omit nor identify words.
+
+Here is the recurrence that makes the replay feasible. For \(h=1\), \(T_{1,j}\lambda=\lambda\) for \(j\ge1\). For a fixed next \(h\), put \(P_i=T_{h-1,i}\lambda\). Define \(B_{i,s}\) as the sum on a prefix of length \(i\) with the first \(h-1\) blocks nonempty, the last block possibly empty and the final \(s\) positions of the prefix forbidden to that last block. At \(i=h-1\) every \(B_{i,s}\) is \(P_i\). Put \(B_{i+1,i+1}=P_{i+1}\). For \(s=i,i-1,\ldots,0\) compute
+\[
+ B_{i+1,s}(w)=B_{i+1,s+1}(w)+B_{i,s}(R_{i,s}w),\qquad
+ T_{h,i+1}\lambda=B_{i+1,0}-P_{i+1}.                           \tag{7}
+\]
+In one-based notation \(R_{i,s}\) moves position \(i+1-s\) to position \(i+1\) by sliding the intervening \(s\) letters one place left. The second summand is precisely the case in which the moved position is the last member of block \(h\). Removing that position leaves a prefix of length \(i\) with \(s\) trailing positions forbidden to this block. Reinstating it appends its letter to the concatenated blocks, which is exactly where the first untouched letter of \(R_{i,s}w\) sits. Subtracting \(P_{i+1}\) removes the empty last block. Only single modular additions and subtractions of residues are needed. All words encountered by a rotation have the original multidegree.
+
+The run in `audit19_check.txt` gave 17,099 records and **14,673,504 nonzero word coefficients**. For each of \(j=1,\ldots,17\) all 17,153,136 residues were 0. For \(j=18\) all 17,153,136 residues were 6. That is 308,756,448 checked entries. The replay also compared four evaluations with scalar determinant products and two prefixes at each block count with literal enumeration of maps onto the block labels. `audit19_test.txt` is a separate control run on an arbitrary tensor, where the literal comparisons also agree and the zero conditions fail as expected.
+
+### 12.3. A second replay on arbitrary windows
+
+`windows19.py` and `windows19.c` have separate implementations of both the expansion and the test. They read only the same compressed list. They check \(\lambda(UQ_j V)\) directly, without moving the left context. The domain uses the positions of equal letters as three six-element sets. Simultaneous colour permutation has sign to the sixth power, hence acts trivially. Each orbit has six words. The set containing position zero comes first, followed by the one containing the first unused position. This gives \(\binom{17}5\binom{11}5=2,858,856\) indices. The program checks the encoding and the involutions that swap adjacent slots. In the expansion, fixing the three colours on the first triple and varying the other five gives one representative per orbit of nonzero assignments to that matching.
+
+Fix an offset and consider the following \(n\) slots through the end of the word. Let \(A_{h,j}\) sum the value of \(\lambda\) after a stable sort of the first \(j\) of these slots by \(h\) colours, over **all** assignments of colours, allowing empty classes. For \(j=0\) the value is \(\lambda\). For \(j>0\),
+\[
+               \sum_{h=1}^{6} A_{h,j}=T_{6,j}\lambda
+\]
+with the indicated offset. An ordered partition with \(b\ge1\) nonempty classes occurs \(\sum_{h=b}^6\binom{h}b=\binom7{b+1}\) times. This is zero modulo 7 for \(1\le b<6\) and one for \(b=6\).
+
+The second program starts with \(A_{1,j}=\lambda\). To add the last colour, initialize \(X_{0,r}=A_{h-1,r}\) for \(0\le r\le n\). After processing \(t\) positions keep \(r\) unprocessed positions of old colours at the front of the remaining list, followed by positions of the new colour. Concretely, for each choice of old-colour positions among the first \(t\), concatenate those positions in order, the next \(r\) positions, the new-colour positions among the first \(t\) in order, and the rest. Evaluate \(A_{h-1,k}\) there, with \(k\) the total number of old-colour positions including the \(r\), and sum over the choices. This is \(X_{t,r}\). Hence
+\[
+ X_{t+1,r}(w)=X_{t,r+1}(w)+X_{t,r}(C_{t,r}w),\qquad
+ A_{h,t+1}=X_{t+1,0}.
+\]
+Here \(C_{t,r}\) slides the next symbol rightwards by \(r\) adjacent swaps. In the first term the next symbol joins the old colours. In the second it joins the new colour after the \(r\) still reserved for old colours. This merge recurrence uses neither the nonempty-block recursion (7) nor its word indexing. Sums of at most six residues fit in a byte.
+
+Offsets 0 through 12 cover **all 91 windows** of length at least six. The replay checked 260,155,896 such orbit entries, representing 1,560,935,376 word-window pairs. It found zero errors and the same support size, \(6\cdot2,445,584=14,673,504\). Shorter windows give the zero operator by definition. See `windows19_check.txt`. Both replays used the file with SHA-256
+
+`2391e9b8898b5efc82021d5869df0af157289256ae2de241c1208a810441511f`.
+
+### 12.4. The groups and the lower bound
+
+**Theorem.** There exists a four-generator finite 7-group of class 19 and exponent 49 whose nontrivial Hughes subgroup has index \(343\). There is also a finite 7-group of class 19 with a good subgroup of index 7 whose least characteristic index for the power condition is \(7^{19}\).
+
+Here are explicit construction instructions from the certificate. They apply the arguments in Sections 2–7, and the following details give a direct proof of the new lower bounds.
+
+1. Form the unital associative algebra \(A\) on the three letters, killing words containing seven copies of any letter. Let \(J\) be its augmentation ideal. Take the quotient \(D=A/I\) by
+   \[
+      I=\{s:\lambda(U s V)=0\ \text{for all words }U,V\}.
+   \]
+   This is a two-sided ideal and lies in \(J\), since \(I\) is proper by \(\lambda\ne0\) and a nonzero scalar plus a nilpotent is a unit. A top word with nonzero coefficient, divided by that coefficient, gives \(Z\in D\) of value 1 under \(\lambda\), annihilated on either side by the image of \(J\). We keep the name \(J\) for the image. The degree-one images of the three letters are independent modulo \(J^2\). Indeed complete a given letter on both sides to a supported word. The other letters exceed a cap and higher terms have length above 18.
+2. Let \(H\le1+J\) be generated by the three exponential units. For \(g\in H\) write \(a,b,c\) for its three linear coefficients. They add under multiplication. From (6) and Section 12.1 the element \(N(g)-(abc)^6 Z\) pairs to zero with every pair of contexts, hence
+   \[
+             N(g)=(abc)^6 Z,\qquad g^7=1+(g-1)N(g)=1.
+   \]
+   In \(X=D^+\rtimes H\) with left multiplication action, putting \(t=\operatorname{aug}(s)\) gives
+   \[
+                  (s,g)^7=(t(abc)^6 Z,1).
+   \]
+   The projection to \((t,a,b,c)\) is onto and \(z=(Z,1)\) is central of order 7 in its kernel. Both factors of \(X\) have 7-power order. Its class is at most 19, since the filtration with translation in \(J^{i-1}\) and linear part in \(1+J^i\) starts at \(X\) (intersect with \(X\)) and terminates at step 20. Commuting levels \(i,j\) lands in level \(i+j\) by multiplication of the ideals. This realizes the polynomial \(P=t a^6b^6c^6\).
+3. For the Hughes example use eight copies of \(X\) over the common base \(V=\mathbb F_7^4\). For each \(S\subseteq\{1,2,3\}\) replace every transverse input \(u_i\) outside \(S\) by \(t\), retaining the other inputs. These are linear maps \(L_S:V\to V\). In \(V\times X^8\) impose the equations \(\rho(x_S)=L_S(v)\), where \(\rho\) is the projection of step 2. In the central subgroup \(\langle z\rangle^8\) take the kernel of the signed sum with coefficients \((-1)^{|S|}\). Quotient the fiber product by this kernel. The new power law is
+   \[
+       \sum_S(-1)^{|S|}P(L_S v)
+           = t\prod_{i=1}^3(1-u_i^6).
+   \]
+   This holds for \(t=0\) as well. Take just the subgroup generated by four basis lifts. It still surjects onto \(V\), and contains the surviving central generator by taking the seventh power of the first lift. Its elements of order 49 are precisely the lifts of the six nonzero points of the first line. They generate the whole preimage of that line, since ratios of two lifts of the same nonzero point fill the kernel. Thus the Hughes index is exactly \(7^3\), and the fraction of bad elements is \(6/2401\). The group has class at most 19 by the product, subgroup and quotient construction, and at least 19 by Section 4 with \(h=3\). The surjection to \(V\) also shows that four generators are necessary. This supplies the requested example for [Kourovka 8.85](https://arxiv.org/pdf/1401.0300v52#page=32) at \(p=7\).
+4. For the characteristic-index example polarize each of \(a^6,b^6,c^6\) on a disjoint set of six variables, keeping \(t\). For each set use all subset sums as linear substitutions, with inclusion-exclusion signs. The sixth difference of \(s^6\) is \(6!\) times the product, so these pullbacks of \(P\) give \((6!)^3 M_{19}=6M_{19}\). Apply the same central quotient construction with the coefficients rescaled by \(6^{-1}\). This realizes \(M_{19}\) in class at most 19. Now symmetrize the group as in Section 3, by a fiber product over the monomial matrices. All lifts of vectors with all coordinates nonzero are bad, and the coordinate hyperplanes have good preimages of index 7. The image of a characteristic subgroup is stable under coordinate inversions in multiplicative notation (sign changes additively) and permutations. A single nonzero coordinate gives, by subtraction of its sign change, a nonzero vector on that axis. Permuting and adding gives a full-support vector, impossible for a subgroup satisfying the power law. Hence every such characteristic subgroup lies in the kernel of projection, of index \(7^{19}\). The kernel is the intersection of all good subgroups by Section 3. This proves equality for this particular group. Its class is exactly 19 by Section 4.
+
+The two constructions give
+\[
+ \boxed{B_7\ge 7^{19}=11,398,895,185,373,143,\quad L_7\ge343,\quad
+        \Delta_7\le 6/2401,\quad c_7(19)=19.}
+\]
+In particular the class-restricted upper bound of Section 4 is sharp at 7 for **every class limit from 19 through 24**. By Section 9.1, \(K_{19}\) is new over \(K_7,K_{13}\) in characteristic 7. The minimal-class question at rank four is settled here. None of these statements asserts a finite unrestricted upper bound at 7.
+
+**Size and checks.** One can specify the Hughes example without an enormous multiplication table. In multidegree \(\alpha=(a_1,a_2,a_3)\) of length \(j\), the codimension of \(I\) is at most the smaller of the word count and the number of complementary context pairs. The ideal is multigraded because fixed contexts test a single multidegree. Consequently
+\[
+ \dim D\le\sum_{0\le a_i\le6}
+ \min\left\{\frac{j!}{\prod a_i!},
+       (19-j)\frac{(18-j)!}{\prod(6-a_i)!}\right\}=105221 .
+\]
+The second factor \(19-j\) counts the places to cut the complementary word. Thus \(\log_7 |X|\le210441\). The line example has log order at most \(4+8(210441-4)-7=1683493\) by counting fibers and the central quotient. These are upper bounds only. `check19_transfer.py` also verifies the signed sum at all 2,401 inputs and the one-block polarization at all 117,649 inputs. See `check19_transfer.txt`.
+
+**Lean scope.** The file `lower.lean` proves a general transfer from a group with the given power zero set to a finite group forcing the characteristic lower bound. Its fiber product uses all endomorphisms that preserve the set of vectors with a missing coordinate, which include the identity, sign changes and swaps. It proves the automorphisms exist and checks the prime-power condition, the good subgroup and the bound for every characteristic subgroup. `lower_at_seven` deduces the displayed numerical lower bound on any proposed function in the original theorem, **given** the nineteen-coordinate power test. `hughes_line` identifies the Hughes subgroup and its index given a line-supported power test. The construction of those input groups from the tensor is a paper argument with the separate finite replays above. The six axiom reports in `lower_check.txt` list only `propext`, `Classical.choice` and `Quot.sound`.
+
+### 12.5. Search strategy and the failed first candidate
+
+For reproducibility, here is how I found the functional. Only (6) or the direct window checks are needed to verify it. In particular the proof would be unchanged if the search had omitted relations or misreported ranks.
+
+* I used 21,200 partitions of the 18 positions into six triples chosen using seed 718, each paired with its reversal. Each product of determinants transforms by \(\det^6\). I used this as a sufficient search space. There is no assumption that an arbitrary successful tensor can be averaged over a group of order divisible by 7.
+* For the six-input rows I used Section 11.1 with a right context. Group the inputs by Lie length, let \(a\) be the number of length-one factors and \(b\) the number of length-two factors. They can be tested as \(x,\ldots,x\) and \([y,z],\ldots,[y,z]\), respectively. For this reduction, first evaluate on repeated vectors within each group, using symmetry and polarization since \(a!,b!\ne0\). Over the algebraic closure a vector \(v\) and a bivector \(u\) with \(v\wedge u\ne0\) are taken from \(x,y\wedge z\) by a basis change. The other inputs range freely. Vanishing extends to the exceptional pairs by the polynomial identity principle. If a group is absent, the corresponding single transitivity statement suffices. The argument over the algebraic closure is valid since these are multilinear identities before the repetitions.
+* Fill the remaining Lie factors with Lyndon brackets and the context with letters. The determinant condition selects weight \((6,6,6)\). First derivatives of transvections on off-weight inputs give dependencies between evaluations. For example replacing one \(y\) at a time by \(z\) kills both the fixed \(x\)'s and the fixed \([y,z]\)'s upon differentiation. The sum of the remaining terms is zero by determinant covariance. The script uses the bracket product rule and Jacobi to collect them. With no two-letter factors the substitutions fixing \(x\) provide further dependencies, and with no singletons one can vary \(x\) while fixing \([y,z]\).
+* For the twelve-input rows at least six factors are single letters. Modulo the six-input ideal these twelve slots are symmetric, by Section 11.1. Set the first six equal to \(x\) by polarization and covariance, filling all six available \(x\)'s. Only \(y,z\) remain. By the same argument within that plane, if further singletons occur, set them equal to \(y\). Every longer nonzero bracket now needs at least one \(y\), and there are six remaining factors in total, so each uses precisely one \(y\). Up to sign the Lie words with one \(y\) and \(i\) copies of \(z\) are iterated brackets of \(y\) with \(z\), by Jacobi or induction on a bracketing. The tail consists just of \(z\)'s. The excess lengths of the six remaining factors form a partition of at most 6, giving \(1+1+2+3+5+7+11=30\) rows. The search sums the cuts into increasing pieces on six copies of \(x\) and the six other labelled inputs, weighting a run of \(r\) copies of \(x\) by \(1/r!\). This scales all terms by the same unit \(1/6!\).
+* The first attempt included only **even** total Lie lengths for the six-input rows. That shortcut failed. Reversal also reverses the right context, so a sign change alone does not imply zero. The first vector passed the selected rows and failed the independent test at \(j=7\), with only 2,894,388 of the 17,153,136 values zero there. I then added lengths \(7,9,11,13,15\). Length 17 has one context letter \(a\). If \(r\) is the symmetrizer of six Lie factors of total length 17, reversal acts on \(r\) by \(-1\). Also \([a,r]\) is a sum of length-18 symmetrizers by the commutator product rule. Thus after the latter vanish, \(\lambda(ra)=-\lambda(ar)=-\lambda(ra)\), which suffices in odd characteristic. Both final verifiers check length 17 directly.
+* The corrected search assembled 26,337 even and 15,027 odd six-input rows plus 30 twelve-input rows. It found 19,884 pivots among 21,200 columns, and the target evaluated to 1 in exponential normalization. This rank refers only to the assembled matrix. The solver rechecked the chosen vector on that matrix by integer multiplication before writing the compressed certificate. The finite-field elimination used one CPU thread with byte dot products accumulated in 32 bits on this host. The verifier programs require no vector instruction set specific to the search.
+
+The search logs are `det_rows_log.txt`, `det_search_log.txt`, `odd_log.txt`, `twelve7_log.txt` and `solve7_all.txt`. The partial run in `solve7_log.txt` is superseded. The first candidate is excluded from the proof. Its file is named `failed_even.json.gz` to distinguish it from the successful certificate.
+
+### 12.6. A restriction on extending the example
+
+There is a general obstruction to extending a successful norm tensor by a separated shuffle product. In any affine realization coming from (2), let \(H\) be the linear group in the quotient algebra, with coordinate map \(\pi:H\to\mathbb F_p^k\). Write \(U\) for the vectors with all coordinates nonzero. We have \(N(g)={\bf1}_U(\pi g)Z\) and \(Z^2=0\). If \(g,h\in H\) commute, then
+\[
+ \sum_{s=0}^{p-1} N(g^s h)
+ =\sum_{i=1}^{p-1}\Big(\sum_{s=0}^{p-1}g^{si}\Big)h^i
+ =N(g)(N(h)-1)=-N(g).
+\]
+Here \(g^p=1\), the \(i=0\) term sums to zero, and \(s\mapsto si\) permutes the residues for \(i\ne0\).
+
+Consequently, **the image of a commuting pair either spans dimension at most one or spans a plane disjoint from \(U\)**. Indeed in a plane the equality says that the number of projective points in \(U\) is divisible by \(p\), counting the point of \(g\) as well. If positive, the count must be \(p\) out of \(p+1\). Each coordinate functional then has the same kernel line on the plane, since none is identically zero. This makes the common kernel nonzero, impossible in a coordinate space.
+
+In particular the linear generators cannot split into two commuting nonempty sets. Take the product on each side to obtain two independent images whose sum is in \(U\). A functional depending only on the two projected subwords of a fixed alphabet split would put every cross commutator in \(I\), since all left and right context tests are then unchanged on swapping adjacent letters from opposite sides. This rules out the entire space of such functionals, including arbitrary sums of shuffle products across that fixed split. It leaves open constructions with interactions between the old and new letters.
+
+### 12.7. Two reductions that work in arbitrary rank
+
+For the determinant search, the number of tests from the **last few** generator families in Section 11.1 can be bounded independently of the rank. This is a statement about the search space of determinant functionals, with no assumption that this space detects every new law.
+
+Let \(q=p-1\) and \(k\ge2\). Take any linear combination of products of \(q\) determinants of size \(k\) on \(kq\) slots. Fix \(1\le j<k\), put \(b=(k-j)q\), and suppose the functional kills all earlier \(Q\)-generators on Lie inputs with right contexts in total length \(kq\). To test the \(b\)-input generators, if \(k\ge 2j\) it suffices to use
+\[
+  Q_b(e_1^{[q]},\ldots,e_{k-2j}^{[q]},L_1,\ldots,L_{jq})\,V ,
+\]
+where brackets in superscripts denote repeated arguments. The \(L_i\) and the right context \(V\) now use only the last \(2j\) letters, with combined weight \(q\) in each. Thus the number of choices of Lie words and contexts is bounded in terms of \(p,j\) alone. Evaluation of each choice still involves the original \(kq\) slots.
+
+Indeed at most \(jq\) inputs can have length greater than one, since the total excess length, including the context, is \(jq\). This leaves at least \((k-2j)q\) singleton inputs. The evaluated scalar is symmetric in the \(b\) inputs by the adjacent-swap identity modulo the earlier generators. Polarize a batch of \(q\) singletons by using \(q!\ne0\). Testing their equality on a common vector thus suffices. A change of basis sends that vector, when nonzero, to \(e_1\). Every term in the remaining slots containing another \(e_1\) vanishes by the determinant weight restriction. Continue inside the complementary coordinate space with the next batch. This proves the claim by induction. In particular for \(j=1\) the remaining two-letter argument of Section 12.5 gives at most \(\sum_{s=0}^q P(s)\) shapes, where \(P(s)\) counts ordinary integer partitions. At 7 this is **30 in every rank**.
+
+For the six-input family at \(p=7\) one can also normalize the repeated bivector in arbitrary rank. In even dimension \(2r\) take
+\[
+             e_1\wedge e_2+e_3\wedge e_4+\cdots+e_{2r-1}\wedge e_{2r}
+\]
+and take the repeated vector to be \(e_1\), when present. In odd dimension \(2r+1\) take the same bivector and use \(e_{2r+1}\) for that vector. To see this, polarize the singleton and doubleton groups separately, as in Section 12.5. Work over the algebraic closure, which is legitimate for testing multilinear maps on the underlying letter slots. Maximum rank for the bivector is a nonempty open condition. In even dimension its inverse gives a symplectic form, and any prescribed nonzero vector can be extended to a symplectic basis by choosing a partner and taking the orthogonal complement inductively. In odd dimension the image of the map from the dual space given by the bivector has codimension one. Choose a symplectic basis on that image and complete it by the prescribed vector lying outside it, again an open condition. Vanishing on this dense set suffices by polynomiality. If either type of input is absent simply leave it out of the normalization. This explains the change needed at rank four of the associative algebra, where a generic bivector is a sum of two brackets.
+
+## 13. What remains open and how to reproduce the checks
+
+Kourovka 17.118 still requires either some rank failing \((*)\) for **each** prime, or realizations in arbitrarily large ranks for **one fixed** prime. The construction at 7 establishes solvability through rank four. A single example with Hughes index \(7^3\) cannot disprove the existence of a function of \(p\). The earlier discussion of the degree-19 test by [Havas and Vaughan-Lee, p. 4](https://staff.itee.uq.edu.au/havas/hughes/hpp.pdf#page=4) gives context for the computational difficulty. I do not have a reduction to a separate fundamental barrier.
+
+The next rank at 7 is **five** for the group and four for its auxiliary associative algebra. In minimum class 25 test the sorted \(Q_{24}(x^6,y^6,z^6,w^6)\) modulo the six-, twelve- and eighteen-input relations. There are \(24!/(6!)^4=2,308,743,493,056\) balanced words. A promising smaller starting problem is to contract against products of six four-slot determinants. For the eighteen-input rows of total length at most 24 at least **twelve** inputs are singletons. Symmetrize modulo the earlier rows, polarize six to \(x\) and, after removing all \(x\)-slots by weight, six more to \(y\). The remaining six factors are on \(z,w\). The same one-letter-count argument as in Section 12.5 gives just 30 normalized shapes for this last family. This reduces a part of the search, without showing that a determinant solution exists. For the six-input rows use the rank-four bivector \([x,y]+[z,w]\) with the vector \(x\) as in Section 12.7. The twelve-input rows between these two families remain a serious constraint.
+
+If minimum class 25 is impossible, the first possible higher weight is 31. By Sections 9.2–9.4, since \(c_7(19)=19\), one now needs a quotient \(\operatorname{Sym}^5((\mathbb F_7^5)^*)\) of dimension \(\binom95=126\) in the additional relations, even after removing the specified inherited and singular images. For \(\beta=(5,5,5,5,5)\) at weight 31, (3) permits only permutations of \((11,5,5,5,5)\). An unrestricted upper bound of \(7^{19}\) would follow from the orbit membership of Section 5.2 at \(d=5\).
+
+### 13.1. Round 3 verification
+
+From the attempt folder on this Windows host, the following commands rebuild the two independent replay kernels and check the same certificate. Neither replay needs the search matrices or NumPy. The first uses about 0.83 GB of host memory. Both are single-threaded. No GPU computation is claimed.
+
+```powershell
+$t = 'C:\Users\mingxiang\.elan\toolchains\leanprover--lean4---v4.36.0'
+$env:TEMP = (Get-Location).Path
+$env:TMP = $env:TEMP
+& "$t\bin\clang.exe" -std=c11 -O3 -march=native -fuse-ld=lld '-Wl,--threads=1' --sysroot=$t -shared -o audit19.dll audit19.c
+& "$t\bin\clang.exe" -std=c11 -O3 -march=native -fuse-ld=lld '-Wl,--threads=1' --sysroot=$t -shared -o windows19.dll windows19.c
+python -B audit19.py
+python -B windows19.py
+python -B check19_transfer.py
+$w = (Get-Location).Path
+$env:LEAN_NUM_THREADS = '1'
+Set-Location -LiteralPath 'E:\AI\open-math-hunter\datasets\formal-conjectures'
+lake env lean -j1 "$w\lower.lean"
+```
+
+On a 64-bit Linux host the corresponding shared library commands are `cc -std=c11 -O3 -fPIC -shared audit19.c -o audit19.so` and `cc -std=c11 -O3 -fPIC -shared windows19.c -o windows19.so`. These are portability instructions, untested here. The second kernel includes a portable bit-compression fallback. The plain tests in the first kernel are also usable as a negative control with `python -B audit19.py --test`, which feeds it a random tensor and checks its small comparisons, without requiring (6).
+
+To repeat the optional **search**, return to the attempt folder with the same compiler and temporary-directory settings. The fast elimination kernel is specific to Clang and AVX-512 VNNI. Allow about 0.9 GB of disk space for generated NumPy arrays. The final run used `--wait` to overlap elimination with assembly of later rows. The sequential commands below need no waiting or synchronization files.
+
+```powershell
+& "$t\bin\clang.exe" -std=c11 -O3 -march=native -fuse-ld=lld '-Wl,--threads=1' --sysroot=$t -shared -o det7.dll det7.c
+& "$t\bin\clang.exe" -std=c11 -O3 -march=native -fuse-ld=lld '-Wl,--threads=1' --sysroot=$t -shared -o twelve7.dll twelve7.c
+& "$t\bin\clang.exe" -std=c11 -O3 -march=native -fuse-ld=lld '-Wl,--threads=1' --sysroot=$t -shared -o v7.dll v7.c
+python -B det_rows.py
+python -B det_search.py 21200 718
+python -B det_search.py 21200 718 --odd
+python -B twelve7.py 718
+python -B solve7.py
+python -B solve7.py 718
+```
+
+### 13.2. Earlier rounds
+
+Run these commands from the attempt directory, with assertions enabled.
+
+```powershell
+python -B explore.py
+python -B verify_norm5.py
+python -B verify_top.py
+python -B verify_pairings.py
+python -B check_gap7.py
+python -B verify_extraction.py
+python -B verify_near_miss.py
+python -B cube_proof.py
+python -B audit5.py --integer
+python -B wall_span.py
+python -B prefix7.py
+python -B prefix7.py xx 14 2
+python -B prefix7.py xy 14 2
+$w = (Get-Location).Path
+$env:LEAN_NUM_THREADS = '2'
+Set-Location -LiteralPath 'E:\AI\open-math-hunter\datasets\formal-conjectures'
+lake env lean -j2 "$w\partial.lean"
+lake env lean -j2 "$w\weight_gap.lean"
+```
+
+The C searches are optional. The Python verifiers use the saved certificates. To reproduce the searches on this Windows host, set `$t` to the installed Lean toolchain and run the following from the attempt directory.
+
+```powershell
+$t = 'C:\Users\mingxiang\.elan\toolchains\leanprover--lean4---v4.36.0'
+$env:TEMP = (Get-Location).Path
+$env:TMP = $env:TEMP
+& "$t\bin\clang.exe" -O3 -fuse-ld=lld '-Wl,--threads=1' --sysroot=$t -o norm_solve.exe norm_solve.c
+& "$t\bin\clang.exe" -O3 -fuse-ld=lld '-Wl,--threads=1' --sysroot=$t -o cube_search.exe cube_search.c
+& "$t\bin\clang.exe" -O3 -fuse-ld=lld '-Wl,--threads=1' --sysroot=$t -shared -o sparse7.dll sparse7.c
+& "$t\bin\clang.exe" -std=c11 -O3 -march=native -fuse-ld=lld '-Wl,--threads=1' --sysroot=$t -shared -o f5rows.dll f5rows.c
+python -B lie5.py
+.\norm_solve.exe 5
+.\norm_solve.exe 7
+.\cube_search.exe 20
+python -B fast19.py
+python -B fast19.py 0 0 1 12
+python -B fast19.py 3 3 0 12
+python -B fast19.py 3 3 0 32
+```
+
+The programs for the top certificates and the cube path printed the saved data exactly on replay. The largest restricted searches were performed on one CPU thread per process. CUDA initialization from the installed PyTorch runtime reported no available GPU in this session. No GPU result is claimed. The NumPy-based scripts set their thread limits internally.
+
+The two earlier proof files `partial.lean` and `weight_gap.lean` are self-contained apart from Mathlib. Their eight and four axiom reports respectively use only `propext`, `Classical.choice` and `Quot.sound`. See `lean_check.txt` and `weight_gap_check.txt`. The Round 1 Python log is `python_checks.txt`, and the Round 2 logs are listed with each computation. Lean covers the specific theorems identified above. The group reductions, general Lie arguments and passage from the finite calculations to \(B_5\) are paper proofs. I did not produce a proof or disproof of the full quantified theorem.

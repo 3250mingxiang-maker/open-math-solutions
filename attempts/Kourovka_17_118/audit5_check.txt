@@ -1,0 +1,22 @@
+n=2 raw=16 retained=6 elapsed=0.16
+n=3 raw=24 retained=20 elapsed=0.17
+n=4 raw=80 retained=60 elapsed=0.19
+n=5 raw=240 retained=152 elapsed=0.25
+n=6 raw=608 retained=460 elapsed=0.32
+n=7 raw=1840 retained=1220 elapsed=0.49
+n=8 raw=4880 retained=3101 elapsed=0.82
+n=9 raw=12404 retained=7176 elapsed=8.37
+n=10 raw=28704 retained=12732 elapsed=13.04
+n=11 raw=50928 retained=16628 elapsed=28.00
+n=12 raw=66512 retained=15686 elapsed=51.91
+K13 direct subsets: 1707 columns, 1360 raw nonzeros, 354 retained
+n=13 raw=62744 retained=10952 elapsed=73.57
+n=14 raw=43808 retained=8004 elapsed=83.59
+n=15 raw=32016 retained=4660 elapsed=89.45
+n=16 raw=18640 retained=2660 elapsed=92.40
+n=17 raw=10640 retained=1284 elapsed=94.49
+n=18 raw=5136 retained=408 elapsed=96.39
+n=19 raw=1632 retained=148 elapsed=98.23
+n=20 raw=592 retained=20 elapsed=100.45
+n=21 raw=80 retained=0 elapsed=102.87
+PASS. Pivot counts {'alternating': 10, 'derivative': 255755, 'K5': 84, 'K9': 298} total 256147 dot dtype float64

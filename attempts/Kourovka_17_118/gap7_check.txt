@@ -1,0 +1,2 @@
+PASS complementary bases 56 and 56 invertible substitutions 120 coordinate deletions 4
+PASS fifth power span 56 balanced weight-25 alternatives [(5, 5, 5, 10), (5, 5, 11, 4), (5, 11, 5, 4), (11, 5, 5, 4)]

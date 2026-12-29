@@ -1,0 +1,4 @@
+Diagrams: 5
+PASS p=5: 40 coefficients, 193 substrings, 251 inputs x 107 nontrivial contexts, index 1953125
+Diagrams: 16
+PASS p=7: 344 coefficients, 2155 substrings, 3431 inputs x 575 nontrivial contexts, index 96889010407

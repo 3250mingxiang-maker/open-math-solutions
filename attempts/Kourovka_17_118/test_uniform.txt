@@ -1,0 +1,4 @@
+direct formula, p 5 support 50
+PASS p=5: 50 coefficients, 207 substrings, 251 inputs x 119 nontrivial contexts, index 1953125
+direct formula, p 7 support 770
+PASS p=7: 770 coefficients, 3143 substrings, 3431 inputs x 755 nontrivial contexts, index 96889010407

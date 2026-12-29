@@ -1,0 +1,4 @@
+'Kourovka.«17.118».WeightGap.matching_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«17.118».WeightGap.positive_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«17.118».WeightGap.depth_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«17.118».WeightGap.depth_five' depends on axioms: [propext, Classical.choice, Quot.sound]

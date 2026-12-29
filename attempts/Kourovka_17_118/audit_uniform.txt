@@ -1,0 +1,8 @@
+m 4 denominator 6 diagrams 11 balanced words 70 support 68
+ bracket expansion summands 495 ordered tuples 70 monomials 12 only nonzero [((4, (0, 0, 0, 0)), 6)]
+ normalized nonzero binomial coefficients on powers [(1, '1'), (2, '2')]
+PASS
+m 6 denominator 5760 diagrams 26 balanced words 924 support 622
+ bracket expansion summands 18564 ordered tuples 924 monomials 30 only nonzero [((6, (0, 0, 0, 0, 0, 0)), 5760)]
+ normalized nonzero binomial coefficients on powers [(1, '1'), (2, '-5183/2'), (3, '-15561/2'), (4, '-5187')]
+PASS

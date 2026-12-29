@@ -1,0 +1,27 @@
+certificate sha256 2391e9b8898b5efc82021d5869df0af157289256ae2de241c1208a810441511f
+determinant pairs 17099 words 17153136 support 14673504 seconds 32.39
+blocks 1 literal comparisons [0, 4] seconds 32.91
+blocks 2 literal comparisons [0, 6] seconds 41.7
+blocks 3 literal comparisons [6, 2] seconds 50.33
+blocks 4 literal comparisons [5, 2] seconds 58.7
+blocks 5 literal comparisons [3, 0] seconds 67.13
+blocks 6 literal comparisons [0, 0] seconds 75.14
+prefix 1 residues 0..6 [17153136, 0, 0, 0, 0, 0, 0]
+prefix 2 residues 0..6 [17153136, 0, 0, 0, 0, 0, 0]
+prefix 3 residues 0..6 [17153136, 0, 0, 0, 0, 0, 0]
+prefix 4 residues 0..6 [17153136, 0, 0, 0, 0, 0, 0]
+prefix 5 residues 0..6 [17153136, 0, 0, 0, 0, 0, 0]
+prefix 6 residues 0..6 [17153136, 0, 0, 0, 0, 0, 0]
+prefix 7 residues 0..6 [17153136, 0, 0, 0, 0, 0, 0]
+prefix 8 residues 0..6 [17153136, 0, 0, 0, 0, 0, 0]
+prefix 9 residues 0..6 [17153136, 0, 0, 0, 0, 0, 0]
+prefix 10 residues 0..6 [17153136, 0, 0, 0, 0, 0, 0]
+prefix 11 residues 0..6 [17153136, 0, 0, 0, 0, 0, 0]
+prefix 12 residues 0..6 [17153136, 0, 0, 0, 0, 0, 0]
+prefix 13 residues 0..6 [17153136, 0, 0, 0, 0, 0, 0]
+prefix 14 residues 0..6 [17153136, 0, 0, 0, 0, 0, 0]
+prefix 15 residues 0..6 [17153136, 0, 0, 0, 0, 0, 0]
+prefix 16 residues 0..6 [17153136, 0, 0, 0, 0, 0, 0]
+prefix 17 residues 0..6 [17153136, 0, 0, 0, 0, 0, 0]
+prefix 18 residues 0..6 [0, 0, 0, 0, 0, 0, 17153136]
+PASS 308756448 prefix equations. Q18 = (6!)^3 = 6, shorter prefixes all zero. Seconds 75.67

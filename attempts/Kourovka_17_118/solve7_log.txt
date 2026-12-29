@@ -1,0 +1,33 @@
+columns 21200
+   6 132 132 0.04
+after 6 rank 132 target survives True elapsed 0.05
+   8 1050 1178 0.71
+after 8 rank 1178 target survives True elapsed 0.77
+   10 1536 2633 2.55
+   10 2212 3246 3.51
+after 10 rank 3246 target survives True elapsed 3.66
+   12 1536 4733 6.43
+   12 3072 5978 9.68
+   12 3527 6335 10.72
+after 12 rank 6335 target survives True elapsed 11.01
+   14 1536 7739 15.04
+   14 3072 8913 19.2
+   14 4608 9975 23.68
+   14 4993 10222 24.89
+after 14 rank 10222 target survives True elapsed 25.29
+   16 1536 11618 30.24
+   16 3072 12664 35.34
+   16 4608 13681 40.75
+   16 6144 14401 46.3
+   16 6481 14479 47.62
+after 16 rank 14479 target survives True elapsed 48.12
+   twelve 30 14507 48.39
+after twelve rank 14507 target survives True elapsed 48.9
+   18 1536 15669 370.81
+   18 3072 16311 376.63
+   18 4608 16996 382.66
+   18 6144 17183 388.71
+   18 7680 17267 394.69
+   18 7942 17279 395.83
+after 18 rank 17279 target survives True elapsed 396.37
+PASS on all assembled equations, nonzero columns 14783

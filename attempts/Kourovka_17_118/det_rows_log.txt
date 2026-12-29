@@ -1,0 +1,7 @@
+prefix 6 rows 132 expansion estimate 132 time 0.07
+prefix 8 rows 1050 expansion estimate 45360 time 0.52
+prefix 10 rows 2212 expansion estimate 1012116 time 1.05
+prefix 12 rows 3527 expansion estimate 11759890 time 1.97
+prefix 14 rows 4993 expansion estimate 96345222 time 3.22
+prefix 16 rows 6481 expansion estimate 639503532 time 5.51
+prefix 18 rows 7942 expansion estimate 3648277348 time 9.26

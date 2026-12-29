@@ -1,0 +1,14 @@
+certificate sha256 a543d5b549114291b8525c9c2e530e3525a0c5f837cc4fd1554f7f0373e0b659
+determinant pairs 14783 words 17153136 support 14704410 seconds 28.04
+blocks 1 literal comparisons [2, 6] seconds 28.49
+blocks 2 literal comparisons [1, 6] seconds 37.11
+blocks 3 literal comparisons [2, 4] seconds 46.01
+blocks 4 literal comparisons [3, 1] seconds 54.18
+blocks 5 literal comparisons [2, 3] seconds 62.75
+blocks 6 literal comparisons [0, 4] seconds 71.16
+prefix 1 residues 0..6 [17153136, 0, 0, 0, 0, 0, 0]
+prefix 2 residues 0..6 [17153136, 0, 0, 0, 0, 0, 0]
+prefix 3 residues 0..6 [17153136, 0, 0, 0, 0, 0, 0]
+prefix 4 residues 0..6 [17153136, 0, 0, 0, 0, 0, 0]
+prefix 5 residues 0..6 [17153136, 0, 0, 0, 0, 0, 0]
+prefix 6 residues 0..6 [17153136, 0, 0, 0, 0, 0, 0]

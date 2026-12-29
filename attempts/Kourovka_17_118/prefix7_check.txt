@@ -1,0 +1,177 @@
+fixed xxx after 0 positions
+1 raw 3 max 1 rows 0 kept 1 largest 1 seconds 0.0
+2 raw 3 max 1 rows 0 kept 1 largest 1 seconds 0.0
+3 raw 3 max 1 rows 0 kept 1 largest 1 seconds 0.0
+4 raw 3 max 1 rows 0 kept 3 largest 1 seconds 0.0
+5 raw 9 max 2 rows 0 kept 9 largest 2 seconds 0.0
+6 raw 27 max 6 rows 10 kept 17 largest 5 seconds 0.01
+7 raw 51 max 9 rows 18 kept 45 largest 8 seconds 0.01
+8 raw 131 max 20 rows 99 kept 98 largest 17 seconds 0.05
+9 raw 273 max 47 rows 298 kept 216 largest 40 seconds 0.13
+10 raw 570 max 100 rows 1021 kept 347 largest 81 seconds 0.39
+11 raw 840 max 182 rows 2748 kept 436 largest 130 seconds 1.08
+12 raw 934 max 290 rows 7335 kept 240 largest 112 seconds 3.09
+13 raw 480 max 170 rows 12284 kept 0 largest 0 seconds 6.99
+PASS xxx 0 zero by length 13
+fixed xxy after 0 positions
+1 raw 3 max 1 rows 0 kept 1 largest 1 seconds 0.0
+2 raw 3 max 1 rows 0 kept 1 largest 1 seconds 0.0
+3 raw 3 max 1 rows 0 kept 1 largest 1 seconds 0.0
+4 raw 3 max 1 rows 0 kept 3 largest 1 seconds 0.0
+5 raw 9 max 2 rows 0 kept 9 largest 2 seconds 0.0
+6 raw 27 max 6 rows 10 kept 17 largest 5 seconds 0.01
+7 raw 51 max 9 rows 18 kept 45 largest 8 seconds 0.01
+8 raw 135 max 20 rows 121 kept 94 largest 17 seconds 0.04
+9 raw 281 max 46 rows 388 kept 204 largest 37 seconds 0.13
+10 raw 600 max 88 rows 1336 kept 324 largest 60 seconds 0.43
+11 raw 929 max 153 rows 4137 kept 409 largest 94 seconds 1.44
+12 raw 1102 max 210 rows 10211 kept 236 largest 77 seconds 4.08
+13 raw 536 max 176 rows 13978 kept 5 largest 5 seconds 7.75
+14 raw 5 max 5 rows 4976 kept 0 largest 0 seconds 10.4
+PASS xxy 0 zero by length 14
+fixed xyx after 0 positions
+1 raw 3 max 1 rows 0 kept 1 largest 1 seconds 0.0
+2 raw 3 max 1 rows 0 kept 1 largest 1 seconds 0.0
+3 raw 3 max 1 rows 0 kept 1 largest 1 seconds 0.0
+4 raw 3 max 1 rows 0 kept 3 largest 1 seconds 0.0
+5 raw 9 max 2 rows 0 kept 9 largest 2 seconds 0.0
+6 raw 27 max 6 rows 10 kept 17 largest 5 seconds 0.01
+7 raw 51 max 9 rows 18 kept 45 largest 8 seconds 0.01
+8 raw 135 max 20 rows 121 kept 94 largest 17 seconds 0.04
+9 raw 280 max 46 rows 404 kept 196 largest 37 seconds 0.13
+10 raw 571 max 88 rows 1366 kept 301 largest 61 seconds 0.45
+11 raw 838 max 149 rows 3932 kept 338 largest 86 seconds 1.27
+12 raw 854 max 211 rows 8506 kept 139 largest 76 seconds 3.33
+13 raw 271 max 132 rows 6106 kept 0 largest 0 seconds 5.39
+PASS xyx 0 zero by length 13
+fixed xyy after 0 positions
+1 raw 3 max 1 rows 0 kept 1 largest 1 seconds 0.0
+2 raw 3 max 1 rows 0 kept 1 largest 1 seconds 0.0
+3 raw 3 max 1 rows 0 kept 1 largest 1 seconds 0.0
+4 raw 3 max 1 rows 0 kept 3 largest 1 seconds 0.0
+5 raw 9 max 2 rows 0 kept 9 largest 2 seconds 0.0
+6 raw 27 max 6 rows 10 kept 17 largest 5 seconds 0.0
+7 raw 51 max 9 rows 18 kept 45 largest 8 seconds 0.01
+8 raw 135 max 20 rows 99 kept 102 largest 17 seconds 0.04
+9 raw 302 max 47 rows 322 kept 240 largest 40 seconds 0.14
+10 raw 692 max 100 rows 1209 kept 435 largest 80 seconds 0.47
+11 raw 1198 max 181 rows 3551 kept 697 largest 128 seconds 1.42
+12 raw 1771 max 342 rows 10790 kept 737 largest 229 seconds 4.78
+13 raw 1589 max 500 rows 19471 kept 198 largest 97 seconds 14.34
+14 raw 378 max 180 rows 25675 kept 0 largest 0 seconds 25.82
+PASS xyy 0 zero by length 14
+fixed xyz after 0 positions
+1 raw 3 max 1 rows 0 kept 1 largest 1 seconds 0.0
+2 raw 3 max 1 rows 0 kept 1 largest 1 seconds 0.0
+3 raw 3 max 1 rows 0 kept 1 largest 1 seconds 0.0
+4 raw 3 max 1 rows 0 kept 3 largest 1 seconds 0.0
+5 raw 9 max 2 rows 0 kept 9 largest 2 seconds 0.0
+6 raw 27 max 6 rows 10 kept 17 largest 5 seconds 0.01
+7 raw 51 max 9 rows 18 kept 45 largest 8 seconds 0.01
+8 raw 135 max 20 rows 125 kept 94 largest 17 seconds 0.04
+9 raw 282 max 46 rows 462 kept 197 largest 37 seconds 0.16
+10 raw 590 max 87 rows 1628 kept 298 largest 58 seconds 0.53
+11 raw 888 max 144 rows 5366 kept 317 largest 79 seconds 1.78
+12 raw 925 max 172 rows 14109 kept 60 largest 31 seconds 5.14
+13 raw 169 max 49 rows 13832 kept 0 largest 0 seconds 8.88
+PASS xyz 0 zero by length 13
+fixed xxx after 4 positions
+1 raw 3 max 1 rows 0 kept 3 largest 1 seconds 0.0
+2 raw 9 max 2 rows 0 kept 9 largest 2 seconds 0.0
+3 raw 27 max 6 rows 0 kept 27 largest 6 seconds 0.0
+4 raw 81 max 12 rows 0 kept 81 largest 12 seconds 0.0
+5 raw 243 max 30 rows 0 kept 81 largest 12 seconds 0.0
+6 raw 243 max 30 rows 21 kept 66 largest 11 seconds 0.01
+7 raw 198 max 27 rows 38 kept 45 largest 8 seconds 0.02
+8 raw 131 max 20 rows 98 kept 53 largest 11 seconds 0.06
+9 raw 146 max 28 rows 265 kept 17 largest 5 seconds 0.15
+10 raw 39 max 13 rows 167 kept 11 largest 5 seconds 0.29
+11 raw 22 max 8 rows 358 kept 0 largest 0 seconds 0.52
+PASS xxx 4 zero by length 11
+fixed xxy after 4 positions
+1 raw 3 max 1 rows 0 kept 3 largest 1 seconds 0.0
+2 raw 9 max 2 rows 0 kept 9 largest 2 seconds 0.0
+3 raw 27 max 6 rows 0 kept 27 largest 6 seconds 0.0
+4 raw 81 max 12 rows 0 kept 81 largest 12 seconds 0.0
+5 raw 243 max 30 rows 0 kept 81 largest 12 seconds 0.0
+6 raw 243 max 30 rows 21 kept 66 largest 11 seconds 0.01
+7 raw 198 max 27 rows 38 kept 45 largest 8 seconds 0.02
+8 raw 135 max 20 rows 100 kept 55 largest 11 seconds 0.08
+9 raw 163 max 28 rows 328 kept 21 largest 5 seconds 0.23
+10 raw 59 max 13 rows 281 kept 18 largest 5 seconds 0.46
+11 raw 49 max 10 rows 1158 kept 1 largest 1 seconds 1.05
+12 raw 3 max 1 rows 1034 kept 0 largest 0 seconds 1.71
+PASS xxy 4 zero by length 12
+fixed xyx after 4 positions
+1 raw 3 max 1 rows 0 kept 3 largest 1 seconds 0.0
+2 raw 9 max 2 rows 0 kept 9 largest 2 seconds 0.0
+3 raw 27 max 6 rows 0 kept 27 largest 6 seconds 0.0
+4 raw 81 max 12 rows 0 kept 81 largest 12 seconds 0.0
+5 raw 243 max 30 rows 0 kept 81 largest 12 seconds 0.0
+6 raw 243 max 30 rows 21 kept 66 largest 11 seconds 0.01
+7 raw 198 max 27 rows 38 kept 45 largest 8 seconds 0.02
+8 raw 135 max 20 rows 120 kept 48 largest 11 seconds 0.06
+9 raw 144 max 27 rows 356 kept 9 largest 3 seconds 0.16
+10 raw 27 max 7 rows 300 kept 9 largest 3 seconds 0.33
+11 raw 24 max 6 rows 890 kept 1 largest 1 seconds 0.72
+12 raw 2 max 1 rows 708 kept 0 largest 0 seconds 1.16
+PASS xyx 4 zero by length 12
+fixed xyy after 4 positions
+1 raw 3 max 1 rows 0 kept 3 largest 1 seconds 0.0
+2 raw 9 max 2 rows 0 kept 9 largest 2 seconds 0.0
+3 raw 27 max 6 rows 0 kept 27 largest 6 seconds 0.0
+4 raw 81 max 12 rows 0 kept 81 largest 12 seconds 0.0
+5 raw 243 max 30 rows 0 kept 81 largest 12 seconds 0.0
+6 raw 243 max 30 rows 21 kept 66 largest 11 seconds 0.01
+7 raw 198 max 27 rows 38 kept 45 largest 8 seconds 0.02
+8 raw 135 max 20 rows 120 kept 48 largest 11 seconds 0.07
+9 raw 144 max 27 rows 379 kept 9 largest 3 seconds 0.18
+10 raw 27 max 7 rows 311 kept 6 largest 2 seconds 0.48
+11 raw 18 max 4 rows 925 kept 1 largest 1 seconds 0.99
+12 raw 3 max 1 rows 1257 kept 0 largest 0 seconds 1.66
+PASS xyy 4 zero by length 12
+fixed xyz after 4 positions
+1 raw 3 max 1 rows 0 kept 3 largest 1 seconds 0.0
+2 raw 9 max 2 rows 0 kept 9 largest 2 seconds 0.0
+3 raw 27 max 6 rows 0 kept 27 largest 6 seconds 0.0
+4 raw 81 max 12 rows 0 kept 81 largest 12 seconds 0.0
+5 raw 243 max 30 rows 0 kept 81 largest 12 seconds 0.0
+6 raw 243 max 30 rows 21 kept 66 largest 11 seconds 0.01
+7 raw 198 max 27 rows 38 kept 45 largest 8 seconds 0.02
+8 raw 135 max 20 rows 120 kept 48 largest 11 seconds 0.07
+9 raw 144 max 27 rows 405 kept 9 largest 3 seconds 0.19
+10 raw 27 max 7 rows 452 kept 6 largest 2 seconds 0.43
+11 raw 18 max 4 rows 1259 kept 1 largest 1 seconds 1.09
+12 raw 3 max 1 rows 1681 kept 0 largest 0 seconds 1.95
+PASS xyz 4 zero by length 12
+fixed xx after 5 positions
+1 raw 3 max 1 rows 0 kept 3 largest 1 seconds 0.0
+2 raw 9 max 2 rows 0 kept 9 largest 2 seconds 0.0
+3 raw 27 max 6 rows 0 kept 27 largest 6 seconds 0.0
+4 raw 81 max 12 rows 0 kept 81 largest 12 seconds 0.0
+5 raw 243 max 30 rows 0 kept 243 largest 30 seconds 0.0
+6 raw 729 max 90 rows 28 kept 222 largest 29 seconds 0.01
+7 raw 666 max 87 rows 55 kept 188 largest 26 seconds 0.03
+8 raw 558 max 78 rows 161 kept 417 largest 64 seconds 0.11
+9 raw 1218 max 146 rows 586 kept 784 largest 113 seconds 0.36
+10 raw 2224 max 284 rows 1945 kept 1039 largest 171 seconds 1.26
+11 raw 2785 max 443 rows 4697 kept 980 largest 224 seconds 4.23
+12 raw 2298 max 612 rows 9505 kept 191 largest 111 seconds 11.7
+13 raw 382 max 151 rows 11046 kept 0 largest 0 seconds 17.82
+PASS xx 5 zero by length 13
+fixed xy after 5 positions
+1 raw 3 max 1 rows 0 kept 3 largest 1 seconds 0.0
+2 raw 9 max 2 rows 0 kept 9 largest 2 seconds 0.0
+3 raw 27 max 6 rows 0 kept 27 largest 6 seconds 0.0
+4 raw 81 max 12 rows 0 kept 81 largest 12 seconds 0.0
+5 raw 243 max 30 rows 0 kept 243 largest 30 seconds 0.0
+6 raw 729 max 90 rows 28 kept 222 largest 29 seconds 0.01
+7 raw 666 max 87 rows 55 kept 188 largest 26 seconds 0.03
+8 raw 564 max 78 rows 188 kept 411 largest 64 seconds 0.12
+9 raw 1230 max 145 rows 670 kept 727 largest 106 seconds 0.38
+10 raw 2163 max 277 rows 2271 kept 776 largest 148 seconds 1.35
+11 raw 2288 max 349 rows 6314 kept 202 largest 64 seconds 4.23
+12 raw 591 max 152 rows 14290 kept 2 largest 1 seconds 9.38
+13 raw 6 max 2 rows 15046 kept 0 largest 0 seconds 14.25
+PASS xy 5 zero by length 13
+PASS all projected cases.

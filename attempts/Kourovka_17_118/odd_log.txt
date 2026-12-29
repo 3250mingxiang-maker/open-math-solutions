@@ -1,0 +1,23 @@
+D 21200 seed 718
+incidence time 20.08
+prefix 7 rows 462 expansion estimate 5544 time 0.16
+prefix 7 raw rows 462 nonempty 462 time 20.28
+prefix 9 rows 1638 expansion estimate 263760 time 0.63
+prefix 9 raw rows 1638 nonempty 1638 time 21.12
+prefix 11 rows 2899 expansion estimate 3740160 time 1.57
+prefix 11 raw rows 2899 nonempty 2899 time 23.81
+prefix 13 rows 4283 expansion estimate 34538868 time 2.88
+prefix 13 raw rows 4283 nonempty 4283 time 36.08
+prefix 15 rows 5745 expansion estimate 250722864 time 4.64
+  15 512 41.85
+  15 1024 42.53
+  15 1536 46.02
+  15 2048 50.7
+  15 2560 54.97
+  15 3072 57.72
+  15 3584 61.98
+  15 4096 69.48
+  15 4608 78.8
+  15 5120 86.92
+  15 5632 94.41
+prefix 15 raw rows 5745 nonempty 5745 time 96.04

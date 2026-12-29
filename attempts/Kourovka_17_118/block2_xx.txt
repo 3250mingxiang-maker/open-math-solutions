@@ -1,0 +1,15 @@
+fixed xx after 2 positions
+1 raw 3 max 1 rows 0 kept 3 largest 1 seconds 0.0
+2 raw 9 max 2 rows 0 kept 9 largest 2 seconds 0.0
+3 raw 27 max 6 rows 0 kept 9 largest 2 seconds 0.0
+4 raw 27 max 6 rows 0 kept 9 largest 2 seconds 0.0
+5 raw 27 max 6 rows 0 kept 27 largest 6 seconds 0.0
+6 raw 81 max 12 rows 15 kept 66 largest 11 seconds 0.01
+7 raw 198 max 27 rows 38 kept 164 largest 24 seconds 0.02
+8 raw 488 max 72 rows 183 kept 349 largest 58 seconds 0.07
+9 raw 1022 max 130 rows 554 kept 784 largest 113 seconds 0.23
+10 raw 2224 max 284 rows 1927 kept 1534 largest 226 seconds 0.91
+11 raw 4145 max 607 rows 5911 kept 2473 largest 412 seconds 4.13
+12 raw 6193 max 1234 rows 16706 kept 2774 largest 824 seconds 22.43
+13 raw 6136 max 1614 rows 31025 kept 1058 largest 462 seconds 99.61
+14 raw 2116 max 924 rows 46011 kept 0 largest 0 seconds 194.19

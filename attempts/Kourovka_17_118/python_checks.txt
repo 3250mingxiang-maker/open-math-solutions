@@ -1,0 +1,34 @@
+python -B explore.py
+p=2 cycle: 16 elements, 4 with nonidentity power, forced index 4
+p=2 polarization: 2 tuples, 1 nonzero
+p=3 cycle: 19683 elements, 5832 with nonidentity power, forced index 27
+p=3 polarization: 9 tuples, 4 nonzero
+p=5 cycle: 3125 edge vectors, 1024 with nonidentity power, forced index 3125
+p=5 polarization: 625 tuples, 256 nonzero
+p=2: inconsistent restricted norm system at row 7, rank 4
+p=3: inconsistent restricted norm system at row 59, rank 15
+p=5: 31338 nonzero equations, 251 unknowns, rank 149, certificate support 77
+python -B verify_norm5.py
+PASS: 32379 context/subsequence identities mod 5, 251 input words
+N(g) = a^4 b^4 Z in the quotient by the two-sided annihilator of the functional.
+Degree 9 lower-bound certificate verified. No claim for unbounded degree.
+python -B verify_top.py
+PASS p=5: 32 coefficients, 167 substrings, 251 inputs x 83 nontrivial contexts, index 1953125
+PASS p=7: 50 coefficients, 790 substrings, 3431 inputs x 127 nontrivial contexts, index 96889010407
+python -B verify_extraction.py
+UT(3,2): all 8 group elements, 2 bad, extracted exponents (1, 1)
+UT(4,3): all 729 group elements, 216 bad, extracted exponents (0, 0, 1, 1, 1)
+UT(3,3) scalar-homogeneous stress tests: 37 tables, degree distribution {5: 33, 3: 4}
+UT(3,5) scalar-homogeneous stress tests: 55 tables, degree distribution {9: 55}
+UT(3,7) scalar-homogeneous stress tests: 81 tables, degree distribution {13: 81}
+Line support p=2, k=1: bad 1/4, degree 2
+Line support p=3, k=1: bad 2/9, degree 3
+Line support p=5, k=2: bad 4/125, degree 9
+Line support p=7, k=2: bad 6/343, degree 13
+python -B verify_near_miss.py
+PASS: near miss satisfies 19626 relevant checks on 6 permutations.
+REJECTED as a certificate: input xzyxz, context (xxxx,yzzzzz), value 4 instead of 0 mod 7.
+REJECTED 3841-term candidate: input yxzyyzx, context (empty,xyyyyyzzzz), value 2 instead of 0 mod 7.
+python -B cube_proof.py
+Checked 14 free-group reductions and generated the p = 3 proof.
+PASS: generation preserved the verified Lean source byte-for-byte.

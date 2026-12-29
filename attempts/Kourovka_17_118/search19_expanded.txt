@@ -1,0 +1,2 @@
+prefix=3 suffix=3 separated=False columns=18480 inputs=32
+Ranks by window length 6 to 18: 11907 13872 16622 17809 INCONSISTENT at window 10, full homogeneous rank 18480

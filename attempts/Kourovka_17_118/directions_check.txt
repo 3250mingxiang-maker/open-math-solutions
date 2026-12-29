@@ -1,0 +1,5 @@
+projective points 2801 function dimensions [(1, 5), (7, 325), (13, 1330), (19, 1015), (25, 126)]
+checked lower/dual orthogonality 337050 and full top/dual pairing 15876 rank 126
+three slices Counter({0: 1772, 1: 686, 5: 343}) nonzero top moments [((1, 6, 6, 6, 6), 5), ((3, 4, 6, 6, 6), 5), ((5, 2, 6, 6, 6), 5)]
+bounds in projective dimensions 1..4 [3, 21, 147, 1029]
+PASS polynomial checks only. Membership in the cover is untested.

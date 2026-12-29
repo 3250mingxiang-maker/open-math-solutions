@@ -1,0 +1,5 @@
+prefix=3 suffix=3 separated=False columns=18480 inputs=12
+Ranks by window length 6 to 18: 11907 13872 16517 16926 17543 17752 17914 17978 18003 18007 18012 18016 18021 
+SUBSYSTEM consistent, support 3841
+PASS 155520 relevant equations on 12 inputs only
+REJECTED on input yxzyyzx, context ('', 'xyyyyyzzzz'), observed 2, expected 0

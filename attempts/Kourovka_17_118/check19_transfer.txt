@@ -1,0 +1,5 @@
+PASS eight pullbacks on 2401 points: support 6, line size 7, quotient 343
+PASS six-variable polarization on all 117649 tuples. Output counts [(0, 70993), (1, 7776), (2, 7776), (3, 7776), (4, 7776), (5, 7776), (6, 7776)]
+algebra dimension upper bounds by length [1, 3, 9, 27, 81, 243, 729, 2184, 6510, 19194, 51660, 17472, 5103, 1458, 405, 108, 27, 6, 1]
+PASS total <= 105221 affine log7 order <= 210441 line group log7 order <= 1683493
+PASS characteristic lower bound 11398895185373143 next target 1341068619663964900807

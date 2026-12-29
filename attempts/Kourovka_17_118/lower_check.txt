@@ -1,0 +1,6 @@
+'Kourovka.«17.118».Lower.lower_at_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«17.118».Lower.hughes_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«17.118».Lower.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«17.118».Lower.no_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«17.118».Lower.power_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«17.118».Lower.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]

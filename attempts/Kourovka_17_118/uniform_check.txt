@@ -1,0 +1,6 @@
+'Kourovka.«17.118».Uniform.split_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«17.118».Uniform.powers_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«17.118».Uniform.powers_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«17.118».Uniform.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«17.118».Uniform.norm_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«17.118».Uniform.norm_six' depends on axioms: [propext, Classical.choice, Quot.sound]

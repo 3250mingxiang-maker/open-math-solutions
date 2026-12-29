@@ -1,0 +1,72 @@
+{
+  "problem_id": "Kourovka_17_118",
+  "started_at": "2026-12-29T12:06:51.002626+00:00",
+  "effort": "max",
+  "model": "gpt-6.3-astra",
+  "fast": true,
+  "min_minutes": 60,
+  "max_rounds": 6,
+  "original_lean_path": "E:\\AI\\open-math-hunter\\datasets\\formal-conjectures\\FormalConjectures\\Kourovka\\17_118.lean",
+  "original_lean_sha256": "d3106f66b7802ceeb35facfd8d6edb2ec00e90560a72f6b8920b9eb4869fd06a",
+  "candidate": {
+    "id": "Kourovka_17_118",
+    "lean": {
+      "rel_path": "Kourovka/17_118.lean",
+      "abs_path": "E:\\AI\\open-math-hunter\\datasets\\formal-conjectures\\FormalConjectures\\Kourovka\\17_118.lean",
+      "source_group": "Kourovka",
+      "categories": [
+        "research open, question, AMS 20"
+      ],
+      "has_research_open": true,
+      "has_research_solved": false,
+      "theorems": [
+        "kourovka_17_118"
+      ],
+      "theorem_count": 1,
+      "sorry_count": 1,
+      "line_count": 48,
+      "uses_answer_sorry": false,
+      "computational_hints": [
+        "finite",
+        "prime"
+      ],
+      "ultra_hard_hints": [],
+      "doc_snippet": "# Conjecture 17.118 by E. I. Khukhro *Reference:* [The Kourovka Notebook](https://arxiv.org/abs/1401.0300v52), Problem 17.118."
+    },
+    "erdos": null,
+    "strict_open": true,
+    "tractability_score": 84.0
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "elapsed_sec": 3631.3,
+      "exit_code": 0,
+      "status": "PARTIAL_PROGRESS",
+      "progress_in_last_round": "steady_progress",
+      "hard_barrier": false,
+      "promising_next_angle": "At p=7, d=4, test whether x1^7 belongs to the span of the orbit of x2^7 under automorphisms fixing x1 in the finite p-cover of R(4,7). For the minimal-class lower direction, quotient the three-letter word spaces by lower-degree norm relations before imposing the (6,6,6) equations, allowing interleavings in both orders for every pair of letters."
+    },
+    {
+      "round": 2,
+      "elapsed_sec": 3605.3,
+      "exit_code": 0,
+      "status": "PARTIAL_PROGRESS",
+      "progress_in_last_round": "steady_progress",
+      "hard_barrier": false,
+      "promising_next_angle": "At p=7 test the single sorted Q_18 vector in multidegree (6,6,6) modulo the right ideal of Q_6 and Q_12 evaluations on Lie inputs, retaining all support patterns. Survival is equivalent to K_19 being new over K_7 and K_13, and implies B_7 >= 7^19. If it vanishes, a higher-class realization requires depth 25,31,... and a simple 56-dimensional Sym^5((F_7^4)^*) quotient of the additional Lie relations after removing lower-weight brackets, derivatives, substitutions of high-support relations and singular substitutions (Sections 9.3-9.4). At depth 25 and beta=(5,5,5,4) test (11,5,5,4) and (5,5,5,10) up to the indicated permutations."
+    },
+    {
+      "round": 3,
+      "elapsed_sec": 2187.6,
+      "exit_code": 0,
+      "status": "PARTIAL_PROGRESS",
+      "progress_in_last_round": "major_breakthrough",
+      "hard_barrier": false,
+      "promising_next_angle": "At p=7 the next rank is d=5. Test Q_24(x^6,y^6,z^6,w^6) modulo the six-, twelve- and eighteen-input Lie evaluations. Section 12.7 reduces the last family to 30 shapes in every rank for determinant functionals, and bounds the number of tests for every fixed distance below the target independently of rank. For the six-input rows use the generic bivector [x,y]+[z,w] and the vector x, reducing by their simultaneous stabilizer. The twelve-input family is the next intermediate constraint. An extension by separated shuffle products across a fixed alphabet split is impossible (Section 12.6). If class 25 fails, a higher-class realization needs depth 31,37,... and a 126-dimensional Sym^5((F_7^5)^*) quotient of the additional relations after the removals of Sections 9.3-9.4. At depth 31 and beta=(5,5,5,5,5) only permutations of (11,5,5,5,5) contribute. For the full conjecture one needs a uniform mechanism, not just more individual positive ranks."
+    }
+  ],
+  "finished_at": "2026-12-29T14:43:55.262527+00:00",
+  "total_elapsed_sec": 9424.3,
+  "exit_code": 0
+}

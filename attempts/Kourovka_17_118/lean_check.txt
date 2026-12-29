@@ -1,0 +1,8 @@
+'Kourovka.«17.118».Partial.kourovka_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«17.118».Partial.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«17.118».Partial.bounded_of_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«17.118».Partial.kourovka_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«17.118».Partial.deep_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«17.118».Partial.kourovka_of_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«17.118».Partial.hughes_deep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«17.118».Partial.hughes_class' depends on axioms: [propext, Classical.choice, Quot.sound]

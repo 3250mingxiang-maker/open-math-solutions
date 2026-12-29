@@ -1,0 +1,12 @@
+Testing p 3 k 2
+  full words 6 raw 0 retained 0 target nonzeros 0 -> 0
+PASS, survives = False seconds 0.0
+Testing p 5 k 2
+  full words 70 raw 22 retained 14 target nonzeros 19 -> 6
+PASS, survives = True seconds 0.03
+Testing p 7 k 2
+  full words 924 raw 612 retained 553 target nonzeros 537 -> 471
+PASS, survives = True seconds 1.43
+Testing p 5 k 3
+  full words 34650 raw 468 retained 98 target nonzeros 217 -> 0
+PASS, survives = False seconds 104.31
