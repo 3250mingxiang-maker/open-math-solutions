@@ -1,0 +1,11 @@
+PASS original theorem text against local reference, normalizing newlines
+PASS Lean sources and standard axiom reports 23
+PASS seeds, orders, minor indices and recorded results 26 44 uniform False rows 694 minors 38
+PASS seeds, orders, minor indices and recorded results 21 31 uniform True rows 1975 minors 22
+PASS total saved minor specifications 60
+PASS middle coefficient source and seven standard axiom reports
+PASS 16383 recorded integer rows and complete factor accounting for 4108 witnesses
+PASS generation, replay, support, rank, complement and switching logs 12
+PASS deterministic absorption source and nine standard axiom reports
+PASS Round 4 inequality, rearrangement, span and determinant logs
+PASS Round 4 metadata, manifest, Python syntax, tags 1..30 and links 123 files

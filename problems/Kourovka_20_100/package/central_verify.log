@@ -1,0 +1,11 @@
+500 certified at 1653 seconds 1.1
+1000 certified at 3618 seconds 5.4
+1500 certified at 5516 seconds 11.7
+2000 certified at 7534 seconds 21.4
+2500 certified at 9592 seconds 35.1
+3000 certified at 11624 seconds 52.0
+3500 certified at 13794 seconds 72.3
+4000 certified at 15883 seconds 94.0
+cases 4108 distribution {('near', 'complement', 1): 3406, ('near', 'middle', 1): 636, ('far', 'middle', 5): 1, ('near', 'middle', 3): 41, ('near', 'middle', 5): 20, ('near', 'middle', 7): 3, ('near', 'middle', 11): 1}
+largest complement check (7701, 15534, 30937)
+PASS all candidates through 16384 seconds 99.17

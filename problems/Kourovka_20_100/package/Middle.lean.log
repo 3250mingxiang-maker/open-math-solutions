@@ -1,0 +1,7 @@
+'Kourovka.«20.100».Middle.alternation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«20.100».Middle.sorted_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«20.100».Middle.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«20.100».Middle.survivor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«20.100».Middle.middle_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«20.100».Middle.coefficient_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«20.100».Middle.coefficient_test' depends on axioms: [propext, Classical.choice, Quot.sound]

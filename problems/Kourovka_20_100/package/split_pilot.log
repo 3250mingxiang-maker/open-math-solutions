@@ -1,0 +1,6 @@
+n 26 rows 14 bits 18231 gcd 12970 bits seconds 11.8
+n 26 rows 15 bits 18230 gcd 1 seconds 12.7
+n 27 rows 14 bits 19799 gcd 14093 bits seconds 58.83
+n 27 rows 15 bits 19796 gcd 1 seconds 63.9
+n 28 rows 15 bits 23178 gcd 16360 bits seconds 31.14
+n 28 rows 16 bits 23205 gcd 1 seconds 33.18

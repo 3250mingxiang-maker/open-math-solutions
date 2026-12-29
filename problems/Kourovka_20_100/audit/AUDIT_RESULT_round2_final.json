@@ -1,0 +1,15 @@
+{
+  "problem_id": "Kourovka_20_100",
+  "verdict": "VERIFIED_AFTER_FIXES",
+  "fatal_flaws": [],
+  "fixed_gaps": [
+    "Reproduction guide corrected to include Sections.lean and all 48 supplied axiom reports across eight auxiliary proof modules.",
+    "Preserved the official statement, including its sorry placeholder, as original.lean.txt outside the proof build after compiling and probing the submitted original.lean.",
+    "Made the existing size-two argument explicit in §9.2 and clarified the separate dependencies of the gap restriction and coefficient tests in §38.1. No mathematical or numerical repair was required."
+  ],
+  "remaining_gaps": [],
+  "citation_audit_passed": true,
+  "code_audit_passed": true,
+  "lean_audit_passed": true,
+  "summary": "I found no remaining mathematical gap in the paper proof for arbitrary admissible groups. Both full arithmetic replays passed, and all 17 corrected negative controls were rejected at their intended assertions. The eight proof modules compiled under Lean 4.36.0 and all 82 named proofs used only allowed axioms or none. The official reference theorem still depends on sorryAx, so this verdict does not certify an end-to-end Lean proof."
+}

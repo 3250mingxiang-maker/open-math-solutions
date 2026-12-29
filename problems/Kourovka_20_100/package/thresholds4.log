@@ -1,0 +1,13 @@
+PASS rounding variance, drift, tail, success probability, expected losses
+PASS centered fractional correction and minimum activation probability
+PASS lower and upper count tails for all request sizes at 2^56
+PASS marginal probabilities and collision bounds for lists of lengths 7, 5, 3
+PASS local, exceptional and ordinary event bounds and absorption capacity at 2^56
+PASS reserved palette and four-edge repair at 2^46
+PASS N >= 2^46, d/N >= 13/1000
+PASS N >= 2^48, d/N >= 1/100
+PASS N >= 2^55, d/N >= 3/1000
+PASS N >= 2^56, d/N >= 3/1000
+PASS N >= 2^60, d/N >= 1/800
+PASS N >= 2^80, d/N >= 1/24000
+PASS all Round 4 numerical inequalities

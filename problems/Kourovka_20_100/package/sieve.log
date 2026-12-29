@@ -1,0 +1,159 @@
+k 1 t 1 n_min 1 residual [] seconds 0.0
+k 2 t 2 n_min 2 residual [] seconds 0.0
+k 3 t 3 n_min 3 residual [] seconds 0.0
+k 4 t 4 n_min 4 residual [7] seconds 0.0
+k 5 t 5 n_min 5 residual [7, 17] seconds 0.0
+k 6 t 6 n_min 6 residual [] seconds 0.0
+k 7 t 7 n_min 7 residual [] seconds 0.0
+k 8 t 8 n_min 8 residual [11, 17] seconds 0.0
+k 9 t 9 n_min 9 residual [13] seconds 0.0
+k 10 t 10 n_min 10 residual [13] seconds 0.01
+k 11 t 11 n_min 11 residual [13] seconds 0.01
+k 12 t 12 n_min 12 residual [] seconds 0.03
+k 13 t 13 n_min 13 residual [] seconds 0.05
+k 14 t 14 n_min 14 residual [17] seconds 0.1
+k 15 t 15 n_min 15 residual [] seconds 0.22
+  initial bits 345
+  power 2 bits 1 residual 1
+k 16 t 16 n_min 16 residual [] seconds 0.53
+  initial bits 410
+  power 2 bits 1 residual 1
+k 17 t 17 n_min 17 residual [] seconds 1.29
+  initial bits 461
+  power 2 bits 1 residual 1
+k 18 t 18 n_min 18 residual [] seconds 2.71
+  initial bits 535
+  power 2 bits 1 residual 1
+k 19 t 19 n_min 19 residual [] seconds 6.36
+  initial bits 597
+  power 2 bits 10 residual 713
+  power 3 bits 10 residual 713
+  power 5 bits 10 residual 713
+  power 7 bits 5 residual 23
+k 20 t 20 n_min 20 residual [23] seconds 71.08
+k 2 t 3 n_min 4 residual [] seconds 71.08
+k 2 t 4 n_min 4 residual [] seconds 71.08
+k 2 t 5 n_min 5 residual [] seconds 71.08
+k 2 t 6 n_min 6 residual [] seconds 71.08
+k 2 t 7 n_min 7 residual [] seconds 71.08
+k 2 t 8 n_min 8 residual [] seconds 71.08
+k 2 t 9 n_min 9 residual [] seconds 71.08
+k 2 t 10 n_min 10 residual [] seconds 71.08
+k 2 t 11 n_min 11 residual [] seconds 71.08
+k 2 t 12 n_min 12 residual [] seconds 71.08
+k 2 t 13 n_min 13 residual [] seconds 71.08
+k 2 t 14 n_min 14 residual [] seconds 71.08
+k 2 t 15 n_min 15 residual [] seconds 71.08
+k 2 t 16 n_min 16 residual [] seconds 71.08
+k 2 t 17 n_min 17 residual [] seconds 71.08
+k 2 t 18 n_min 18 residual [] seconds 71.08
+k 2 t 19 n_min 19 residual [] seconds 71.08
+k 2 t 20 n_min 20 residual [] seconds 71.08
+k 3 t 4 n_min 6 residual [] seconds 71.08
+k 3 t 5 n_min 6 residual [] seconds 71.08
+k 3 t 6 n_min 6 residual [] seconds 71.08
+k 3 t 7 n_min 7 residual [] seconds 71.08
+k 3 t 8 n_min 8 residual [] seconds 71.08
+k 3 t 9 n_min 9 residual [] seconds 71.08
+k 3 t 10 n_min 10 residual [] seconds 71.08
+k 3 t 11 n_min 11 residual [] seconds 71.08
+k 3 t 12 n_min 12 residual [] seconds 71.08
+k 3 t 13 n_min 13 residual [] seconds 71.08
+k 3 t 14 n_min 14 residual [] seconds 71.08
+k 3 t 15 n_min 15 residual [] seconds 71.08
+k 3 t 16 n_min 16 residual [] seconds 71.08
+k 3 t 17 n_min 17 residual [] seconds 71.08
+k 3 t 18 n_min 18 residual [] seconds 71.08
+k 3 t 19 n_min 19 residual [] seconds 71.08
+k 3 t 20 n_min 20 residual [] seconds 71.08
+k 4 t 5 n_min 8 residual [] seconds 71.08
+k 4 t 6 n_min 8 residual [] seconds 71.08
+k 4 t 7 n_min 8 residual [] seconds 71.08
+k 4 t 8 n_min 8 residual [] seconds 71.08
+k 4 t 9 n_min 9 residual [] seconds 71.08
+k 4 t 10 n_min 10 residual [] seconds 71.08
+k 4 t 11 n_min 11 residual [] seconds 71.08
+k 4 t 12 n_min 12 residual [] seconds 71.08
+k 4 t 13 n_min 13 residual [] seconds 71.08
+k 4 t 14 n_min 14 residual [] seconds 71.08
+k 4 t 15 n_min 15 residual [] seconds 71.08
+k 4 t 16 n_min 16 residual [] seconds 71.08
+k 4 t 17 n_min 17 residual [] seconds 71.08
+k 4 t 18 n_min 18 residual [] seconds 71.08
+k 4 t 19 n_min 19 residual [] seconds 71.08
+k 4 t 20 n_min 20 residual [] seconds 71.08
+k 5 t 6 n_min 10 residual [] seconds 71.08
+k 5 t 7 n_min 10 residual [] seconds 71.08
+k 5 t 8 n_min 10 residual [13] seconds 71.08
+k 5 t 9 n_min 10 residual [13] seconds 71.08
+k 5 t 10 n_min 10 residual [] seconds 71.08
+k 5 t 11 n_min 11 residual [] seconds 71.08
+k 5 t 12 n_min 12 residual [] seconds 71.08
+k 5 t 13 n_min 13 residual [] seconds 71.08
+k 5 t 14 n_min 14 residual [] seconds 71.08
+k 5 t 15 n_min 15 residual [] seconds 71.08
+k 5 t 16 n_min 16 residual [] seconds 71.08
+k 5 t 17 n_min 17 residual [19] seconds 71.08
+k 5 t 18 n_min 18 residual [] seconds 71.08
+k 5 t 19 n_min 19 residual [] seconds 71.08
+k 5 t 20 n_min 20 residual [] seconds 71.08
+k 6 t 7 n_min 12 residual [] seconds 71.08
+k 6 t 8 n_min 12 residual [] seconds 71.08
+k 6 t 9 n_min 12 residual [] seconds 71.08
+k 6 t 10 n_min 12 residual [] seconds 71.08
+k 6 t 11 n_min 12 residual [] seconds 71.08
+k 6 t 12 n_min 12 residual [] seconds 71.08
+k 6 t 13 n_min 13 residual [] seconds 71.08
+k 6 t 14 n_min 14 residual [19] seconds 71.08
+k 6 t 15 n_min 15 residual [] seconds 71.09
+k 6 t 16 n_min 16 residual [] seconds 71.09
+k 6 t 17 n_min 17 residual [] seconds 71.09
+k 6 t 18 n_min 18 residual [] seconds 71.09
+k 6 t 19 n_min 19 residual [23] seconds 71.09
+k 6 t 20 n_min 20 residual [] seconds 71.09
+k 7 t 8 n_min 14 residual [] seconds 71.09
+k 7 t 9 n_min 14 residual [] seconds 71.09
+k 7 t 10 n_min 14 residual [] seconds 71.09
+k 7 t 11 n_min 14 residual [] seconds 71.09
+k 7 t 12 n_min 14 residual [] seconds 71.09
+k 7 t 13 n_min 14 residual [] seconds 71.09
+k 7 t 14 n_min 14 residual [23] seconds 71.09
+k 7 t 15 n_min 15 residual [] seconds 71.09
+k 7 t 16 n_min 16 residual [] seconds 71.09
+k 7 t 17 n_min 17 residual [] seconds 71.09
+k 7 t 18 n_min 18 residual [23] seconds 71.09
+k 7 t 19 n_min 19 residual [] seconds 71.09
+k 7 t 20 n_min 20 residual [] seconds 71.09
+k 8 t 9 n_min 16 residual [] seconds 71.09
+k 8 t 10 n_min 16 residual [] seconds 71.09
+k 8 t 11 n_min 16 residual [] seconds 71.09
+k 8 t 12 n_min 16 residual [] seconds 71.09
+k 8 t 13 n_min 16 residual [] seconds 71.09
+k 8 t 14 n_min 16 residual [] seconds 71.09
+k 8 t 15 n_min 16 residual [] seconds 71.1
+k 8 t 16 n_min 16 residual [] seconds 71.1
+k 8 t 17 n_min 17 residual [] seconds 71.1
+k 8 t 18 n_min 18 residual [] seconds 71.1
+k 8 t 19 n_min 19 residual [] seconds 71.1
+k 8 t 20 n_min 20 residual [] seconds 71.1
+k 9 t 10 n_min 18 residual [] seconds 71.1
+k 9 t 11 n_min 18 residual [] seconds 71.11
+k 9 t 12 n_min 18 residual [] seconds 71.11
+k 9 t 13 n_min 18 residual [] seconds 71.11
+k 9 t 14 n_min 18 residual [] seconds 71.11
+k 9 t 15 n_min 18 residual [] seconds 71.11
+k 9 t 16 n_min 18 residual [23] seconds 71.11
+k 9 t 17 n_min 18 residual [] seconds 71.12
+k 9 t 18 n_min 18 residual [] seconds 71.12
+k 9 t 19 n_min 19 residual [] seconds 71.12
+k 9 t 20 n_min 20 residual [] seconds 71.12
+k 10 t 11 n_min 20 residual [] seconds 71.12
+k 10 t 12 n_min 20 residual [] seconds 71.13
+k 10 t 13 n_min 20 residual [] seconds 71.13
+k 10 t 14 n_min 20 residual [] seconds 71.13
+k 10 t 15 n_min 20 residual [23] seconds 71.13
+k 10 t 16 n_min 20 residual [] seconds 71.13
+k 10 t 17 n_min 20 residual [] seconds 71.14
+k 10 t 18 n_min 20 residual [] seconds 71.14
+k 10 t 19 n_min 20 residual [] seconds 71.14
+k 10 t 20 n_min 20 residual [] seconds 71.14

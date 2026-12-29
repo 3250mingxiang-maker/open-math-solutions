@@ -1,0 +1,5 @@
+N/n >= 2 n >= 2^ 34 levels 2 sample 55 z 0.4825 union bound 0.75061853 cap 9243
+N/n >= 3/2 n >= 2^ 46 levels 3 sample 100 z 0.47362963 union bound 0.7935291 cap 3030303
+N/n >= 5/4 n >= 2^ 76 levels 6 sample 155 z 0.47612224 union bound 0.25680799 cap 41871876183543
+N/n >= 10/9 n >= 2^ 135 levels 12 sample 365 z 0.48334927 union bound 0.99202165 cap 16820043281911884879053468809023
+PASS all directed switching inequalities

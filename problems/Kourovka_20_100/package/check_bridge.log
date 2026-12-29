@@ -1,0 +1,4 @@
+PASS full exponent sums through 7 cases 202
+PASS arbitrary tag vectors 45
+PASS signed tag lists 2..14
+PASS raised lists, integer constants [(4, -2), (6, -1), (8, 2), (10, -5), (12, -6), (14, 19)]

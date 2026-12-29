@@ -1,0 +1,13 @@
+PASS interval 399 600 minimum margins x 10^6 5575 21715 length 623
+PASS interval 600 700 minimum margins x 10^6 3170 34004 length 467
+PASS interval 700 760 minimum margins x 10^6 1342 26941 length 503
+PASS interval 760 800 minimum margins x 10^6 1588 22090 length 471
+PASS interval 800 840 minimum margins x 10^6 1823 23510 length 436
+PASS interval 840 870 minimum margins x 10^6 1397 26027 length 316
+PASS interval 870 900 minimum margins x 10^6 287 25103 length 323
+PASS interval 900 915 minimum margins x 10^6 1868 15934 length 340
+PASS interval 915 920 minimum margins x 10^6 4099 16107 length 340
+PASS interval 920 930 minimum margins x 10^6 2488 20514 length 336
+PASS interval 930 940 minimum margins x 10^6 4281 24348 length 306
+PASS interval 940 955 minimum margins x 10^6 3563 18308 length 309
+PASS independent moment and convex endpoint tests, densities .399 to .955

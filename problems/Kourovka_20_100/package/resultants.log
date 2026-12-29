@@ -1,0 +1,85 @@
+   q 2 bits 12 small 2401
+k 3 exceptional [] seconds 0.09
+   q 2 bits 60 small 692507159371165411
+   q 3 bits 7 small 91
+k 4 exceptional [[7, 4]] seconds 0.09
+   q 2 bits 215 small -
+   q 3 bits 65 small 25289870572755514453
+   q 5 bits 44 small 16374242758783
+   q 7 bits 44 small 16374242758783
+   q 11 bits 44 small 16374242758783
+   q 13 bits 44 small 16374242758783
+k 5 exceptional [[7, 5], [13, 9]] seconds 0.12
+   q 2 bits 500 small -
+   q 3 bits 33 small 4876876433
+   q 5 bits 12 small 2717
+k 6 exceptional [[11, 9], [13, 9], [19, 14]] seconds 0.14
+   q 2 bits 899 small -
+   q 3 bits 23 small 7054567
+k 7 exceptional [] seconds 0.15
+   q 2 bits 1668 small -
+   q 3 bits 42 small 3616134286193
+   q 5 bits 13 small 4433
+   q 7 bits 8 small 143
+k 8 exceptional [[11, 9], [13, 9]] seconds 0.18
+   q 2 bits 2597 small -
+   q 3 bits 65 small 21021493829805503177
+   q 5 bits 21 small 2093663
+k 9 exceptional [[13, 9]] seconds 0.21
+   q 2 bits 4034 small -
+   q 3 bits 157 small -
+   q 5 bits 129 small -
+   q 7 bits 123 small -
+   q 11 bits 123 small -
+   q 13 bits 123 small -
+k 10 exceptional [[13, 10], [13, 11]] seconds 0.58
+   q 2 bits 5839 small -
+   q 3 bits 143 small -
+   q 5 bits 133 small -
+   q 7 bits 133 small -
+   q 11 bits 126 small -
+   q 13 bits 126 small -
+k 11 exceptional [[13, 11]] seconds 1.3
+   q 2 bits 8286 small -
+   q 3 bits 9 small 361
+k 12 exceptional [] seconds 1.42
+   q 2 bits 10808 small -
+   q 3 bits 50 small 571128894456319
+   q 5 bits 6 small 61
+   q 7 bits 1 small 1
+k 13 exceptional [] seconds 2.23
+   q 2 bits 14801 small -
+   q 3 bits 54 small 17597886785815253
+   q 5 bits 22 small 2466887
+   q 7 bits 5 small 17
+k 14 exceptional [[17, 14]] seconds 3.76
+   q 2 bits 18983 small -
+   q 3 bits 72 small -
+   q 5 bits 51 small 1582700182091879
+   q 7 bits 31 small 1713767399
+k 15 exceptional [[71, 36]] seconds 6.62
+   q 2 bits 23713 small -
+   q 3 bits 90 small -
+   q 5 bits 31 small 2102411807
+   q 7 bits 17 small 92207
+k 16 exceptional [[211, 202]] seconds 11.98
+   q 2 bits 29549 small -
+   q 3 bits 56 small 50467629214911793
+   q 5 bits 28 small 246437011
+   q 7 bits 1 small 1
+k 17 exceptional [] seconds 22.22
+   q 2 bits 37157 small -
+   q 3 bits 89 small -
+   q 5 bits 18 small 202771
+   q 7 bits 8 small 211
+k 18 exceptional [[211, 202]] seconds 43.49
+   q 2 bits 44394 small -
+   q 3 bits 30 small 817792741
+   q 5 bits 15 small 29791
+   q 7 bits 1 small 1
+k 19 exceptional [] seconds 92.05
+   q 2 bits 54432 small -
+   q 3 bits 79 small -
+   q 5 bits 46 small 52597962912767
+   q 7 bits 14 small 12167
+k 20 exceptional [[23, 20], [23, 21]] seconds 189.07

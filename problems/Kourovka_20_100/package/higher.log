@@ -1,0 +1,12 @@
+k 21 P1 stripped bits 672 seconds 6.19
+q 2 residual 1 seconds 19.11
+PASS k 21 exceptions [] seconds 19.11
+k 22 P1 stripped bits 741 seconds 13.26
+q 2 residual 1 seconds 39.71
+PASS k 22 exceptions [] seconds 39.71
+k 23 P1 stripped bits 845 seconds 32.83
+q 2 residual 1 seconds 105.15
+PASS k 23 exceptions [] seconds 105.15
+k 24 P1 stripped bits 929 seconds 72.33
+q 2 residual 1 seconds 235.53
+PASS k 24 exceptions [] seconds 235.53

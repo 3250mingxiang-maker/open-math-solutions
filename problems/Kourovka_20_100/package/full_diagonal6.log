@@ -1,0 +1,7 @@
+replayed 500 primes 167 witnesses 36.44
+replayed 1000 primes 409 witnesses 111.93
+replayed 1500 primes 628 witnesses 227.25
+replayed 2000 primes 780 witnesses 345.3
+replayed 2500 primes 838 witnesses 449.29
+replayed 3000 primes 867 witnesses 548.95
+PASS replay 2 163841 primes 3104 pairs 59911908 whole rows 3104 witnesses 867 powers {1: 437, 3: 214, 5: 154, 7: 45, 11: 16, 13: 1} seconds 569.23

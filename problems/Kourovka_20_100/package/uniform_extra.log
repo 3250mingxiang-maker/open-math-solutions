@@ -1,0 +1,12 @@
+21 trial 1 width 65 rows 99 detbits 47516 residual 47516 bits s 1.0
+21 trial 2 width 65 rows 99 detbits 47461 residual 6436343 s 1.61
+PASS uniform 21
+27 trial 1 width 104 rows 154 detbits 141568 residual 141568 bits s 14.99
+27 trial 2 width 104 rows 154 detbits 141512 residual 594823321 s 22.97
+PASS uniform 27
+28 trial 1 width 209 rows 252 detbits 304425 residual 304425 bits s 120.42
+28 trial 2 width 209 rows 252 detbits 304033 residual 1 s 224.48
+PASS uniform 28
+29 trial 1 width 119 rows 165 detbits 193078 residual 193078 bits s 37.86
+29 trial 2 width 119 rows 165 detbits 193059 residual 27512614111 s 55.53
+PASS uniform 29

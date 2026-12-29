@@ -1,0 +1,23 @@
+through 1024 near 265 far 1 seconds 0.5
+through 2048 near 517 far 1 seconds 2.5
+through 3072 near 775 far 1 seconds 8.6
+through 4096 near 1000 far 1 seconds 20.2
+through 5120 near 1244 far 1 seconds 39.0
+through 6144 near 1488 far 1 seconds 64.8
+through 7168 near 1710 far 1 seconds 101.1
+through 8192 near 1932 far 1 seconds 148.1
+through 9216 near 2136 far 1 seconds 202.2
+through 10240 near 2371 far 1 seconds 255.4
+through 11264 near 2592 far 1 seconds 305.3
+through 12288 near 2822 far 1 seconds 353.7
+through 13312 near 3043 far 1 seconds 395.8
+through 14336 near 3238 far 1 seconds 431.9
+through 15360 near 3472 far 1 seconds 460.2
+through 16384 near 3689 far 1 seconds 478.9
+PASS integer sieve 16384 near 3689 far 1
+PASS independent complete integer rows through 256
+witnesses 1000 seconds 0.7
+witnesses 2000 seconds 2.9
+witnesses 3000 seconds 7.2
+witnesses 4000 seconds 13.6
+PASS all recorded factors and 4108 modular witnesses {('complement', 1): 3406, ('middle', 1): 636, ('middle', 5): 21, ('middle', 3): 41, ('middle', 7): 3, ('middle', 11): 1} seconds 14.5

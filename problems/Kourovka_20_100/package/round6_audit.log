@@ -1,0 +1,6 @@
+PASS exact original statement, seven Lean builds and 45 standard axiom reports
+PASS small integer and witness record counts
+PASS independently counted complements {'even': 3071, 'odd': 3070, 'short': 4709381} and all 25 exceptional powered coefficients
+PASS count from (42) 3104 primes 59911908 pairs, full differential replay recorded
+PASS certificate rows, cycle lengths, comparison runs and replay records
+PASS metadata and 174 files, links, equations 1..54 and Python syntax

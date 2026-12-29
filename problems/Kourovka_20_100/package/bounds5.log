@@ -1,0 +1,20 @@
+PASS log, angle, interval Fourier bound at 2^22
+PASS sparse palette q <= 1/10000 lambda < 21/40 k 7 t 37/1000
+PASS sparse palette q <= 1/40 lambda < 527/1000 k 9 t 21/1000
+PASS sparse palette q <= 9/200 lambda < 57/100 k 9 t 9/500
+PASS larger palettes, 325 intervals of q from .045 to .37, lambda < .4155
+PASS two owners a >= 9999/10000 lambda 21/40 L0 190 steps [159, 10, 3, 5]
+PASS two owners a >= 39/40 lambda 527/1000 L0 100 steps [80, 3, 2, 3]
+PASS two owners a >= 191/200 lambda 57/100 L0 100 steps [89, 3, 3, 4]
+PASS three owners q >= 9/200 cut 67/1000 steps per direction 320
+PASS three owners q >= 3/10 cut 27/1000 steps per direction 520
+PASS three owners q >= 7/20 cut 41/2500 steps per direction 1120
+PASS directed a <= 11/20 level 1 L 23 C 1659 margin > 3288
+PASS directed a <= 11/20 level 2 L 23 C 72 margin > 4320
+PASS directed a <= 3/5 level 1 L 25 C 2577 margin > 3338
+PASS directed a <= 3/5 level 2 L 33 C 102 margin > 1701
+PASS directed a <= 31/50 level 1 L 30 C 3909 margin > 1434
+PASS directed a <= 31/50 level 2 L 42 C 129 margin > 852
+PASS directed a <= 63/100 level 1 L 34 C 6618 margin > 100
+PASS directed a <= 63/100 level 2 L 63 C 192 margin > 126
+PASS all Round 5 numerical inequalities

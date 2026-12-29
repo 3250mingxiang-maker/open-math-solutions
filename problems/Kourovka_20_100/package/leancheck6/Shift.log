@@ -1,0 +1,5 @@
+'Kourovka.«20.100».Shift.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«20.100».Shift.zero_if_repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«20.100».Shift.reorder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«20.100».Shift.base_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«20.100».Shift.rank_test' depends on axioms: [propext, Classical.choice, Quot.sound]

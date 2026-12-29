@@ -1,0 +1,18 @@
+N 2 p 2003 root 2002 orbits 1
+N 3 p 3001 root 934 orbits 2
+N 4 p 4001 root 899 orbits 4
+N 5 p 5011 root 273 orbits 6
+N 6 p 6007 root 78 orbits 12
+N 7 p 7001 root 1150 orbits 18
+N 8 p 8009 root 2017 orbits 34
+N 9 p 9001 root 1015 orbits 58
+N 10 p 10061 root 1934 orbits 106
+N 11 p 11177 root 1746 orbits 186
+N 12 p 12037 root 602 orbits 350
+N 13 p 13001 root 417 orbits 630
+N 14 p 14029 root 3810 orbits 1180
+N 15 p 15031 root 332 orbits 2190
+N 16 p 16001 root 83 orbits 4114
+N 17 p 17137 root 1274 orbits 7710
+N 18 p 18127 root 3993 orbits 14600
+PASS full rank modulo constants 31201 orbits covering 524097 sets

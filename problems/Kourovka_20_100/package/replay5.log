@@ -1,0 +1,2 @@
+replayed 500 primes 167 witnesses 8.6
+PASS replay 2 65537 primes 996 pairs 18470849 whole rows 32 witnesses 406 powers {1: 211, 3: 107, 5: 62, 7: 20, 11: 5, 13: 1} seconds 28.06

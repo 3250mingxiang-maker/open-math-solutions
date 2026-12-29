@@ -1,0 +1,6 @@
+PASS independent complete integer rows through 2048
+witnesses 1000 seconds 5.8
+witnesses 2000 seconds 8.5
+witnesses 3000 seconds 12.9
+witnesses 4000 seconds 19.4
+PASS all recorded factors and 4108 modular witnesses {('complement', 1): 3406, ('middle', 1): 636, ('middle', 5): 21, ('middle', 3): 41, ('middle', 7): 3, ('middle', 11): 1} seconds 20.3

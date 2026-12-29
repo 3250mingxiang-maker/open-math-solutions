@@ -1,0 +1,28 @@
+extra 4099 665 34693 13 120120
+through 4224 pairs 132992 centers 64 extra 1 seconds 44.82
+through 4352 pairs 270080 centers 128 extra 1 seconds 80.35
+extra 4458 411 24091 13 120120
+through 4480 pairs 411264 centers 192 extra 2 seconds 118.66
+through 4608 pairs 556544 centers 256 extra 2 seconds 160.06
+through 4736 pairs 705920 centers 320 extra 2 seconds 203.57
+through 4864 pairs 859392 centers 384 extra 2 seconds 249.92
+through 4992 pairs 1016960 centers 448 extra 2 seconds 299.25
+extra 5023 319 29389 13 120120
+extra 5112 688 113227 13 120120
+through 5120 pairs 1178624 centers 512 extra 4 seconds 351.69
+extra 5185 1138 39569 13 120120
+through 5248 pairs 1344384 centers 576 extra 5 seconds 408.67
+through 5376 pairs 1514240 centers 640 extra 5 seconds 468.63
+extra 5386 599 1228961 17 2042040
+extra 5391 726 25163 13 120120
+extra 5397 289 610579 17 2042040
+extra 5476 139 21317 13 120120
+through 5504 pairs 1688192 centers 704 extra 9 seconds 531.95
+through 5632 pairs 1866240 centers 768 extra 9 seconds 598.83
+extra 5644 1364 29989 13 120120
+extra 5664 866 132157 17 2042040
+through 5760 pairs 2048384 centers 832 extra 11 seconds 669.53
+through 5888 pairs 2234624 centers 896 extra 11 seconds 744.57
+through 6016 pairs 2424960 centers 960 extra 11 seconds 824.18
+through 6144 pairs 2619392 centers 1024 extra 11 seconds 907.21
+PASS gap 4097 6144 pairs 2619392 centers 1024 extra 11

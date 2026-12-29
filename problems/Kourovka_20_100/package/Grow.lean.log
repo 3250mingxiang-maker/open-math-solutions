@@ -1,0 +1,4 @@
+'Kourovka.«20.100».Grow.reflect_keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«20.100».Grow.insert_keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«20.100».Grow.extend_keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«20.100».Grow.grow_one' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,19 @@
+k 4 p 7 t 4 sets 15 orbits 3
+k 5 p 7 t 5 sets 6 orbits 1
+k 5 p 13 t 9 sets 792 orbits 66
+k 6 p 11 t 9 sets 210 orbits 22
+k 6 p 13 t 9 sets 924 orbits 80
+k 6 p 19 t 14 sets 18564 orbits 1038
+k 8 p 11 t 9 sets 45 orbits 5
+k 8 p 13 t 9 sets 495 orbits 43
+k 9 p 13 t 9 sets 220 orbits 19
+k 10 p 13 t 10 sets 66 orbits 6
+k 10 p 13 t 11 sets 66 orbits 6
+k 11 p 13 t 11 sets 12 orbits 1
+k 14 p 17 t 14 sets 120 orbits 8
+k 15 p 71 t 36 power 9 permanent mod p 52
+k 16 p 211 t 202 power 11 permanent mod p 133
+k 18 p 211 t 202 power 11 permanent mod p 20
+k 20 p 23 t 20 sets 231 orbits 11
+k 20 p 23 t 21 sets 231 orbits 11
+PASS k <= 20 exceptions 18 algebraic 3 sets 21997 orbits 1320

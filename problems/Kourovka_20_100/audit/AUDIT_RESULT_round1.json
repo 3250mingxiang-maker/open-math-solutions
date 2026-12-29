@@ -1,0 +1,15 @@
+{
+  "problem_id": "Kourovka_20_100",
+  "verdict": "VERIFIED_AFTER_FIXES",
+  "fatal_flaws": [],
+  "fixed_gaps": [
+    "Section 9A.2's unrestricted one-double lift is false for two-element sets. Both bijections for {0,2} against {0,2} in C4 projecting to C2 collide. Required k >= 3 there and clarified the same qualification in Section 9.2. The actual two-position block {1,t} has 1+t nonzero modulo p.",
+    "Made the short-interval character bound and the scope of the old upper bound on N explicit. Specified which triples may be undone and which vertices and colors stay reserved. No certificate or numerical threshold changed."
+  ],
+  "remaining_gaps": [],
+  "citation_audit_passed": true,
+  "code_audit_passed": true,
+  "lean_audit_passed": true,
+  "summary": "The unrestricted auxiliary lifting claim is false, but its size-two obstruction cannot occur in the final assembly. After correcting that claim I found no gap in the proof of the official assertion, including infinite and nonabelian groups. The three full computations, independent bounds and witness tests passed. All seven requested Lean modules passed the axiom audit, but the complete theorem remains a paper proof with external exact computation."
+}
+

@@ -1,0 +1,9 @@
+through 256 pairs 128 extra 0 seconds 0.02
+through 512 pairs 256 extra 0 seconds 0.13
+through 768 pairs 384 extra 0 seconds 0.29
+through 1024 pairs 512 extra 0 seconds 0.54
+through 1280 pairs 640 extra 0 seconds 1.05
+through 1536 pairs 768 extra 0 seconds 1.66
+through 1792 pairs 896 extra 0 seconds 2.73
+through 2048 pairs 1024 extra 0 seconds 3.71
+PASS centered d <= 2048 p > 16384

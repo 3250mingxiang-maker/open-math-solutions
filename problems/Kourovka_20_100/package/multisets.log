@@ -1,0 +1,3 @@
+multisets p 3 checked 2 dilation orbits 1
+multisets p 5 checked 34 dilation orbits 9
+FAILED 7 4 (1, 1, 2, 2) multiplicities True

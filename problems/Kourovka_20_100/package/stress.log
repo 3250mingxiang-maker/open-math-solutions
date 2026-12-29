@@ -1,0 +1,9 @@
+stress p 23 witnesses 258 max attempts 51
+stress p 29 witnesses 258 max attempts 57
+stress p 31 witnesses 258 max attempts 69
+stress p 37 witnesses 258 max attempts 49
+stress p 41 witnesses 258 max attempts 76
+stress p 53 witnesses 258 max attempts 123
+stress p 61 witnesses 258 max attempts 132
+stress p 97 witnesses 258 max attempts 146
+stress p 127 witnesses 258 max attempts 208

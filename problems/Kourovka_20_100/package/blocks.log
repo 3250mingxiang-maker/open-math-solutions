@@ -1,0 +1,20 @@
+k 4 t 4 p 7 sets 15 orbits 3
+k 5 t 5 p 7 sets 6 orbits 1
+k 5 t 5 p 17 sets 4368 orbits 273
+k 8 t 8 p 11 sets 45 orbits 5
+k 8 t 8 p 17 sets 12870 orbits 810
+k 9 t 9 p 13 sets 220 orbits 19
+k 10 t 10 p 13 sets 66 orbits 6
+k 11 t 11 p 13 sets 12 orbits 1
+k 14 t 14 p 17 sets 120 orbits 8
+k 20 t 20 p 23 sets 231 orbits 11
+k 5 t 8 p 13 sets 792 orbits 66
+k 5 t 9 p 13 sets 792 orbits 66
+k 5 t 17 p 19 sets 8568 orbits 476
+k 6 t 14 p 19 sets 18564 orbits 1038
+k 6 t 19 p 23 sets 74613 orbits 3399
+k 7 t 14 p 23 sets 170544 orbits 7752
+k 7 t 18 p 23 sets 170544 orbits 7752
+k 9 t 16 p 23 sets 497420 orbits 22610
+k 10 t 15 p 23 sets 646646 orbits 29414
+PASS N 20 blocks 146 exceptions 19 sets 1606436 orbits 73710

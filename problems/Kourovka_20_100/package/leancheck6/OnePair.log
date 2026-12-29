@@ -1,0 +1,3 @@
+'Kourovka.«20.100».OnePair.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«20.100».OnePair.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka.«20.100».OnePair.lift_one_pair' depends on axioms: [propext, Classical.choice, Quot.sound]

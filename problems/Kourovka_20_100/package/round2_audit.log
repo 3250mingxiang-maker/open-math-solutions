@@ -1,0 +1,6 @@
+PASS original theorem text against local reference, normalizing newlines
+PASS Lean sources and standard axiom reports 23
+PASS seeds, orders, minor indices and recorded results 26 44 uniform False rows 694 minors 38
+PASS seeds, orders, minor indices and recorded results 21 31 uniform True rows 1975 minors 22
+PASS total saved minor specifications 60
+PASS result, file manifest and writeup links 79 listed artifacts

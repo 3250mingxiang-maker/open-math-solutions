@@ -1,0 +1,15 @@
+through 256 pairs 16256 extra 0 seconds 0.36
+extra 398 69 23719 13
+extra 504 212 32003 17
+through 512 pairs 65280 extra 2 seconds 2.12
+extra 608 71 38177 17
+through 768 pairs 147072 extra 3 seconds 7.16
+through 1024 pairs 261632 extra 3 seconds 20.49
+extra 1181 39 28771 13
+through 1280 pairs 408960 extra 4 seconds 49.95
+through 1536 pairs 589056 extra 4 seconds 79.24
+through 1792 pairs 801920 extra 4 seconds 114.82
+extra 1936 583 45763 17
+extra 1986 670 134789 17
+through 2048 pairs 1047552 extra 6 seconds 157.38
+PASS off-center d <= 2048 p > 16384

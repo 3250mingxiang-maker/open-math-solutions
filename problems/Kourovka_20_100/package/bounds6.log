@@ -1,0 +1,12 @@
+PASS band 399 600 max lambda bound 351 min cuts x 100000 6594 6117 cycles [(132, 25), (164, 31), (233, 38)] sum 623
+PASS band 600 700 max lambda bound 410 min cuts x 100000 9141 8071 cycles [(98, 25), (118, 30), (160, 36)] sum 467
+PASS band 700 760 max lambda bound 441 min cuts x 100000 9912 8325 cycles [(93, 29), (117, 36), (177, 51)] sum 503
+PASS band 760 800 max lambda bound 462 min cuts x 100000 12585 9367 cycles [(84, 29), (106, 36), (163, 53)] sum 471
+PASS band 800 840 max lambda bound 493 min cuts x 100000 14288 10694 cycles [(74, 28), (95, 35), (149, 55)] sum 436
+PASS band 840 870 max lambda bound 525 min cuts x 100000 14684 13361 cycles [(59, 24), (71, 28), (98, 36)] sum 316
+PASS band 870 900 max lambda bound 570 min cuts x 100000 16077 13521 cycles [(55, 24), (69, 30), (102, 43)] sum 323
+PASS band 900 920 max lambda bound 599 min cuts x 100000 16234 13097 cycles [(54, 25), (68, 32), (108, 53)] sum 340
+PASS band 920 930 max lambda bound 598 min cuts x 100000 16996 13655 cycles [(54, 26), (68, 32), (105, 51)] sum 336
+PASS band 930 940 max lambda bound 596 min cuts x 100000 18217 14558 cycles [(52, 25), (64, 31), (91, 43)] sum 306
+PASS band 940 955 max lambda bound 595 min cuts x 100000 19367 15407 cycles [(52, 27), (63, 33), (90, 44)] sum 309
+PASS density intervals 556 cut intervals 69435 cycle budgets 33

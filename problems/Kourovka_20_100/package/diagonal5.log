@@ -1,0 +1,14 @@
+PASS diagonal vs descending integer recurrence 2321
+through 33113 primes 250 pairs 1308614 witnesses 52 seconds 11.19
+through 43801 primes 500 pairs 5251300 witnesses 167 seconds 34.25
+through 54617 primes 750 pairs 11123823 witnesses 280 seconds 66.07
+through 65657 primes 1000 pairs 18603778 witnesses 409 seconds 106.66
+through 77201 primes 1250 pairs 27444264 witnesses 544 seconds 161.77
+through 88721 primes 1500 pairs 35558253 witnesses 628 seconds 216.56
+through 99401 primes 1750 pairs 42551042 witnesses 707 seconds 275.01
+through 111497 primes 2000 pairs 48401694 witnesses 780 seconds 330.55
+through 123377 primes 2250 pairs 53034864 witnesses 816 seconds 379.17
+through 135353 primes 2500 pairs 56461251 witnesses 838 seconds 424.77
+through 147353 primes 2750 pairs 58720610 witnesses 854 seconds 467.97
+through 158881 primes 3000 pairs 59803870 witnesses 867 seconds 510.29
+PASS range 16385 65536 primes 3104 pairs 59911908 witnesses 867 powers {1: 437, 3: 214, 5: 154, 7: 45, 11: 16, 13: 1} seconds 526.52

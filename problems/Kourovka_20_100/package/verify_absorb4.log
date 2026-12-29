@@ -1,0 +1,9 @@
+PASS affine coordinates, same-slope comparisons 2 internal, 14 cross
+PASS dependency neighborhoods, even cycle lengths 4..500
+PASS common-neighbor equations 1944 symbolic cases and 16254 disjoint template pairs
+PASS batch orders 54 cycles, anchored comparisons 15174 ordinary, 1470 exceptional
+PASS six- and eight-request exclusions in 112 complete parameter sweeps
+PASS multiset rewiring 840 instances, 581 with fully disjoint vertices
+PASS exact one-step means and second moments 54144 vertex/state pairs
+PASS dense fractional corrections 30 tables with 10 exact iterations each
+PASS four-edge repairs 800 in 80 runs, forbidden right choices 400

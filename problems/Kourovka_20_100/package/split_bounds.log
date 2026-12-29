@@ -1,0 +1,54 @@
+26 batch 1 trial 1 det_bits 18193 gcd 11761 bits seconds 0.17
+26 batch 2 trial 1 det_bits 17944 gcd 1 seconds 0.35
+PASS 26 all p > 27
+27 batch 1 trial 1 det_bits 19794 gcd 12537 bits seconds 0.37
+27 batch 2 trial 1 det_bits 20104 gcd 1 seconds 0.75
+PASS 27 all p > 28
+28 batch 1 trial 1 det_bits 22314 gcd 14678 bits seconds 0.39
+28 batch 2 trial 1 det_bits 23405 gcd 1 seconds 0.79
+PASS 28 all p > 29
+29 batch 1 trial 1 det_bits 25116 gcd 16646 bits seconds 1.12
+29 batch 2 trial 1 det_bits 23922 gcd 1 seconds 2.13
+PASS 29 all p > 30
+30 batch 1 trial 1 det_bits 28657 gcd 18932 bits seconds 0.94
+30 batch 2 trial 1 det_bits 28877 gcd 1 seconds 1.88
+PASS 30 all p > 31
+31 batch 1 trial 1 det_bits 30914 gcd 20676 bits seconds 2.22
+31 batch 2 trial 1 det_bits 31556 gcd 1 seconds 4.61
+PASS 31 all p > 32
+32 batch 1 trial 1 det_bits 36100 gcd 23882 bits seconds 2.32
+32 batch 2 trial 1 det_bits 35062 gcd 1 seconds 4.55
+PASS 32 all p > 33
+33 batch 1 trial 1 det_bits 39420 gcd 25278 bits seconds 6.14
+33 batch 2 trial 1 det_bits 39163 gcd 1 seconds 11.96
+PASS 33 all p > 34
+34 batch 1 trial 1 det_bits 44826 gcd 28906 bits seconds 6.24
+34 batch 2 trial 1 det_bits 44988 gcd 1 seconds 12.34
+PASS 34 all p > 35
+35 batch 1 trial 1 det_bits 46513 gcd 30733 bits seconds 14.16
+35 batch 2 trial 1 det_bits 46773 gcd 1 seconds 28.74
+PASS 35 all p > 36
+36 batch 1 trial 1 det_bits 52870 gcd 34538 bits seconds 16.1
+36 batch 2 trial 1 det_bits 53626 gcd 1 seconds 32.95
+PASS 36 all p > 37
+37 batch 1 trial 1 det_bits 55459 gcd 36250 bits seconds 40.52
+37 batch 2 trial 1 det_bits 55978 gcd 1 seconds 80.36
+PASS 37 all p > 38
+38 batch 1 trial 1 det_bits 62244 gcd 41731 bits seconds 41.32
+38 batch 2 trial 1 det_bits 63455 gcd 1 seconds 82.41
+PASS 38 all p > 39
+39 batch 1 trial 1 det_bits 64109 gcd 43803 bits seconds 95.9
+39 batch 2 trial 1 det_bits 65318 gcd 1 seconds 191.05
+PASS 39 all p > 40
+40 batch 1 trial 1 det_bits 74411 gcd 48998 bits seconds 106.41
+40 batch 2 trial 1 det_bits 73299 gcd 1 seconds 211.41
+PASS 40 all p > 41
+41 batch 1 trial 1 det_bits 76783 gcd 50062 bits seconds 255.03
+41 batch 2 trial 1 det_bits 78175 gcd 1 seconds 557.84
+PASS 41 all p > 42
+42 batch 1 trial 1 det_bits 85062 gcd 57683 bits seconds 350.91
+42 batch 2 trial 1 det_bits 87386 gcd 1 seconds 676.37
+PASS 42 all p > 43
+43 batch 1 trial 1 det_bits 91148 gcd 61652 bits seconds 686.05
+43 batch 2 trial 1 det_bits 91009 gcd 1 seconds 1352.0
+PASS 43 all p > 44

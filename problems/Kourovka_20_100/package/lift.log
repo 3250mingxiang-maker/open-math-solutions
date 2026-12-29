@@ -1,0 +1,4 @@
+upper bound for log loss 80 24 0.6111111111111112
+upper bound for log loss 512 16 0.5525490196078431
+PASS inequalities
+PASS lifts 1980 {(1, 'first'): 532, (1, 'reflected'): 68, (2, 'first'): 596, (2, 'reanchored'): 4, (3, 'first'): 600, (4, 'first'): 60, (5, 'first'): 60, (6, 'first'): 60}

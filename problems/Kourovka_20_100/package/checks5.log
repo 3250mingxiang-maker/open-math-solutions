@@ -1,0 +1,6 @@
+PASS additional odd centers 2048
+PASS gap5.log pairs plus odd centers 1571840 even centers 1024
+PASS gap5b.log pairs plus odd centers 2620416 even centers 1024
+PASS independent field witnesses 22 {3: 7, 5: 13, 7: 2}
+PASS full walk tests 11808 with repetitions 10006 shortened 11740 reflected cells 5260
+PASS planted repairs 96 owners released by disjoint cycles 240

@@ -1,0 +1,7 @@
+with extra forbidden cells, W ratio at 80 <= 155/234
+with extra forbidden cells, W ratio at 512 <= 1429/2550
+PASS numerical inequalities in 9A.2 and 9B
+PASS sparse lifts {'changed anchor': 10, 'ordinary': 390}
+PASS switch examples {'three extra switches': 80}
+PASS two-pair examples {(0, 'changed anchor'): 40, (10, 'ordinary'): 80, (0, 'ordinary'): 40}
+PASS difference tests in cyclic quotients of orders 2..127

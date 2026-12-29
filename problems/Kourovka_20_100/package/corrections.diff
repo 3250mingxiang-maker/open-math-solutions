@@ -1,0 +1,57 @@
+--- solution.md (submitted)
++++ solution_38.md (corrected)
+@@ -245,3 +245,3 @@
+ 
+-In the one-class case use any prime divisor of the class order. A repeated label there is handled by Section 4, and otherwise (3) suffices. This finishes the equivalence. Even when only the one-class case is considered, the projection argument gives a useful necessary condition. In a failed prime block both sides must first repeat at the **same** squaring level, and at that level **each side must have at least two double fibers**. The last assertion uses Section 9.1 in either orientation.
++In the one-class case use any prime divisor of the class order. A repeated label there is handled by Section 4, and otherwise (3) suffices. This finishes the equivalence. Even when only the one-class case is considered, the projection argument gives a useful necessary condition. In a failed prime block of size \(k\ge3\) both sides must first repeat at the **same** squaring level, and at that level **each side must have at least two double fibers**. The last assertion uses Section 9.1 in either orientation.
+ 
+@@ -289,3 +289,3 @@
+ 
+-**One extra position.** Take \(D=\{0\}\). For \(m\ge4\) there are at least three distinct projected labels. With \(S=\sum X\) in \(Q\), choose \(T=\{y\}\) avoiding \(a\) and \(2a-S\). The sole forbidden loop is \(w+a=y\). The unique unused projected residual output is \(g=a+y-S\), by summing the labels, positions and outputs. Replace every residual position \(u\) by \(g-u-R(u)\), retaining its label. The new positions are again all nonzero residues, and the new outputs \(g-u\) are distinct. If \(w=y-a\), the new position of the mate is \(g-y=a-S\ne y-a\). This removes the loop. For \(m<4\) the result follows from Section 8 or the small blocks.
++**One extra position.** Take \(D=\{0\}\). For \(m\ge4\) there are at least three distinct projected labels. With \(S=\sum X\) in \(Q\), choose \(T=\{y\}\) avoiding \(a\) and \(2a-S\). The sole forbidden loop is \(w+a=y\). The unique unused projected residual output is \(g=a+y-S\), by summing the labels, positions and outputs. Replace every residual position \(u\) by \(g-u-R(u)\), retaining its label. The new positions are again all nonzero residues, and the new outputs \(g-u\) are distinct. If \(w=y-a\), the new position of the mate is \(g-y=a-S\ne y-a\). This removes the loop. For \(m<4\) the only primes with \(1\le r<m\) are 5 and 7, and Section 8 applies.
+ 
+@@ -349,3 +349,3 @@
+ \]
+-For \(r=1\) Section 9.1 works unconditionally. Section 9A.3 gives a further test for \(r=2\).
++For \(r=1\) and \(k\ge3\), Section 9.1 applies if a projected label repeats, as a fiber has size two. If no label repeats, interchange the roles in Section 4. The size condition is essential for this auxiliary assertion. In \(\mathbb Z/4\) take positions and labels both \(\{0,2\}\) and project modulo 2. Both bijections give a repeated sum. This exception cannot occur for the prime block of size two in Section 5, where \(1+t\ne0\bmod p\). Section 9A.3 gives a further test for \(r=2\).
+ 
+@@ -820,3 +820,3 @@
+ 
+-For \(z=\omega^n\), the real part of \(\sum_{k=1}^K z^k/k\) is at least \(-1\). Indeed integrate \(z(1-(uz)^K)/(1-uz)\) from \(u=0\) to 1. The first term has real integral \(-\log|1-z|\ge-\log2\). The remainder in absolute value is at most \(1/((K+1)\sin(\pi n/p))\le1/n\), since \(|1-uz|\ge\sin(\pi n/p)\) on the segment and \(n<p/2\). The latter modulus inequality follows by squaring, or by minimizing the distance to the segment. Hence \(\sum_{k\le K}\sin^2(\pi nk/p)/k\le(H+1)/2\). By Cauchy–Schwarz,
++For \(z=\omega^n\), the real part of \(\sum_{k=1}^K z^k/k\) is at least \(-1\). Indeed integrate \(z(1-(uz)^K)/(1-uz)\) from \(u=0\) to 1. The first term has real integral \(-\log|1-z|\ge-\log2\). The remainder in absolute value is at most \(1/((K+1)\sin(\pi n/p))\le1/n\), since \(|1-uz|\ge\sin(\pi n/p)\) on the segment and \(n<p/2\). The estimate \(-\log 2-1/n\ge-1\) here uses length at least 4. For any shorter interval one can bound \(L\) by its length directly. The latter modulus inequality follows by squaring, or by minimizing the distance to the segment. Hence \(\sum_{k\le K}\sin^2(\pi nk/p)/k\le(H+1)/2\). By Cauchy–Schwarz,
+ \[
+@@ -877,3 +877,3 @@
+ 
+-Write \(a_0\) for the reciprocal of the first entry in the row and \(n_0=2^w\) for the second entry. We can assume \(N<5n/2\) by Section 16.3. In particular \(p<3n\). For every \(F\) of at most \(n\) colors, all but at most \(\eta n\) rows have at most \(n|F|/N+\gamma n\) forbidden entries. Indeed, over **all** \(x\in\mathbb F_p^\times\), the sum of squared deviations of \(|xB\cap F|\) from \(n|F|/N\) is at most \(L^2|F|\) by Parseval on the multiplicative group, bounding the nonprincipal coefficients of the interval by \(L\). Section 16.1 gives
++Write \(a_0\) for the reciprocal of the first entry in the row and \(n_0=2^w\) for the second entry. We can assume \(N<5n/2\) by Section 16.3. In particular \(p<3n\). For every \(F\) of at most \(n\) colors, all but at most \(\eta n\) rows have at most \(n|F|/N+\gamma n\) forbidden entries. Indeed, over **all** \(x\in\mathbb F_p^\times\), the sum of squared deviations of \(|xB\cap F|\) from \(n|F|/N\) is at most \(L^2|F|\) by Parseval on the multiplicative group, bounding the nonprincipal coefficients of the interval by \(L\). Apply the character estimate of Section 16.1 to the shorter of \([n]\) and its complement \(-[N-n]\). If this shorter length is below four, the trivial bound \(L\le3\) suffices. Thus
+ \[
+@@ -1190,3 +1190,3 @@
+ \]
+-For the strict inequality check \(w=56\) and use the decrease of \(w^{3/2}2^{-w/2}\). All triples used so far sum to zero, so the three leftover lists have total sum zero. They are disjoint from \(R\) in each part.
++For the strict inequality check \(w=56\) and use the decrease of \(w^{3/2}2^{-w/2}\). Only triples outside \(R\) are undone. All triples used so far sum to zero, so the three leftover lists have total sum zero. They are disjoint from \(R\) in each part.
+ 
+@@ -1302,3 +1302,3 @@
+ 
+-This supplies the required \(6k\) distinct reserved triples. Leave the rest of \(R\) alone and perform (23). This proves the dense theorem, including for even \(N\). No subgroup or interval assumptions on the three dense sets were used.
++This supplies the required \(6k\) distinct reserved triples. Leave the rest of \(R\) alone and perform (23). Indeed the requested triples form a submatching of \(R\). In each part the release and replacement identities use precisely the vertices of that submatching together with the leftovers, each with multiplicity one. No vertex in a retained triple of \(R\) or in the retained partial matching can be used in these replacements. This proves the dense theorem, including for even \(N\). No subgroup or interval assumptions on the three dense sets were used.
+ 
+@@ -1327,3 +1327,3 @@
+ 
+-Let \(f(c)\) be the total number of cells of color \(c\). Call a color heavy if \(f(c)>(1-2\theta)n\). The mean is \(n^2/N=(1-4\theta)n\). Each nonprincipal character sum on \(B\) is bounded by \(.36w\sqrt N\). Use the proof in Section 16.1 on the shorter of \([n]\) and its complement \(-[d]\). The length is at least 2 here, is less than \(p/2\), and
++Let \(f(c)\) be the total number of cells of color \(c\). Call a color heavy if \(f(c)>(1-2\theta)n\). The mean is \(n^2/N=(1-4\theta)n\). Each nonprincipal character sum on \(B\) is bounded by \(.36w\sqrt N\). Use the proof in Section 16.1 on the shorter of \([n]\) and its complement \(-[d]\). The length is at least 4 here, since \(d^2\ge192N\sqrt{wN}\) by (18) and \(n>.4N\). It is less than \(p/2\), and
+ \[
+@@ -1521,3 +1521,3 @@
+ 
+-For the rest of the proof we may assume
++For the earlier route through Sections 26–29 we may assume
+ \[
+@@ -1525,3 +1525,3 @@
+ \]
+-by the preceding result and Sections 15, 16 and 18–22. Use additive notation for the cyclic group \(H=\mathbb F_p^\times\) of order \(N\), for instance by taking discrete logarithms. Thus the image \(B\) of the interval \([n]\) consists of its group coordinates. We still use the multiplicative character estimate on the **original** interval. The row set \(X\) in (3) and \(B\) each have \(n\) distinct elements. The color of a cell is the sum of its coordinates. We seek a matching of size \(n\) whose colors are pairwise distinct, called a rainbow matching.
++by the preceding result and Sections 15, 16 and 18–22. In Section 38 we use the upper bound on \(N\) only in the first row of Section 26.3 and the corresponding row of Section 28.2. If \(q\le.0001\) and \(N\ge2^{56}\), apply Section 18.1 directly. The extension lemma and the path criteria below have no upper size restriction. Use additive notation for the cyclic group \(H=\mathbb F_p^\times\) of order \(N\), for instance by taking discrete logarithms. Thus the image \(B\) of the interval \([n]\) consists of its group coordinates. We still use the multiplicative character estimate on the **original** interval. The row set \(X\) in (3) and \(B\) each have \(n\) distinct elements. The color of a cell is the sum of its coordinates. We seek a matching of size \(n\) whose colors are pairwise distinct, called a rainbow matching.
+ 
+@@ -2105,3 +2105,3 @@
+ 
+-Up to three path colors have owners outside that path. Each is good. We will put them in turn on disjoint simple directed cycles in colors \(F\). If the previous cycles have total length at most \(P\), at most \(P+5\) vertices other than the current owner and at most \(P+5\) colors must be avoided. These bounds include the path, all other pending owners, and all previously planned cycles. Only the **actual cycles** are reserved between searches. All graphs, palettes and owners are those of the original near matching.
++Up to three path colors have owners outside that path. Each is good. We will put them in turn on disjoint simple directed cycles in colors \(F\). If the previous cycles have total length at most \(P\), at most \(P+5\) vertices other than the current owner and at most \(P+5\) colors must be avoided. These bounds include the path, all other pending owners, and all previously planned cycles. Only the **actual cycles** are reserved between searches. A vertex need not survive the other orientation’s deletion to be used as an interior vertex. The color exclusions include the colors of the path, even if some belong to \(F\). All graphs, palettes and owners are those of the original near matching.
+ 

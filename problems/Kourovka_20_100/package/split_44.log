@@ -1,0 +1,3 @@
+44 batch 1 trial 1 det_bits 101917 gcd 66837 bits seconds 788.79
+44 batch 2 trial 1 det_bits 100710 gcd 1 seconds 1552.7
+PASS 44 all p > 45

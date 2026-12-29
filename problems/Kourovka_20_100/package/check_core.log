@@ -1,0 +1,8 @@
+ratio 5/2 13/5 log cap 10 T/n^2 upper estimates 0.4431104 0.3405615
+ratio 13/5 3 log cap 11 T/n^2 upper estimates 0.4389314 0.3387608
+ratio 3 4 log cap 11 T/n^2 upper estimates 0.403889 0.313964
+ratio 4 8 log cap 12 T/n^2 upper estimates 0.3752983 0.2982482
+ratio 8 16 log cap 12 T/n^2 upper estimates 0.3148497 0.2597592
+ratio 16 40 log cap 13 T/n^2 upper estimates 0.3968409 0.3376017
+PASS analytic and graph inequalities; walks/n >= 884871/160000
+PASS planted 63-index repairs 92

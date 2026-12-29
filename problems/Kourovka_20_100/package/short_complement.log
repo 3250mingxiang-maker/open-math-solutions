@@ -1,0 +1,11 @@
+d 32 max bits 66 max q 59 {'cases': 256, 'gcd>1': 9, 'tests': 85} seconds 0.02
+d 64 max bits 140 max q 107 {'cases': 1024, 'gcd>1': 25, 'tests': 415} seconds 0.16
+d 96 max bits 276 max q 211 {'cases': 2304, 'gcd>1': 41, 'tests': 984} seconds 0.69
+d 128 max bits 375 max q 277 {'cases': 4096, 'gcd>1': 57, 'tests': 1776} seconds 1.93
+d 160 max bits 495 max q 373 {'cases': 6400, 'gcd>1': 73, 'tests': 2806} seconds 4.28
+d 192 max bits 626 max q 461 {'cases': 9216, 'gcd>1': 89, 'tests': 4064} seconds 8.57
+d 224 max bits 756 max q 563 {'cases': 12544, 'gcd>1': 105, 'tests': 5555} seconds 15.87
+d 256 max bits 879 max q 643 {'cases': 16384, 'gcd>1': 121, 'tests': 7267} seconds 28.14
+d 288 max bits 1013 max q 739 {'cases': 20736, 'gcd>1': 137, 'tests': 9199} seconds 58.2
+d 320 max bits 1159 max q 839 {'cases': 25600, 'gcd>1': 153, 'tests': 11355} seconds 98.88
+PASS for d <= 320 and p > 16384

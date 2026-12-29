@@ -1,0 +1,35 @@
+exhaustive shifted-word check 2 50 valid words 3274
+direct determinant sums for n=3..8 agree
+DP and batched signed sums agree on 161 rows, n=4..17
+PASS certificate structure 26 40 uniform False
+exhaustive shifted-word check 2 50 valid words 3274
+direct determinant sums for n=3..8 agree
+DP and batched signed sums agree on 161 rows, n=4..17
+PASS certificate structure 21 29 uniform True
+PASS replay 26 uniform False gcd stripped 1
+PASS replay 27 uniform False gcd stripped 1
+PASS replay 28 uniform False gcd stripped 1
+PASS replay 29 uniform False gcd stripped 1
+PASS replay 30 uniform False gcd stripped 1
+PASS replay 31 uniform False gcd stripped 1
+PASS replay 32 uniform False gcd stripped 1
+PASS replay 33 uniform False gcd stripped 1
+PASS replay 21 uniform True gcd stripped 6436343
+PASS replay 22 uniform True gcd stripped 1
+PASS replay 23 uniform True gcd stripped 1
+exhaustive shifted-word check 2 50 valid words 3274
+direct determinant sums for n=3..8 agree
+DP and batched signed sums agree on 161 rows, n=4..17
+PASS certificate structure 21 31 uniform True
+exhaustive shifted-word check 2 50 valid words 3274
+direct determinant sums for n=3..8 agree
+DP and batched signed sums agree on 161 rows, n=4..17
+PASS certificate structure 26 42 uniform False
+exhaustive shifted-word check 2 50 valid words 3274
+direct determinant sums for n=3..8 agree
+DP and batched signed sums agree on 161 rows, n=4..17
+PASS certificate structure 21 31 uniform True
+exhaustive shifted-word check 2 50 valid words 3274
+direct determinant sums for n=3..8 agree
+DP and batched signed sums agree on 161 rows, n=4..17
+PASS certificate structure 26 44 uniform False
