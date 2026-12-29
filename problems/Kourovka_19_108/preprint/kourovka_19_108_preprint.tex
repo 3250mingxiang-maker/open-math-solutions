@@ -1,0 +1,211 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{microtype}
+
+\setlength{\emergencystretch}{3em}
+
+\title[Counterexample to Kourovka Problem 19.108]{A Counterexample to Kourovka Notebook Problem 19.108:\\Irreducible Character Support and Element Orders in Odd $p$-Groups}
+
+\author{Bohao Xue}
+\address{Zhejiang University, Hangzhou, China}
+\email{3250mingxiang@gmail.com}
+
+\date{December 29, 2026}
+
+\subjclass[2020]{Primary 20C15, 20D15; Secondary 20-08, 68V20}
+\keywords{Finite $p$-groups, irreducible characters, character zeros, element orders, Kourovka Notebook, Problem 19.108, Lean 4}
+
+\begin{document}
+
+\begin{abstract}
+We answer Problem~19.108 from \emph{The Kourovka Notebook} (posed by T.~Wilde in the 19th edition) in the negative. Specifically, we construct an explicit finite $3$-group $P$ of order $3^{112}$ admitting a complex irreducible character $\chi \in \operatorname{Irr}(P)$ of degree $\chi(1) = 3^{55}$ and an element $x \in P$ of order $27$ such that $\chi(x) = 3^{37} = 450{,}283{,}905{,}890{,}997{,}363 \neq 0$, whereas $|P|/\chi(1)^2 = 3^{112}/3^{110} = 9$ is not divisible by $o(x) = 27$. The construction is completely elementary, arising as a semidirect product $P = \widehat{W} \rtimes (D \times H)$ built from an affine cocycle on $\mathbb{Z}/9\mathbb{Z} \times \mathbb{Z}/3\mathbb{Z}$ lifted through a principal unit group of $C[t]/(t^3 + 3t)$ ($C = \mathbb{Z}/27\mathbb{Z}$). Furthermore, we provide a completely self-contained, unconditional, end-to-end formal disproof (\texttt{Kourovka.«19.108».not\_kourovka\_19\_108}, 646 lines, zero \texttt{sorry}, only standard axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) kernel-verified in Lean~4.36.0 against the verbatim statement in \texttt{google-deepmind/formal-conjectures}, alongside an independent exact-arithmetic Python certificate. All artifacts are archived at \href{https://github.com/3250mingxiang-maker/open-math-solutions}{github.com/3250mingxiang-maker/open-math-solutions}.
+\end{abstract}
+
+\maketitle
+
+\noindent\textbf{Verification Scope and AI-Assistance Disclosure.}
+The disproof of Kourovka Notebook Problem~19.108 is \textbf{unconditionally and completely kernel-verified end-to-end in Lean~4.36.0} in a single self-contained 646-line file (\texttt{solution.lean}) proving the exact literal negation of \texttt{FormalConjectures/Kourovka/19\_108.lean} with zero \texttt{sorry}, zero warnings (\texttt{-DwarningAsError=true}), and only the three standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). The explicit value $\chi(x) = 3^{37}$ is independently verified both by hand in Section~6 and by exact integer cyclotomic arithmetic in \texttt{verify\_counterexample.py}. The construction, Lean~4 formalization, and verification scripts were developed with AI assistance (\texttt{gpt-6.3-astra}) under the author's orchestration and independently machine-verified from scratch.
+
+
+For \(p=3\) the proposed divisibility fails. The construction below gives
+
+\[
+ |P|=3^{112},\qquad \chi(1)=3^{55},\qquad
+ o(x)=27,\qquad \chi(x)=3^{37}.
+\]
+
+Thus \( |P|/\chi(1)^2=9\), and \(27\nmid 9\). The proof includes a direct calculation of the stated character value. A second proof of nonvanishing at some element of order \(27\) uses a missing point in a finite orbit. The Lean file uses this second argument.
+
+
+\section{Search strategy}
+
+The \href{https://arxiv.org/abs/1401.0300v52}{Kourovka Notebook, Problem 19.108} asks for the square of the degree in the denominator. Wilde proved the assertion for \href{https://www.numdam.org/item/10.4171/RSMUP/12.pdf}{metabelian groups, Theorem 1.1}. His \href{https://arxiv.org/pdf/1307.5780}{earlier Theorem C} shows that a counterexample requires degree at least \(p^4\) and order at least \(p^{10}\).
+
+Here is the search criterion. Let a finite group \(L\) act by automorphisms on a finite abelian group \(W\). Write \(A=\widehat W\) for its complex character group. If \(O\) is a free \(L\)-orbit on \(W\), the corresponding monomial representation of \(A\rtimes L\) has degree \(|L|\) and trace \(\sum_{w\in O}a(w)\) on \(a\in A\). Section 5 proves irreducibility. Set \(m=|W|/|L|\) whenever this ratio is an integer. By Fourier inversion, all nonzero traces on \(A\) occur at elements killed by \(m\) if and only if \(O+mW=O\). Indeed, translation by \(mz\) multiplies the Fourier coefficient at \(a\) by \(a(z)^m\) up to inversion. This test turns the search into a question about translations of finite sets.
+
+The script \texttt{explore.py} checked the criterion against the dihedral failure at \(p=2\) and a sharp example at \(p=3\). In the latter, an element of order nine has nonzero trace but its cube has trace zero. This rules out trying to prove the conjecture by closing character support under powers. An exact rank-two calculation and a seeded sample of 4,500 pairs of affine generators in six larger modules gave no section avoiding the specified translation. These tests concern those particular affine models only. The successful step was to lift the small affine orbit through a surjective homomorphism from a group of units. The lift makes it possible for the missing translate to be a multiple of nine in a group of exponent 27.
+
+
+\section{One coordinate}
+
+Write \(C=\mathbb Z/27\mathbb Z\) and \(R=C^2\), with componentwise addition. Define a multiplication by
+\[
+ (a,b)(c,d)=\big(-3(ad+bc),\,ac-3bd\big).
+\]
+This is a commutative associative ring without a required identity. For instance, it is the ideal generated by \(t\) in \(C[t]/(t^3+3t)\), in the basis \(t,t^2\). It is nilpotent since \(t^7=-27t=0\). Let \(U\) be the group on the same set with law
+\[
+ u*v=u+v+uv.
+\]
+The bijection \(u\mapsto 1+u\) identifies this law with multiplication of principal units. In particular \(|U|=3^6\). For \(u\in U\), write \(L_u(r)=r+ur\). Then \(L_{u*v}=L_u L_v\) and \(L_u\) is invertible.
+
+We need a homomorphism \(\phi:U\to\mathbb Z/9\mathbb Z\) with \(\phi(9,0)=3\). Define the slope
+\[
+ q(a,b)=\frac{a}{1-3b}\in C,\qquad
+ v\oplus w=\frac{v+w}{1-3vw}.
+\]
+The denominators are units. Substitution gives \(q(u*v)=q(u)\oplus q(v)\). Since \(q\) is onto, \((C,\oplus)\) is an abelian group. Its subgroup \(3C\) has ordinary addition. The element \(1\) has order three because \(1\oplus1=-1\), and hence \(\{0,1,-1\}\) complements \(3C\). Define
+\[
+ \phi(a,b)=j \quad\text{when}\quad
+ q(a,b)=\epsilon\oplus 3j,\quad
+ \epsilon\in\{0,1,-1\},\quad j\in\mathbb Z/9\mathbb Z.
+\]
+The decomposition is unique. This proves the homomorphism and surjectivity claims, and gives \(\phi(9r,0)=3r\).
+
+
+\section{An affine orbit of nine points}
+
+Let \(K=(\mathbb Z/3\mathbb Z)^2\) and \(S=\mathbb Z/9\mathbb Z\times\mathbb Z/3\mathbb Z\). The maps
+\[
+ g(a,b)=(a+1-3b,b+a),\qquad h(a,b)=(-2a,b+1)
+\]
+act on \(S\), reducing each coordinate in its indicated modulus. They commute and each has cube the identity, as direct composition shows. For \(k=(i,j)\), write
+\[
+ g^i h^j(y)=s_k+\alpha_k y.
+\]
+The linear parts give an action of \(K\), and \(s_{k+l}=s_k+\alpha_k s_l\). The following table lists \(s_{(i,j)}\) with row \(i\) and column \(j\).
+
+\begin{center}
+\small
+\begin{tabular}{cccc}
+\toprule
+\textbf{\(i\backslash j\)} & \textbf{0} & \textbf{1} & \textbf{2} \\
+\midrule
+0 & \((0,0)\) & \((0,1)\) & \((0,2)\) \\
+1 & \((1,0)\) & \((7,1)\) & \((4,2)\) \\
+2 & \((2,1)\) & \((5,2)\) & \((8,0)\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+In particular \(k\mapsto s_k\) is injective and
+\[
+ s(K)\cap\{(0,0),(3,0),(6,0)\}=\{(0,0)\}.
+\]
+Put \(w_j=\alpha_j(1,0)\) for \(j\in K\). The first coordinate of every \(w_j\) is \(1\bmod 3\), by the formulas for the generators. Also \(w_0=(1,0)\) and \(w_{(1,0)}=(1,1)\) generate \(S\).
+
+Let \(K\) act on \(U^K\) by \((k\cdot v)_j=v_{j-k}\). The homomorphism
+\[
+ F:U^K\longrightarrow S,\qquad F(u)=\sum_{j\in K}\phi(u_j)w_j
+\]
+is onto by the preceding generation statement. It is equivariant, since \(w_{k+j}=\alpha_k w_j\). The required subgroup is
+\[
+ H=\{(u,k)\in U^K\rtimes K:F(u)=s_k\}.
+\]
+Indeed, it is the inverse image of the graph subgroup \(\{(s_k,k):k\in K\}\) under the homomorphism induced by \(F\). Every fiber of \(F\) has size \(3^{54}/27=3^{51}\). Consequently \(|H|=3^{53}\). Injectivity of \(s\) implies that the tuple \(u\) determines \(k\) in \(H\).
+
+
+\section{The free orbit and its missing translate}
+
+Let \(D=1+3C\) under multiplication, the order-nine group generated by \(4\) modulo \(27\). Put
+\[
+ W=C\times R^K,\qquad L=D\times H.
+\]
+Then \(W\) is an additive group of order \(3^{57}\), and \(|L|=3^{55}\). Define
+\[
+ T_{d,u,k}(c,r)=\left(dc,\ \big(d(cu_j+L_{u_j}(r_{j-k}))\big)_{j\in K}\right).
+\]
+Here \(u_j\) is regarded as a vector in \(R\). These maps are additive. For the composition law the one-coordinate identity is
+\[
+ cu+L_u(cv+L_v r)=c(u*v)+L_{u*v}r .
+\]
+Together with the coordinate shift, it yields exactly the product \((u,k)(v,l)=(u*(k\cdot v),k+l)\). The scalars commute with these operations, and the identity acts trivially. This proves that \(T\) is an action by automorphisms.
+
+For \(e=(1,0)\in W\), its orbit is
+\[
+ O=\left\{(d,(du_j)_j):d\in D,\ F(u)\in s(K)\right\}.
+\]
+One recovers \(d\) and then \(u\) from a point. In \(H\) this also recovers \(k\). Thus the orbit is free. Let \(z\in W\) have first coordinate zero and all \(R\)-coordinates zero except \((1,0)\) at index \(0\in K\). The point \(e+9z\) is missing. Its first coordinate would force \(d=1\), and the required tuple would have \(F(u)=3w_0=(3,0)\notin s(K)\).
+
+
+\section{The group and the representation}
+
+Take \(A=\widehat W\), with action \((l\cdot a)(w)=a(T_{l^{-1}}w)\). Let \(P=A\rtimes L\). Finite abelian duality gives \(|A|=3^{57}\), so \(P\) is a finite \(3\)-group of order \(3^{112}\). On the complex vector space of functions \(L\to\mathbb C\), put
+\[
+ (\rho(a,l)f)(i)=a(T_i e)f(l^{-1}i).
+\]
+The displayed dual action makes this a representation. The permutation \(i\mapsto li\) has no fixed points for \(l\ne1\), so the character \(\chi\) vanishes there. At \((a,1)\) it is \(\sum_{w\in O} a(w)\). Orthogonality gives
+\[
+ \sum_{y\in P}|\chi(y)|^2
+   =\sum_{w,w'\in O}\sum_{a\in A}a(w-w')
+   =|A|\,|O|=|P|.
+\]
+Thus \(\rho\) is irreducible of degree \(3^{55}\).
+
+The missing translate now gives a contradiction to the proposed divisibility. If every \(a\) with \(\chi(a,1)\ne0\) satisfied \(a^9=1\), the two sums
+\[
+ \sum_{a\in A}\chi(a,1)a(-e),\qquad
+ \sum_{a\in A}\chi(a,1)a(-e-9z)
+\]
+would agree term by term. Orthogonality gives \(|A|\) for the first and zero for the second. As \(W\) has exponent 27, some element of order 27 must therefore have nonzero trace.
+
+
+\section{An explicit element and its exact trace}
+
+Let \(\zeta=\exp(2\pi i/27)\). Choose \(x=(a_*,1)\), where
+\[
+ a_*\big(c,((a_j,b_j))_{j\in K}\big)=\zeta^{\sum_j a_j}.
+\]
+It has order 27 because \(a_*(z)=\zeta\). For fixed \(d\in D\) the trace contribution is the sum of \(\zeta^{d\sum_j a_j}\) over tuples \(u_j=(a_j,b_j)\) satisfying \(F(u)\in s(K)\). There is no multiplicity from \(k\) because \(s\) is injective.
+
+Change coordinates in each copy from \((a,b)\) to \((q,b)\) with \(a=q(1-3b)\). Membership in the sum depends only on the slopes. For one coordinate,
+\[
+ \sum_{b\in C}\zeta^{dq(1-3b)}
+    =\zeta^{dq}\sum_{b\in C}(\zeta^{-3dq})^b
+    =\begin{cases}27\zeta^{dq}&q\in9C,\\0&\text{otherwise}.\end{cases}
+\]
+Write each surviving slope as \(q_j=9r_j\) with \(r_j\in\mathbb Z/3\mathbb Z\). Then \(\phi(u_j)=3r_j\) and \(3r_jw_j=(3r_j,0)\). The table in Section 3 shows that the constraint on \(F\) reduces exactly to \(\sum_j r_j=0\bmod 3\). There are \(3^8\) such tuples. Their phase factors are all one. Summing over \(D\) now gives
+\[
+ \chi(x)=9\cdot 27^9\cdot 3^8=3^{37}\ne0 .
+\]
+This exhibits the claimed violation directly.
+
+
+
+\section{Verification and correspondence with the source}
+
+The original file imports \texttt{FormalConjecturesUtil}. Its group and representation notions come from Mathlib. In particular, \texttt{IsPGroup} requires every element to have order dividing some power of \(p\), \texttt{FDRep.character} is the trace of the action, and \texttt{FDRep.simple\_iff\_char\_is\_norm\_one} gives the criterion used in Section 5. The finite group order above ensures the required \texttt{IsPGroup} property. The natural-number quotient is exact.
+
+\begin{itemize}
+\item \texttt{solution.lean} is self-contained apart from the original import. The theorem \texttt{Kourovka.\guillemotleft{}19.108\guillemotright{}.not\_kourovka\_19\_108} negates the entire original proposition. It constructs the group and representation and uses Fourier inversion to prove the existence of a nonzero trace on an element whose ninth power is nonidentity. The numerical value for the particular element in Section 6 is established by the hand calculation and the Python certificate.
+\item \texttt{verify\_counterexample.py} uses only Python's standard library. It checks the group operations, the homomorphism in Section 2, the cocycle and the free orbit by computations in their factors. It also checks the scalar character sums used in the norm calculation. To compute the explicit trace, a table indexed by \(S\times C\) counts all tuples by their partial \(F\)-value and exponent sum. This requires at most 729 states. The final root counts are reduced modulo \(X^{18}+X^9+1\), giving the constant \(450283905890997363=3^{37}\).
+\item \texttt{check\_lean.ps1} compares the negated text with the reference, runs Lean in the repository environment on the external proof file, and checks the axiom list. The only axioms reported are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+\end{itemize}
+
+Run from the attempt directory in PowerShell.
+
+\begin{small}\begin{verbatim}
+python -B .\verify_counterexample.py
+.\check_lean.ps1
+\end{verbatim}\end{small}
+
+The two verification outputs are recorded in \texttt{verification.log} and \texttt{lean\_check.log}. To repeat the preliminary search separately, run \texttt{python -B .\textbackslash{}explore.py}.
+\end{document}

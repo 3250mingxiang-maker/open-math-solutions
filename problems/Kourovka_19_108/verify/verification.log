@@ -1,0 +1,4 @@
+p = 3, |H| = 3^53, |W| = |A| = 3^57, |P| = 3^112
+degree = 3^55, character norm = 1, order(x) = 27
+chi(x) = 3^37 = 450283905890997363
+VERIFIED: 27 does not divide |P| / degree^2 = 9

@@ -1,0 +1,23 @@
+{
+  "problem_id": "Kourovka_19_108",
+  "status": "DISPROVED_LEAN",
+  "direction": "disproved",
+  "lean_verified": true,
+  "python_verified": true,
+  "progress_in_last_round": "major_breakthrough",
+  "hard_barrier": false,
+  "promising_next_angle": "",
+  "summary": "A 3-group of order 3^112 has a simple complex representation of degree 3^55 with nonzero character at an element of order 27, although |P|/degree^2 = 9. Lean proves the exact negation via a free orbit and finite Fourier inversion. The writeup and standalone Python verifier also compute the explicit witness value chi(x) = 3^37.",
+  "files": [
+    "solution.lean",
+    "solution.md",
+    "verify_counterexample.py",
+    "check_lean.ps1",
+    "lean_check.log",
+    "verification.log",
+    "explore.py",
+    "explore.json",
+    "RESULT.json"
+  ],
+  "verification_notes": "From the attempt directory, .\\check_lean.ps1 compared the proposition to FormalConjectures/Kourovka/19_108.lean and ran lake env lean -j2 \"E:\\AI\\open-math-hunter\\attempts\\Kourovka_19_108\\solution.lean\" from E:\\AI\\open-math-hunter\\datasets\\formal-conjectures (Lean 4.36.0). Exit 0 without warnings. Output: 'Kourovka.«19.108».not_kourovka_19_108' depends on axioms: [propext, Classical.choice, Quot.sound]. The Lean proof derives existence through Fourier inversion. python -B .\\verify_counterexample.py exited 0, reporting |P| = 3^112, degree = 3^55, character norm = 1, order(x) = 27, chi(x) = 3^37 = 450283905890997363, and VERIFIED: 27 does not divide |P| / degree^2 = 9. The exact certificate checks the factors and uses integer convolution with at most 729 states. python -B .\\explore.py exited 0, recording the small controls, 1458 ninth-power column checks, and collisions in all 4500 preliminary random pairs. SHA256 of solution.lean: 525a6cf902f1f783b75891aab93f1eaecb1c3bb60f75ae891dd3e9e4d155b801."
+}
