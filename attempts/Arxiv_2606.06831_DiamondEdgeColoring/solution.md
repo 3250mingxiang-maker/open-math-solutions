@@ -1,568 +1,594 @@
-# Rainbow diamonds — Round 2
+# A uniform bound for proper edge colorings with rainbow diamonds
 
-**Round 2 — partial progress.** The unrestricted conjecture remains open in this work. I have neither a proof in all degrees nor a counterexample. I obtain the following results for the exact coloring in `original.lean`, with no restriction on the number of vertices.
+**Proved in Lean 4.** Conjecture 1.4 of [Runze Wang, *Proper edge coloring with rainbow diamonds*](https://arxiv.org/abs/2606.06831) holds for every finite simple graph. The [complete formal proof](solution.lean) uses the definitions and statement in [original.lean](original.lean). Section 10 gives reproduction commands for the proof, the two quadratic certificates and the covering by rational rectangles.
 
-* **Exact bound through maximum degree 65.** The new proof uses a shorter list of colors on a component, joint counts along paths, and an inequality propagated to all distances. At degree 19 it handles the external matching left over in Round 1. Larger degrees allow more than one external conflict.
-* **For every maximum degree** \(d\), the bound is
-  \[
-     \chi'_D(G)\le \binom{d+1}{2}+\lfloor d^2/50\rfloor .
-  \]
-  The coefficient of \(d^2\) is \(0.52\), down from \(17/32\) in Round 1. A cut inside a closed neighborhood controls both the size of a set to recolor and its external conflicts.
-* The short-list lemma in Section 7 works for every \(d\ge16\) and saves up to \(\lceil 2(d-2)/5\rceil\) colors on sufficiently small sets of the specified edge types.
-* A new all-degree special case is given in Section 4. The exact bound holds if \(G\) is regular and every edge has at least \(K\) **other** conflicts, where \(K=\binom{d+1}{2}\). This includes a regime where greedy deletion cannot start.
-
-These are combinatorial proofs with exact arithmetic checks. Lean checks the eight supporting statements in `round2.lean` and the earlier results in `partial.lean`. The original theorem has not been formalized here. The original order bound, clique proof and obstructions to a greedy argument remain useful. I reproduce the needed preliminaries in Sections 1 and 2. The earlier report, including the 8,840 coloring tests, is preserved in [solution_round1.md](solution_round1.md).
-
-
-## Setup and background
-
-The Lean source in the checkout and `original.lean` agree after newline normalization. Edges are unordered pairs. Write \(H\) for the graph on \(E(G)\) in which distinct edges conflict if they meet or, for disjoint edges, at least three of the four possible cross-edges are present. With three such links the four vertices contain a five-edge diamond with the given disjoint edges opposite. Conversely each of the two opposite pairs in the Lean definition has those three links. Extra edges are allowed. A proper vertex coloring of \(H\) using \(k\) colors gives exactly an `IsDColoring` with codomain \(\mathrm{Fin}\ k\). There is always a finite coloring by distinct labels, including the empty coloring for the edgeless graph. The natural-number infimum in the Lean source is therefore the minimum.
-
-[Wang, *Proper edge coloring with rainbow diamonds*](https://arxiv.org/pdf/2606.06831) gives the conflict graph method and verifies the bound through degree five. [Tian and Wang](https://arxiv.org/pdf/2609.01875) give an asymptotic improvement over the earlier general estimate. I use Gallai's theorem in the vertex-critical form stated as Corollary 2 of [Stehlík, *Critical graphs with connected complements*](https://pagesperso.g-scop.grenoble-inp.fr/~stehlikm/papers/Ste03.pdf). A vertex-\(k\)-critical graph with connected complement has at least \(2k-1\) vertices.
-
-Set
+**Theorem.** For every finite simple graph \(G\) of maximum degree \(d\),
 \[
- M=d+1,\qquad K=\binom M2,\qquad Q=\lfloor d^2/16\rfloor .
+                  \chi'_D(G)\le K:=\binom{d+1}{2}.
 \]
-The case \(d=0\) is immediate. Suppose \(\chi(H)>K\), and take a vertex-minimal induced subgraph \(J=H[F]\) still requiring more than \(K\) colors. It is connected and vertex-\((K+1)\)-critical, since adding one vertex increases the chromatic number by at most one. Every vertex has degree at least \(K\) in \(J\). Also write \(F\) for the graph of the selected edges on the original vertices. Diamonds used for \(J\) are always tested in \(G\). Write \(n\) for the number of vertices incident to \(F\), \(m=|F|\), \(f(x)=d_F(x)\), and \(\delta_x=d-f(x)\).
+Equality holds for \(K_{d+1}\). More generally, even if each edge is given its own list of \(K\) colors, a D-coloring respecting every list exists. See [Section 9](#9-allowing-different-lists-at-every-edge) and [list_coloring.lean](list_coloring.lean).
 
-We can take \(G\) to be \(d\)-regular for these counts. Take two copies and join corresponding vertices of degree less than \(d\), repeating until all degrees are \(d\). Each operation preserves the preceding graph as an induced subgraph, hence preserves \(J\), with \(F\) kept in one copy. Vertices outside the support of \(F\) have deficit \(d\). All order and edge bounds on the original graph will be deduced from the support and size of \(F\).
+### Plan
 
-## 1. Counting a closed conflict neighborhood
+Make a conflict graph with one vertex for each edge of the host, joining edges that need distinct colors. In a minimal obstruction select the original edges corresponding to its vertices. The resulting graph \(F\) can have several components even when the obstruction is connected. The proof removes the component containing a vertex of maximum selected degree.
 
-Write \(S_x=N_G[x]\). For \(uv\in F\), put
+* The overlap of closed neighborhoods along a three-edge path bounds the loss of selected degree in distance layer 3. This makes it possible to weight the first three layers and pass a single inequality along every selected edge, however far it is from the root.
+* A boundary count then bounds the **number of edges** in the component. This is where the two-step overlap, the loss in layer 3, the links from later layers back into the first two, and a cut inside the root neighborhood are used together.
+* A separate cut estimate bounds the number of forbidden colors **per edge**. We group the edges into singletons and pairs of nonconflicting edges. When we need almost \(K\) groups, matching theory forces a dense set of edges. Its endpoints define a small cut, which bounds the **total** number of forbidden colors. We can then assign distinct permissible colors to the groups.
+
+Section 7 derives the required form of the Tutte–Berge matching formula from [Tutte’s perfect matching theorem](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/SimpleGraph/Tutte.html#SimpleGraph.tutte).
+
+## 1. Conflicts and a budget for missing links
+
+Two distinct edges conflict if they meet or if, on their four distinct endpoints, at least three of the four possible cross-edges are present. Write \(H\) for this graph on the edges of \(G\). For disjoint edges the three links are exactly what is needed for the edges to occur opposite one another in a diamond, possibly with the sixth edge present. In the notation of [original.lean](original.lean), the opposite pairs are \(ax,by\) and \(ay,bx\). Every other pair meets. Thus a proper \(k\)-coloring of \(H\) is precisely a D-coloring into \(\mathrm{Fin}\ k\). The finite graph admits a coloring by distinct labels, including the empty coloring if \(d=0\). A \(K\)-coloring therefore suffices for the stated natural-number infimum. In a complete graph all pairs of distinct edges conflict.
+
+Suppose the conclusion fails, take \(d>0\), and set \(M=d+1\). Choose an inclusion-minimal \(F\subseteq E(G)\) with \(\chi(H[F])>K\). This graph is vertex-\((K+1)\)-critical and has minimum degree at least \(K\). Also use \(F\) for the graph of selected edges on the original vertices. All tests of adjacency for a diamond take place in the host \(G\).
+
+We may assume the host is \(d\)-regular. Take two disjoint copies, join corresponding vertices of degree less than \(d\), and iterate at most \(d\) times. The old vertex set induces the old graph at each step. Keep \(F\) in a single copy. This preserves every conflict in \(H[F]\) and creates none there.
+
+Put \(S_x=N_G[x]\), \(f_x=d_F(x)\), \(\delta_x=d-f_x\), and \(\mu=\min_x\delta_x\). For disjoint sets, let \(e(A,B)\) count selected edges between them, and let \(e(A)\) count selected edges inside \(A\). For \(uv\in F\) define
 \[
- W=S_u\cap S_v,\qquad U=S_u\cup S_v,\qquad P=U\setminus W,\qquad
- t=|S_u\setminus S_v|,\quad s=M-t.
+ W=S_u\cap S_v,\quad U=S_u\cup S_v,\quad P=U\setminus W,\quad
+ t=|S_u\setminus S_v|,\qquad |W|=M-t,\quad |P|=2t.
 \]
-Then \(|W|=s\), \(|P|=2t\), and both endpoints belong to \(W\). Write \(e(A)\) and \(e(A,B)\) for the counts of \(F\)-edges inside a set and across disjoint sets. The closed neighborhood size in \(J\) is
+Both endpoints lie in \(W\). The closed conflict count, including \(uv\), is
 \[
- h_{uv}=e(W)+e(W,P)\ \ge K+1.                                      \tag{1}
+             h_{uv}=e(W)+e(W,P)\ge K+1.                       \tag{1}
 \]
-Indeed its edges have one end in \(W\) and the other in \(U\). This also counts all incident edges, including \(uv\) once.
+Indeed one endpoint of a counted edge must belong to both stars and the other to their union. Equivalently the total number of memberships of the two endpoints in the two stars must be at least three.
 
-Of the \(s\cdot 2t\) possible links between \(W\) and \(P\), exactly \(2t\) are excluded in advance, one from each private vertex to the endpoint it misses. Call the other pairs eligible. Count a **loss** for each eligible pair missing from \(F\), and write \(D_{uv}\) for the sum of those losses, all \(\delta_w\) for \(w\in W\), and \(e(W,V\setminus U)\). Summing degrees in \(W\) gives the exact identity
+Use the following loss, which counts **all** missing \(W,P\) pairs, even the \(2t\) pairs forced absent by the two endpoints.
 \[
- 2(h_{uv}-K)=t(d-2t)-D_{uv}.
+ \Lambda_{uv}
+  =\sum_{x\in W}(d-|N_F(x)\cap U|)+|W|\,|P|-e(W,P).
 \]
-Consequently
-\[
- 0\le D_{uv}\le B(t):=t(d-2t)-2,\qquad h_{uv}\le K+Q.                 \tag{2}
-\]
-At \(w\in W\), its deficit plus its outgoing edges beyond \(U\) equals \(d-|N_F(w)\cap U|\). This counts every \(G\)-neighbor outside \(U\), plus the missing \(F\)-links to \(G\)-neighbors inside \(U\). Also \(D_{uv}\ge2(\delta_u+\delta_v)\). Every missing incident edge at an endpoint costs two units, either two deficits inside \(W\), or a deficit and a missing eligible pair.
-
-We have \(1\le t\le \lfloor d/2\rfloor-1\). The quadratic bound gives \(0<t<d/2\). For odd \(d=2j+1\), the remaining possibility \(t=j\) gives at most \(2d-1+(d-1-t)(d-2)=K\) in (1), by counting the stars and at most \(d-2\) other links per common open neighbor. This is impossible.
-
-## 2. A critical obstruction has more than \(2K\) edges
-
-First suppose \(\overline J\) is disconnected. Its components give join factors of \(J\), of orders \(m_i\) and chromatic numbers \(k_i\). A join has all edges between factors, so chromatic numbers add and each factor is vertex-critical. Set \(e_i=m_i-k_i\), \(e=\sum e_i=m-(K+1)\). A vertex in factor \(i\) has degree at least \(m-m_i+k_i-1=K+e-e_i\). By (2),
-\[
- e-e_i\le Q-1.
-\]
-Taking two different factors gives \(e\le 2(Q-1)\). In a nonsingleton factor we have \(k_i\ge3\) since the only vertex-critical graphs of chromatic numbers one and two are \(K_1,K_2\). Gallai's theorem on that factor gives \(e_i\ge k_i-1\), hence \(k_i\le 3e_i/2\). The number \(l\) of singleton factors, exactly the universal vertices of \(J\), satisfies
-\[
- l\ge K+1-\tfrac32 e\ge K+1-3(Q-1)>0.
-\]
-In particular \(m=K+q\) with \(1\le q\le Q\), by applying (2) at a universal vertex. We also have
-\[
- K-l<\tfrac32 q.                                                     \tag{3}
-\]
-
-Let \(T_0\) be the set of original endpoints of the \(l\) universal edges. Since \(m>K\), the support size is \(n=M+r\) with \(r>0\). For any universal edge \(ab\) all of \(F\) is counted in (1), so its \(U\) contains the support, \(r\le t<d/2\), and \(|W|\le M-r\).
-
-Call a support vertex \(v\) low if \(\delta_v<r\). There is at least one since the total deficit on the support is \(rd-2q<rn\). **Every low vertex satisfies \(T_0\subseteq S_v\).** Indeed, if \(a\in T_0\setminus S_v\), take a universal edge \(ab\). Then \(v\notin W\), and all its \(F\)-neighbors must lie in \(W\setminus\{a\}\). Thus \(f(v)\le d-r\), a contradiction.
-
-Write \(|T_0|=M-p\) with \(p\ge0\) and let \(Y_0\) denote the \(r+p\) other support vertices. We claim
-\[
- q\le rp.                                                           \tag{4}
-\]
-If \(T_0\) contains no low vertex, \(rd-2q\ge r(M-p)\), which suffices. Otherwise take a low \(v\in T_0\). Since \(T_0\subseteq S_v\), at least \(r\) members of \(Y_0\) lie outside \(S_v\). They are independent in \(F\), by applying (1) to a universal edge at \(v\). Thus \(e(Y_0)\le rp+\binom p2\). Each \(x\in T_0\) has at most \(p+\delta_x\) neighbors in \(Y_0\). For low \(x\) there are at most \(p\) slots in \(S_x\) outside \(T_0\), and otherwise \(|Y_0|=r+p\le p+\delta_x\). Now
+The first summand at \(x\) counts all its host neighbors outside \(U\) and every unselected host link inside \(U\). Summing the degrees into \(U\) gives
 \[
  \begin{aligned}
- 2m&=\sum_{x\in T_0} f(x)+ e(T_0,Y_0)+2e(Y_0)\\
- &\le (M-p)(d+p)+2rp+p(p-1)=2K+2rp,
+  2(h_{uv}-K)&=t(d-2t)-(\Lambda_{uv}-2t),\\
+  \mu(M-t)&\le\Lambda_{uv}-2t\le t(d-2t)-2,\\
+  \Lambda_{uv}&\le t(M-2t)+t-2\le t(M-15t/8).
+ \end{aligned}                                                   \tag{2}
+\]
+The final step uses \((t-4)^2\ge0\). In particular \(\Lambda_{uv}\le 2M^2/15\). For **any** selected subset and an edge of it, the identity also gives \(h_{uv}\le K+Q\), \(Q=\lfloor d^2/16\rfloor\), using \(\Lambda_{uv}\ge 2t\).
+
+We have \(0<t<d/2\) by (2), so \(1\le t\le T:=(d-1)/2\) by integrality. Moreover \(d\ge4\) since \(1\le Q\). We will also use
+\[
+               \mu/d\le 43/250,\qquad (t+\mu)/d\le67/125.          \tag{3}
+\]
+Writing \(a=t/d\), (2) gives \((\mu/d)(1-a)\le a(1-2a)\). For \(l=43/250,\ \tau=67/125\) both \(l(1-a)-a(1-2a)\) and \((\tau-a)(1-a)-a(1-2a)\) have positive leading coefficients and negative discriminants.
+
+## 2. Two steps force overlap
+
+For a path \(u,v,z\) of two selected edges put \(c=|S_u\cap S_z|\). We need
+\[
+ c\ge (161/500)M,\qquad
+ c^2\ge4(M\mu+2).                           \tag{4}
+\]
+The arguments allow a chord of either kind, selected or unselected.
+
+Partition \(S_v\) into \(I,X_*,Y_*,D\), according as a vertex belongs to both \(S_u,S_z\), just the first, just the second, or neither. Put \(J=(S_u\cap S_z)\setminus S_v,\ q=|I|,\ j=|J|\), so \(c=q+j\). In (1) for \(uv\) the internal count on \(S_v\) is \(e(S_v)-e(Y_*\cup D)\). The boundary edges it counts have both ends in \(S_u\). Use the corresponding formula for \(vz\). The two boundary counts overlap in precisely the links from \(I\) to \(J\). Denote by \(Z_0\) the number of boundary edges counted by neither. Since the boundary has size \(Md-\sum_{x\in S_v}\delta_x-2e(S_v)\),
+\[
+ qj\ge e(I,J)\ge 2+\sum_{x\in S_v}\delta_x+
+                 e(X_*\cup D)+e(Y_*\cup D)+Z_0 .                 \tag{5}
+\]
+This proves the second bound of (4).
+
+Let \(\sigma=1\) if \(uz\notin G\), and \(0\) otherwise. Remove \(u,z\) from \(X_*,Y_*\) wherever they occur to give \(X,Y\), each side losing \(\sigma\) vertices. Write \(m,n\) for their sizes in increasing order. When \(\sigma=1\), pay for the \(m+n\) host links from \(u\) to \(X\) and \(z\) to \(Y\) using the appropriate internal count in (5) or the endpoint deficit. Set \(B=qj-2-\sigma(m+n)\).
+
+For \(x\in X\) put
+\[
+ B_X=(S_u\setminus X)\cup Y,\qquad p_x=d-|N_F(x)\cap B_X|.
+\]
+For \(y\in Y\) exchange \(X,u\) with \(Y,z\). We have
+\[
+ p_x\le\delta_x+|N_F(x)\cap(X\cup D)|+|N_F(x)\setminus(S_v\cup S_u)|.
+\]
+Indeed \(z\) cannot be a neighbor of \(x\). Every neighbor in \(S_v\) outside \(B_X\) belongs to \(X\cup D\), and every neighbor outside \(S_v\) but in \(S_u\) is in \(B_X\). The last term is charged to \(Z_0\) since \(x\notin S_z\). The displayed bound uses none of the charges reserved for the removed roots. Each other item of (5) is used at most twice. Hence \(\sum_{x\in X\cup Y} p_x\le 2B\).
+
+Two facts about the sides will be useful.
+
+1. A vertex on a side of size \(s\) has at least \(s-1-p_x\) selected neighbors on the other side. Of the \(d-p_x\) selected neighbors in its good set, at most \(M-s\) are in its own end star outside its side.
+2. For every selected link \(xy\) between the sides,
+   \[
+                p_x+p_y\ge M-T-c-2\sigma .
+   \]
+   Indeed \(|S_x\cap S_y|\ge M-T\) and \(|S_x\setminus B_X|\le 1+p_x\), with the same bound for \(y\). Also \(B_X\cap B_Y\subseteq S_u\cap S_z\). Neither root is common to \(x,y\), so when \(\sigma=0\) both roots can be excluded from this last intersection. Thus \(|S_x\cap S_y|\le 2+p_x+p_y+c-2(1-\sigma)\).
+
+Assume \(c\le(161/500)M\), and let \(H_0=M/2-c,\ H=H_0-\sigma\). We have \(H>0\) since \(c^2\ge8\) and thus \(M\ge9\). Since \(M-T=M/2+1\), the bound in fact 2 is at least \(H\), and \(m\ge M-T-q-\sigma\ge H+j+1\). At a vertex of minimum cost \(r\), at least \((m-1-r)_+\) neighbors have cost at least \(H-r\), where \(x_+=\max(x,0)\). Thus
+\[
+ 2B\ge(m+n)r+(m-1-r)_+(H-2r)_+
+           \ge 7H^2/8+jH .                                      \tag{6}
+\]
+For \(2r\ge H\) use the first term alone. Otherwise expand, use \(n\ge m\), \(m-1\ge H+j\) and \(2r^2-Hr\ge-H^2/8\).
+
+When \(\sigma=1\), restoring \(2(m+n)\ge4(H_0+j)\) covers the reduction \(7(2H_0-1)/8+j\) from replacing \(H_0\) by \(H\). It follows that
+\[
+    7H_0^2/8\le (2c-H_0)j-2j^2\le (2c-H_0)^2/8 .
+\]
+The first inequality requires \(2c-H_0>0\). But \(2c-H_0\le(233/500)M\) and \(H_0\ge(89/500)M\), with \(233^2<7\cdot89^2\). This proves (4).
+
+## 3. A three-edge path
+
+For every selected path \(v_0,v_1,v_2,v_3\) we claim
+\[
+                     |S_{v_0}\cap S_{v_3}|>M/4+\mu .             \tag{7}
+\]
+Here is the first small quadratic certificate. We give its entire interpretation so that the only computational step is checking signs of rational coefficients.
+
+Label each vertex in the union of the four closed stars by the nonzero mask \(i\in\{1,\ldots,15\}\) of its memberships, starting with bit 0. Write \(n_i\) for the counts, \(N(a)=\sum_{i:\ i\mathbin{\&}a=a}n_i\) for the number containing every bit of mask \(a\), and \(c=N(9)\). In particular \(N(2^k)=M\) for \(0\le k<4\). Suppose \(c\le M/4+\mu\).
+
+Let \(F_{ij}\) count **oriented** selected edges from mask \(i\) to mask \(j\). Edges with a zero mask cannot contribute to (1). With \(I_k(i,j)\) the indicator of at least three memberships in positions \(k,k+1\) across the two masks,
+\[
+ \sum_{ij} I_k(i,j)F_{ij}=2h_{v_kv_{k+1}}\ge Md+2.
+\]
+We have \(F_{ij}=F_{ji}\), \(F_{ij}\le n_i(n_j-[i=j])\), and row sums at most both \(dn_i\) and \((d+M/4-c)n_i\), the latter since \(d+M/4-c\ge d-\mu\).
+
+Use the nonnegative tables \(\gamma,\alpha,\beta\) named `WEIGHTS`, `BASE`, `RESERVED` in [quadratic_certificates.py](quadratic_certificates.py). Each entry in that file's tables is divided by \(10^5\). With \(\sum\gamma_k=1\), set
+\[
+ R_{ij}=\left(\sum_{k=0}^2\gamma_k I_k(i,j)
+       -(\alpha_i+\beta_i+\alpha_j+\beta_j)/2\right)_+ .
+\]
+By the two row bounds, symmetry, and the pair capacity,
+\[
+ Md+2\le d\,\alpha\cdot n+(d+M/4-c)\,\beta\cdot n+
+                      \sum_{ij}R_{ij}n_i(n_j-[i=j]).              \tag{8}
+\]
+
+The function `path_gap` certifies that the left side of (8) is strictly larger than the right. Homogenize in \(x=(n_1,\ldots,n_{15},u)\) with \(u=1\). Put \(M=\sum_{k=0}^3N(2^k)/4\), \(d=M-u\), replace the constant 2 by \(2u^2\) and the diagonal subtraction by \([i=j]u\). From the left side of (8) minus the right side subtract
+
+* the two products of \((N(5\cdot2^k)-(161/500)M)\) with the corresponding nonnegative `TWO_STEP` row dotted with \(x\), for \(k=0,1\),
+* the four products of \(N(2^k)-M\) with the `STAR` rows dotted with \(x\), and
+* the squares of the `PATH_SQUARES` rows dotted with \(x\).
+
+These subtractions are nonnegative by (4), the star equalities and the signs of squares. The resulting homogeneous quadratic has **all 136 coefficients strictly positive**, the least being \(2352253/5000000000\). Thus (8) is impossible, proving (7).
+
+## 4. A weighted cut controls every layer
+
+Choose \(u\) with \(\delta_u=\mu\), and write \(C_0\) for its component in \(F\), \(F_0=E(F[C_0])\). This is a nontrivial component since \(F\ne\varnothing\). Partition **all** host vertices into four sets by their selected distance from \(u\).
+\[
+ S=N_F[u],\qquad V_2=\{\text{distance 2}\},\qquad
+ C=\{\text{distance 3}\},\qquad R=\{\text{all remaining vertices}\}.
+\]
+Thus \(R\) includes layer 4, every later layer and all other components. Put \(A=S\cup V_2\) and \(b_z=|S_z\cap S|\). For \(z\in V_2\), (4) gives
+\[
+ b_z+\mu\ge\max\{(161/500)M,\,2\sqrt{M\mu+2}\},\qquad
+ b_z\ge(59/200)M .                                               \tag{9}
+\]
+Indeed, with \(p=\mu/M\), the minimum of \(\max(a,2\sqrt p)-p\) on \([0,1]\) is \(a-a^2/4\) for \(a=161/500\). For \(y\in C\), (7) gives \(b_y>M/4\). All the \(b_y\) links are unselected, so \(\delta_y>M/4\). There are no selected links from \(S\) to \(C\cup R\), or from \(A\) to \(R\).
+
+Give weights \(1,1,1/2,0\) to \(S,V_2,C,R\), respectively. Let \(\omega(B)=|B\cap A|+|B\cap C|/2\). We claim
+\[
+                     \omega(S_y)>3M/5\qquad (y\in C_0).           \tag{10}
+\]
+This holds at \(u\) by (3) and \(|S|=M-\mu\). If it fails, some selected edge, oriented from its high end to its low end, has star weights on opposite sides of \(3M/5\).
+
+At this edge let \(w,p,q\) be the four counts in the order \(S,V_2,C,R\) on \(W\), the first private side, and the second private side, respectively. Write \(w=(s,v,c,r)\) and \(p+q=(a,b,j,k)\). The two private sides each have size \(t\). The following bound counts both common vertices and missing private pairs in (2).
+\[
+ \Lambda\ \ge\ s(j+k)+v\big((59/200)M-s-a+k\big)
+                  +c(M/4+a)+r(s+v+2a+2b-t).                    \tag{11}
+\]
+For a common vertex, its first charge in \(\Lambda\) is \(M-|N_F[x]\cap U|\).
+
+* In \(S\) count just the \(j+k\) private misses.
+* In \(V_2\) use (9). At most \(s+a\) members of \(S\) are inside \(U\). Count the other host links into \(S\) in the first charge and add \(k\) private misses.
+* In \(C\) the first charge includes the deficit of at least \(M/4\). Add \(a\) private misses.
+* In \(R\) no selected neighbor lies in \(A\). Since \(|U|=M+t\), the first charge is at least \(s+v+a+b-t\). Add \(a+b\) private misses.
+
+For the second certificate let \(x=(w,p,q)\), using \(|p|\) for the sum of its four entries, and likewise for the other vectors. Set
+\[
+ t=(|p|+|q|)/2,\qquad M=|w|+t,\qquad
+ L=\omega(w+p)-3M/5,\qquad D=3M/5-\omega(w+q),
+\]
+where \(\omega\) acts on counts with the stated weights. Both \(L,D\) are nonnegative for a crossing. The function `cut_gap` starts with the right side of (11) minus \(t(M-15t/8)\). It subtracts
+
+* \(L,D\) times the corresponding nonnegative `CROSS` rows dotted with \((x,L,D)\),
+* \(|p|-|q|\) times the `BALANCE` row dotted with \(x\), and
+* the squares of the `CUT_SQUARES` rows dotted with \(x\).
+
+All subtracted terms are nonnegative, the balance term being zero. The remaining form has **all 78 coefficients strictly positive**, with minimum \(1595119/10000000000\). This contradicts (2) since \(x\ne0\), and proves (10).
+
+### Paying for the distant vertices
+
+For \(y\in R\cap C_0\) put \(a_y=|S_y\cap A|,\ c_y=|S_y\cap C|\) and \(l_y=|N_F(y)\cap C|\). Equation (10) gives \(2a_y+c_y>6M/5\), hence \(c_y\le4M/5\) since \(a_y+c_y\le M\). Consequently
+\[
+              f_y\le d-a_y-c_y+l_y\le a_y+3l_y/4 .
+\]
+Indeed \(d-2a_y-c_y\le -M/5\le -c_y/4\le-l_y/4\).
+
+The \(a_y\) host links are unselected, so they use distinct units of deficit at \(A\). The same is true of the \(b_z\) links for \(z\in C\). Also \(\sum l_y\le\sum_{z\in C} f_z\). Summing selected degrees now gives
+\[
+ \begin{aligned}
+  2|F_0|
+   &\le d|A|+\sum_{z\in C}\big[7(d-b_z)/4-b_z\big]\\
+   &\le dM+\mu d/16+d|V_2\setminus S_u|
+                  +(17/4)\sum_{z\in C\setminus S_u} b_z.
+ \end{aligned}                                                     \tag{12}
+\]
+For the last line, the bracket is at most both \(17d/16\) and \(17b_z/4\), by \(b_z\ge M/4\). There are at most \(\mu\) members of \(C\) in \(S_u\), since \(S\subseteq S_u\) and \(|S_u\setminus S|=\mu\).
+
+## 5. The size of the component
+
+We prove
+\[
+      2|F_0|<2dM-d^2/20,\qquad
+      |F_0|< 2(K-2a_0),\qquad a_0=\lfloor d^2/160\rfloor .        \tag{13}
+\]
+Normalize vertex counts by \(d\) in this section. Let
+\[
+ \lambda=\mu/d,\qquad f=1-\lambda,\qquad \varepsilon=1/d .
+\]
+For \(v\in N_F(u)\) put \(D_v=S_v\setminus S_u\), \(a_v=|D_v|/d\). Call each pair \(v,z\) with \(z\in D_v\) an appearance. Each \(z\notin S_u\) appears \(b_z\) times, since it misses \(u\). Define
+\[
+ B=\sum_v |D_v|/d^2,\qquad
+ g_{vz}=|N_F(z)\cap S_v\cap S_u|/d .
+\]
+By (1), \(h_{uv}\le e(S_u)+d\sum_{z\in D_v} g_{vz}\). In \(2(K-e(S_u))\) each \(v\in N_F(u)\) contributes at least \(|D_v|\) unused internal slots. The other \(\mu+1\) members of \(S_u\) each contribute at least \(\mu\). Sum the bound for \(h_{uv}\) over the \(fd\) choices of \(v\), and use Cauchy–Schwarz on the sizes of \(D_v\). This gives
+\[
+ \frac{\sum_{v,z} g_{vz}}{d^2}
+   \ge f\big(B/2+\lambda(\lambda+\varepsilon)/2+\varepsilon^2\big),
+ \qquad
+ \frac{\sum_{v,z}a_v}{d^2}=\frac{\sum_v a_v^2}{d}\ge B^2/f.      \tag{14}
+\]
+
+### The cut within the root star
+
+Distribute the last two terms of (12) among the appearances. Give each appearance of \(z\in V_2\setminus S_u\) cost \(1/b\), where \(b=b_z/d\). Give every other appearance cost \(17/4\), which overcounts harmlessly. In the latter case \(z\) has no selected link to \(S\), so \(g_{vz}\le\lambda\) and \(g_{vz}+a_v\le67/125\) by (3).
+
+For \(z\in V_2\setminus S_u\) use \(X=S_z\cap S,\ Y=S_u\setminus X\) and \(m_v=|Y\setminus S_v|/d\) for \(v\in X\). All such \(v\) are selected neighbors of \(u\) because \(z\) misses \(u\). The \(a_v d\) positions of \(S_u\) missed by \(S_v\) include \((a_v-m_v)d\) positions in \(X\). Also \(z\) misses \(u\) in the common set of \(uv\). Hence
+\[
+                   g_{vz}+a_v\le \min(1,b+\lambda+m_v).
+\]
+To constrain \(m_v\), consider host links from \(X\) to \(Y\). The set \(X\cap S_v\) has \((b-a_v+m_v)d\) members. All pairs from there to \(Y\setminus S_v\) are common-private pairs for \(uv\). Except for those at \(v\), none are among the \(2t\) forced misses in (2). In (2) the first slot charges alone already cost at least \(\mu(M-a_v d)\ge\lambda d^2/2\), separately from the private misses. Thus the host cut divided by \(d^2\) is at least
+\[
+ \begin{aligned}
+ &(b-a_v+m_v-\varepsilon)m_v-a_v(1-2a_v)+2\varepsilon^2+\lambda/2\\
+ &\hspace{6mm}\ge (b-\varepsilon)m_v+7m_v^2/8-m_v/4-1/8+2\varepsilon^2+\lambda/2 .
  \end{aligned}
 \]
-proving (4).
-
-Hence \(p>0\). Since \(l\le\binom{M-p}{2}\), (3) gives
+The difference is \(2(a_v-(1+m_v)/4)^2\). With \(m\) the mean of the \(m_v\), convexity gives the same lower bound at \(m\). The actual normalized cut is \(b(1+\varepsilon-b-m)\). From this and (9),
 \[
- p(2d+1-p)/2\le K-l<3q/2\le3rp/2.
-\]
-This forces \(p>2d+1-3r>d/2\). But \(p\le M\) gives \(p(2d+1-p)/2\ge pd/2>d^2/4\), contradicting \(3q/2\le 3d^2/32\). This eliminates the disconnected-complement case.
-
-Gallai's theorem now gives
-\[
-                        m\ge 2K+1.                                  \tag{5}
-\]
-In particular a counterexample must have more than \(d(d+1)\) edges and more than \(2(d+1)\) nonisolated vertices. The argument applies separately to each connected component with a common degree bound.
-
-### A shorter proof just for conflict cliques
-
-This is the part formalized as `conflictClique_card_le`. Suppose the edges of any subgraph \(F\subseteq G\) pairwise conflict. If \(n\le M\) the result follows at once. Otherwise, for every vertex \(a\) in its support, choose a support vertex \(x\notin S_a\) and any \(F\)-edge \(xy\). The support lies in \(S_x\cup S_y\), while \(N_F(a)\cup\{x\}\subseteq S_x\cap S_y\). Thus \(n+f(a)\le 2d+1\). Since \(f(a)\le d\), \(nf(a)\le d(d+1)\). Sum over the support and divide by \(2n\). Equality in the resulting edge bound occurs for \(K_{d+1}\).
-
-### From ordinary coloring to lists
-
-I use [Noel, Reed and Wu, *A Proof of a Conjecture of Ohba*](https://arxiv.org/abs/1211.1999). A graph on at most twice its chromatic number plus one vertices is chromatic-choosable. Consequently, whenever a graph on at most \(2P\) vertices is \(P\)-colorable, it is \(P\)-choosable. For order at most \(P\) use greedy coloring. Otherwise split independent color classes into exactly \(P\) nonempty classes and complete the graph between different classes. The theorem applies to that supergraph. In particular, by (5), **any set of at most \(2K\) edges is \(K\)-choosable** in the ambient conflict graph.
-
-## 3. Two path inequalities
-
-These inequalities concern a set \(F\) of selected edges with \(h_e\ge K+\eta\) on every selected edge, for an integer \(\eta\ge1\). We use \(\eta=1\) in the exact bound and \(\eta=\lfloor d^2/50\rfloor+1\) in the general estimate. The budget in (2) becomes \(t(d-2t)-2\eta\). Write \(\mu=\min_x\delta_x\), and let \(T\) be any upper bound on the edge types. The finite computations take the largest type surviving \(\mu(M-t)\le t(d-2t)-2\) and the range of Section 1.
-
-### A two-edge path and the links it forces
-
-Take an \(F\)-geodesic \(u,v,z\) of length two. The chord \(uz\) can belong to \(G\), but it is absent from \(F\). In \(S_v\), let \(I,X_*,Y_*,D\) consist respectively of vertices in both \(S_u,S_z\), in just the first, in just the second, and in neither. Let
-\[
- a=|S_v\setminus S_u|,\quad b=|S_v\setminus S_z|,\quad
- l=|D|,\quad q=|I|=M-a-b+l,\quad J_0=(S_u\cap S_z)\setminus S_v,\quad j=|J_0|.
-\]
-In particular \(|X_*|=b-l,\ |Y_*|=a-l,\ |S_u\cap S_z|=q+j\).
-
-The boundary of \(S_v\) in \(F\) has size \(2(K-e(S_v))-\sum_{w\in S_v}\delta_w\). In \(h_{uv}\), the internal contribution is \(e(S_v)-e(Y_*\cup D)\), and the boundary contribution counts edges with both endpoints in \(S_u\). Use the analogous expression for \(h_{vz}\). The two boundary counts duplicate precisely the edges from \(I\) to \(J_0\). Let \(Z_0\) count boundary edges used by neither. Then
-\[
- qj\ \ge\ e(I,J_0)\ \ge\ 2\eta+\sum_{w\in S_v}\delta_w+
-             e(X_*\cup D)+e(Y_*\cup D)+Z_0.                   \tag{6}
-\]
-In particular \(qj\ge2\eta+M\mu\) and \(1\le j\le\min(a,b)\).
-
-Here is the additional constraint. Let \(\sigma=1\) if \(uz\) is absent from \(G\), and \(0\) otherwise. Remove \(u,z\) from \(X_*,Y_*\), leaving \(X,Y\) with sizes \(m,n\) in increasing order after interchanging sides if necessary. Each side loses \(\sigma\) vertices. Put
-\[
- B_*=qj-2\eta-\sigma(m+n),\qquad H_*=M-T-q-j-2+2(1-\sigma).
-\]
-When \(\sigma=1\), the \(m+n\) links from \(u\) to \(X\) and \(z\) to \(Y\) exist in \(G\). Charge each to the corresponding internal edge in (6) or to the deficit at \(u\) or \(z\). Independently, \(B_*\ge l(d-q)\). Indeed every incidence of a vertex in \(D\) other than to \(I\) costs a unit in (6), including the deficit for any unused slot. Edges inside \(D\) occur in both internal counts. This test is used separately, with no subtraction of \(l(d-q)\) in the next test.
-
-For \(x\in X\), set
-\[
- c_x=\delta_x+|N_F(x)\cap(X\cup D)|+
-                  |N_F(x)\setminus(S_v\cup S_u)|.
-\]
-On \(Y\) exchange \(X,u\) with \(Y,z\). The last term belongs to \(Z_0\) because \(x\notin S_z\). Each charge in the remaining budget occurs at most twice, so
-\[
-       \sum_{x\in X\cup Y}c_x\le 2B_* .                           \tag{7}
-\]
-Each \(x\) on a side of size \(s\) has at least \(s-1-c_x\) selected neighbors on the other side. Outside the charged terms and the other side, there are at most \(M-s\) slots in its own end star. In particular \(2B_*\ge n(n-m-1)\).
-
-For an \(F\)-edge \(xy\) between the sides, \(c_x+c_y\ge H_*\). To see this, count \(S_x\cap S_y\). The vertices in \(I\cup J_0\) give at most \(q+j\), reduced by two when \(uz\in G\) since \(u,z\) are then in \(I\) and neither can count. Outside this set the two vertices \(x,y\) may count for free. Within \(S_v\) every other common neighbor is charged at an endpoint on its own side or belongs to \(D\). When \(uz\notin G\), neither removed root can be common. Outside \(S_v\), any further common neighbor is outside at least one corresponding end star and is charged there. A missing \(F\)-link uses its unit of deficit. Now use \(|S_x\cap S_y|\ge M-T\).
-
-With \(r=\min c_x\), this proves
-\[
- 2B_*\ \ge\ (m+n)r+(m-1-r)_+(H_*-2r)_+.                        \tag{8}
-\]
-Here \(x_+=\max(x,0)\). At least \((m-1-r)_+\) neighbors of a minimizing vertex have cost at least \(H_*-r\). If \(H_*>0\), testing \(0\le r\le H_*\) suffices, as truncation at \(H_*\) cannot increase the right side. Both sides are nonempty in this case, since \(m\ge M-T-q-\sigma\). When \(H_*\le0\) the code omits (8).
-
-A useful real version, `sideBound` in Lean, is that for \(H\ge0,\ m\ge H+j+1,\ n\ge m\), the right side with \(H\) in place of \(H_*\) is at least
-\[
-                       7H^2/8+jH.                                  \tag{9}
-\]
-For \(2r\le H\) expand and use \(2r^2-Hr\ge-H^2/8\). For \(2r\ge H\) the first term alone suffices. The Lean version allows any nonnegative unit in place of 1, so it also applies to normalized sizes.
-
-### A three-edge path
-
-For a selected edge \(f\) write \(a_i(f)\in\{0,1,2\}\) for the number of its ends in the full closed star of vertex \(v_i\). Then the indicator that \(f\) counts toward \(h_{v_iv_{i+1}}\) is \(P(a_i,a_{i+1})=\mathbf1_{a_i+a_{i+1}\ge3}\). If \(a_0+a_3\le2\), direct consideration of these four integers gives
-\[
- P(a_0,a_1)+2P(a_1,a_2)+P(a_2,a_3)\le a_1+a_2.                  \tag{10}
-\]
-In any three-edge \(F\)-path some \(f\in F\) must have \(a_0(f)+a_3(f)\ge3\). Otherwise summing (10) gives at most \(4K\), since the sum of incidences on each star is at most \(Md\). The three closed counts give at least \(4K+4\eta\). This proves in particular that the two end stars intersect. Lean verifies the pointwise and summed inequalities as `pathPointwise` and `pathOverlap`. Section 5 strengthens this argument by using the full distribution of the four stars.
-
-## 4. An all-degree case and the boundary count
-
-Choose a root \(u\) of minimum deficit, put \(S=N_F[u]\), and use distance layers of \(F\) in the component of \(u\). Write \(D_0=d-\mu\), and \(b_z=|S_z\cap S|\) for \(z\notin S\). For \(v\in N_F(u)\) set \(a_v=|S_v\setminus S_u|\), \(D_v=S_v\setminus S_u\), and for \(z\in D_v\) set \(g_{vz}=|N_F(z)\cap S_u\cap S_v|\). Count an appearance for each such pair \(v,z\). Then
-\[
- B_0=\sum_v a_v=\sum_{z\notin S_u}b_z,\qquad
- \sum_{z\in D_v}g_{vz}\ge B_0/2+\eta,\qquad
- g_{vz}\le\min(b_z+\mu,d-a_v).                                    \tag{11}
-\]
-Indeed at least \(B_0\) host links leave \(S_u\), so \(K-e(S_u)\ge B_0/2\), and \(h_{uv}\le e(S_u)+\sum g_{vz}\). The second cap on the gain uses the missing link \(uz\). A vertex outside \(S_u\) without an \(F\)-neighbor in \(S\) has gain at most \(\mu\).
-
-**Special case.** Suppose \(G\) is \(d\)-regular and every edge has at least \(K\) other conflicts. Take \(F=E(G)\) and work on each connected component. By (10), no shortest path has length three, so the diameter is at most two. For a layer-two vertex \(z\), put \(c=q+j=b_z\). If \(c<d/4\), take \(T=\lfloor d/2\rfloor-1\). Then \(H_*\ge d/2-c>d/4\), and \(m\ge H_*+j+1\). Equations (8) and (9) contradict \(2qj\le c^2/2<d^2/32\). Thus \(b_z\ge d/4\).
-
-For \(x=a_v/d\le1/2\) and \(b=b_z/d\in[1/4,1]\),
-\[
- x\left(1/b+8\min(b,1-x)-4\right)\le1 .
-\]
-Below \(1-x\) the expression is convex in \(b\), and above it decreases. At \(1/4\) it is \(2x\). At \(1-x\) the claim follows from \(1-2x\ge0\) and \(4x(1-x)\le1\), by multiplying through by \(1-x\). Use this inequality at each appearance, first summing over \(D_v\) and then over \(v\). Each layer-two vertex contributes \(d\) through the \(1/b\) terms. The gain terms contribute at least \(8(B_0/2+1)\) by (11), against a subtraction \(4B_0\). Hence \(d\) times the layer-two size is at most \(d^2-8\) when \(d>0\). Each component has at most \(2M\) vertices, proving the exact coloring bound by (5). If there is a longer shortest path its first three edges would already contradict (10), so this argument covers arbitrary order.
-
-## 5. Four closed stars in the finite-degree proof
-
-For Sections 5–7 suppose \(4\le d\le65\) and \(F\) is the minimal obstruction to \(K\) colors. Thus \(\eta=1\). Degrees 1–3 have no possible type. The C++ verifier `round2_finite.cpp` uses only integer arithmetic and does not bound the order of \(G\). Its first output for each \(d,\mu\) is a pair \(L,L_0\) of lower bounds on \(b_z\) in layer 2, with \(L_0\) applying to the ordinary vertices \(z\notin S_u\). Its next conclusion is
-\[
-              b_y\ge Z:=\lceil d/4\rceil\qquad(y\text{ in layer 3}).   \tag{12}
+ \begin{aligned}
+  &(2b-\varepsilon-1/4)m+7m^2/8
+             \le 1/8-2\varepsilon^2-\lambda/2+b(1+\varepsilon-b),\\
+  &b+\lambda\ge\max\{(161/500)(1+\varepsilon),
+                          2\sqrt{\lambda(1+\varepsilon)+2\varepsilon^2}\}.
+ \end{aligned}                                                     \tag{15}
 \]
 
-### Upper bounds for a fixed diagram of three or four stars
+### Summing the appearances
 
-On a shortest path of \(s=3\) or \(4\) vertices label each vertex by its mask of memberships in the \(s\) full closed stars. The first bit has value 1. Write \(R_a\) for the mask of path vertex \(a\), and \(n_i\) for the number of **other** vertices of nonzero mask \(i\). Given nonnegative integer weights \(\gamma_a\) on the path edges, let \(V(i,j)\) be the sum of the weights of the edges for which the two masks together occupy at least three of the four endpoint positions. By (1),
+Here is the numerical claim, verified below for the whole rectangle \(0\le\lambda\le43/250,\ 0\le\varepsilon\le1/4\). There are numbers \(\theta>0,H\) depending only on this parameter pair, with \(H\ge\theta+1\), such that for all \(b>0,\ m\ge0\) satisfying (15),
 \[
-             \sum_{xy\in F} V(i_x,i_y)
-             =\sum_a\gamma_a h_{a,a+1}\ge(K+1)\sum_a\gamma_a .        \tag{13}
+ \begin{aligned}
+ &H\ge17/4+(67/125)\theta,\qquad
+ H\ge 1/b+\theta\min(1,b+\lambda+m),\\
+ &\frac{\lambda}{16}+f\left(
+   \frac{(H-\theta f/2)^2}{4\theta}
+       -\theta\big(\lambda(\lambda+\varepsilon)/2+\varepsilon^2\big)\right)
+ < 19/20+\varepsilon .
+ \end{aligned}                                                     \tag{16}
 \]
-Here the path vertices are numbered by position. A zero mask contributes zero on every edge. Among the path vertices only the consecutive pairs are selected.
-
-The following is an elementary upper bound for the left side, valid for **any** nonnegative integer prices \(\alpha_a,\lambda_i\). Put \(s_a=d-\mu-\deg_{\rm path}(a)\). For an off-path vertex of mask \(i\), let \(f\subseteq i\) be the subset of path vertices incident to it in \(F\). In the four-vertex case exclude subsets containing both ends, since the path is shortest. Write \(|i|\) for the number of set bits. Set
+So, averaged separately over the appearances of any given \(z\), cost plus \(\theta(g_{vz}+a_v)\) is at most \(H\). Use (12) and (14) and complete the square in \(B\).
 \[
- V_i^*=\max_f\left\{\lambda_i\min(d-|i|,d-\mu-|f|)
-               +\sum_{a\in f}\big(V(i,R_a)-\alpha_a\big)\right\}.
+ \begin{aligned}
+ \frac{2|F_0|}{d^2}\le{}&1+\varepsilon+\lambda/16
+          +(H-\theta f/2)B-\theta B^2/f\\
+        &\quad-\theta f\big(\lambda(\lambda+\varepsilon)/2+\varepsilon^2\big)
+          < 2+2\varepsilon-1/20 .
+ \end{aligned}
 \]
-With \(N_{ij}=n_i n_j\) for \(i<j\) and \(N_{ii}=\binom{n_i}{2}\), the upper bound is
+This proves (13).
+
+### Rational verification of (16)
+
+The functions `volume` and `volume_box` in [verify_uniform.py](verify_uniform.py) use \(\theta=17/2,6\) on the respective closed \(\lambda\)-intervals cut out by \(0,1/25,43/250\). They bisect closed rectangles with both children including the midpoint. For each rectangle \([l,L]\times[e,E]\) they use a rational \(H\) obtained by rounding the square root in
 \[
- \sum_a V(R_a,R_{a+1})+\sum_a\alpha_a s_a+
- \sum_i n_i V_i^*+
- \sum_{i\le j} N_{ij}\big(V(i,j)-\lambda_i-\lambda_j\big)_+.          \tag{14}
+  \theta(1-L)/2+
+  \sqrt{4\theta\left(
+     (19/20+e-l/16)/(1-l)+\theta(l(l+e)/2+e^2)\right)}
 \]
-Indeed at most \(s_a\) selected links leave the path at \(a\). At a vertex of mask \(i\), at most \(\min(d-|i|,d-\mu-|f|)\) selected edges go to other off-path vertices, by the host and selected degree bounds respectively. Pay the two prices on each such edge, and allow every possible pair its positive remainder. This proves (14). The prices need not be optimal. The procedure `Dual::possible` tries several choices and moves individual prices by units. It rejects only on a strict inequality between (14) and (13), with a direct re-evaluation for every rejection. In particular the search for a price vector introduces no optimization assumption.
+down to a multiple of \(10^{-6}\) and subtracting one further \(10^{-6}\). The radicand is increasing in the two lower endpoints. This choice, with \(H\ge\theta+1\) tested, implies the last inequality of (16). The first is tested directly.
 
-### Exhaustion of the diagrams
-
-For three vertices take \(a,b,l,q,j\) from Section 3. The seven nonzero mask counts **before removing the path vertices**, in order, are
+For the other inequality use the lower bound
 \[
-             a-j,\ l,\ b-l,\ b-j,\ j,\ a-l,\ q .
+ b_0=\max\{(161/500)(1+e),2\sqrt{l(1+e)+2e^2}\}-L,
 \]
-The loop `triples` takes all retained types \(a,b\), \(0\le l\le\min(a,b)\), \(1\le j\le\min(a,b)\), and both values of the chord indicator. It applies (6)–(8), subtracts the three known path masks, tests nonnegativity and uses (14). Let the smallest remaining \(q+j\) be \(L'\), and the minimum with absent chord be \(L'_0\). Empty minima are assigned \(M+1\) since in this case the corresponding path does not exist. Set \(L_0=L'_0-\mu\), and \(L=L'-\mu\) if \(\mu>0\) or \(L=L_0\) otherwise. These are valid for a root of minimum deficit since \(S_u\setminus S\) has size \(\mu\), and when \(\mu=0\) the first chord has to be absent.
-
-For four vertices \(u,v,z,y\) combine two retained triples with the same middle edge type \(b\). Denote their other types by \(a,t\), and their triple and outside intersections by \(q_1,j_1,q_2,j_2\). Within each of the four cells determined by \(S_v,S_z\), we know the following sizes.
- 
-| Cell | Size | In \(S_u\) | In \(S_y\) |
-|---|---:|---:|---:|
-| both | \(M-b\) | \(q_1\) | \(q_2\) |
-| first only | \(b\) | \(M-a-q_1\) | \(j_2\) |
-| second only | \(b\) | \(j_1\) | \(M-t-q_2\) |
-| neither | unrestricted | \(a-j_1\) | \(t-j_2\) |
-
-For each row choose the intersection of its last two columns from the full Fréchet range, with lower endpoint zero in the unrestricted cell. These four choices determine all nonzero mask counts. If their sum is \(h\), then \(b_y\ge h-\mu\). Also \(b_y\ge\mathbf1_{uy\in G}\) and the indicators of \(uz,uy\) in \(G\) sum to at most \(\mu\). The third chord \(vy\) is already specified by the second triple. Only cases with \(b_y<Z\) need testing. Subtract the four path masks and apply (14). The loop `cross_paths` excludes every such case, proving (12). The labels in the log count the retained triple parameters and the four-star diagrams reaching the price test, with repetitions when different parameters have the same counts.
-
-## 6. Propagation to arbitrarily distant vertices
-
-Let \(A_2\) denote exactly layer 2 and, off \(S\cup A_2\), put \(b_2(x)=|S_x\cap A_2|\). We prove
+again rounding the square root down. Check \(b_0>0,\ 2b_0\ge E+1/4\). For \(b\ge b_1=1/(H-\theta)\) the bound is immediate. On \([b_0,b_1]\), if nonempty, put \(U=b((H-1/b)/\theta-b-L)\). It suffices to check
 \[
-              4 b_y+2 b_2(y)\ge d\qquad(y\text{ in layers }4,5,\ldots).
-                                                                        \tag{15}
+ \begin{aligned}
+ U&\ge0,\\
+ U(7U/8+2b^2-(E+1/4)b)
+     &\ge b^2(1/8-2e^2-l/2+(1+E)b-b^2).
+ \end{aligned}                                                     \tag{17}
 \]
-This uses two different counts. Layer-three vertices lose all the links into \(S\), and vertices in later layers also lose all their links into \(A_2\). Either kind of loss will contribute to the size bound in Section 7.
+Indeed (15) with the relaxed endpoints \(E,e\) now yields \(m\le U/b\) by monotonicity in \(m\). Substitute \(b=(b_0+b_1 x)/(1+x)\) and clear the denominators \((1+x)^2,(1+x)^4\) respectively. Nonnegativity of **every coefficient** suffices for the whole interval, including the upper endpoint by the leading coefficient. The verifier succeeds on 120 rectangles, with 82 and 38 accepted for the respective multipliers. A failed test causes further subdivision or failure of the script. There is no acceptance by small box size.
 
-Take a shortest-path edge \(zy\) from layer 3 to 4 (\(D=0\)) or from layer at least 4 to the next layer (\(D=1\)). Use \(t,s,W,U,P\) for this edge as in Section 1. Put
+## 6. Small cuts and the number of outside conflicts
+
+We first give a propagation rule for **any** cut of the host. At a selected edge, divide vertex counts by \(M\) and write \(\tau=t/M\). On one side of a cut let the normalized numbers in \(W,P\) be \(x,y\), with \(k=x+y\). The other side has \(s=1-\tau-x\) in \(W\). If \(B\) selected edges cross the cut, then
 \[
- X=b_z,\quad Y=b_y,\quad C=W\cap S,\quad c=|C|,\quad
- p=|P\cap S|=X+Y-2c,\quad r=s-c-2.
+ \frac{\Lambda}{M^2}\ge
+ x(1-k)_+ +s(k-\tau)_+ + x(2\tau-y)+s y -2B/M^2.                \tag{18}
 \]
-Among the \(r\) other common vertices let \(j\) belong to \(A_2\) and write \(h=r-j\). The remaining \(h\) have no selected link to \(S\), even if they belong to a different component. The endpoints are outside \(S\cup A_2\).
+With no selected links across the cut, the first two terms follow by counting the slots on the same side in \(U\). The next two count the common-private pairs across the cut. A selected crossing link between common vertices can reduce two slot charges. A selected crossing link from a common to a private vertex can reduce a slot charge and a pair charge. Every other crossing link reduces the bound by at most two as well.
 
-### Restrictions from a root edge
-
-For \(v\in S\setminus\{u\}\), let \(a\) be the type of \(uv\). If \(w\in S_v\setminus(S\cup A_2)\), the loss at \(uv\) is at least \(M-a-\mu\) on account of \(w\) alone. If \(w\notin S_u\), count the missing eligible links to the common set, at least \(M-a-1-\mu\), and the deficit for \(vw\) at \(v\). If \(w\in S_u\), it is common and has at most \(a+\mu-1\) selected neighbors inside \(S_u\cup S_v\). The charges are disjoint for different \(w\).
-
-Define \(T_k\) as the maximum of \(\mu\) and all \(a+\mu\) for retained types satisfying \(B(a)\ge k(M-a-\mu)\), \(k=1,2\). Each \(v\in C\) has at most \(T_2\) host neighbors outside \(S\), since both \(z,y\) are such neighbors. For \(v\in P\cap S\) use \(T_1\). The root itself has only \(\mu\) outside neighbors.
-
-### Cost of a transition
-
-Throughout this calculation the cost of \(w\in W\) before private misses is \(d-|N_F(w)\cap U|\). This includes its host links outside \(U\) and its unselected host links inside \(U\). Define
+**Propagation rule.** If \(B\le d^2/10\), the two closed stars at any selected edge cannot have at least half their vertices on opposite sides. Indeed choose the side with \(x\le s\). Then \(1/2\le k\le1/2+\tau\). For fixed \(x,\tau\) the first four terms of (18) are increasing in \(k\) in the weak sense, with slope \(2(s-x)\). At \(k=1/2\) their value is
 \[
- o=(M-T_2-c-p)_+,\qquad O=\max(0,L-c-p,\mu-1-D),
+        x(2\tau+x)+s^2
+       =1/2-\tau^2+2(x+\tau-1/2)^2\ge1/4 .
 \]
+The difference between \(1/2-\tau^2\) and the normalized budget \(\tau-15\tau^2/8\) of (2) is
+\(1/2-\tau+7\tau^2/8\ge7/32\) for \(0\le\tau\le1/2\). This is greater than \(2B/M^2\le1/5\), a contradiction.
+
+### A bound per edge
+
+Apply this to the cut of \(C_0\) from its complement, where \(B=0\). The star of \(u\) has more than half its vertices in \(C_0\) by (3). The same holds throughout the component by propagation. For any selected edge in it, take \(x,y\) on the **outside**. We have \(2x+y<1\), by adding the two outside counts. In fact \(k<1/2\). Otherwise when \(x\le s\) use the previous calculation. If \(x>s\), just the terms with factor \(x\) in (18) give more than
 \[
- E=\big[c(2t-p-T_2+2)+j(L-p-O)_+\big]_+ .
+   x(2\tau-1+3x)\ \ge\ (1-\tau^2)/4\ \ge\ 3/16,
 \]
-The following lower bound on \(D_{zy}\) is used first.
+using \(x>(1-\tau)/2\) and \(y<1-2x\).
+
+Return to integer counts \(i=|W\setminus C_0|,\ j=|P\setminus C_0|\). Thus \(i+j\le d/2\) by integrality. In \(\Lambda-2t\) the two endpoints cost at least \(2i+j\) in deficits. The \(i\) outside common vertices cost at least \(i(M-i-j)\) in slot charges. In addition there are \(i(2t-j)+(M-t-i-2)j\) missing common-private pairs across the cut with the two endpoints omitted. None of these are the forced \(2t\) misses. Consequently
 \[
-\begin{split}
- D_{\rm base}={}&\max(\mu,X+jD)+\max(\mu,Y+j)+c\max(\mu,2+o)\\
-    &+j(1+D+O)+h\mu+p(h+1)+p(j+1-T_1)_++E .                        \tag{16}
-\end{split}
+ i(d+3+2t-i)+j(d-t-3i)\le t(d-2t)-2 .                            \tag{19}
 \]
+An outside conflict must have both ends outside the component. Thus the number at this edge is at most \(\binom i2+ij\).
 
-Here is the accounting.
-
-* Both endpoints miss \(S\) in \(F\). The \(j\) vertices miss \(y\), and when \(D=1\) also \(z\). Each common vertex in \(S\) misses both endpoints and has at least \(o\) host neighbors in \(S\setminus U\).
-* For each of the \(j\) vertices let \(o_w=|S_w\cap(S\setminus U)|\). Its cost is at least \(\max(\mu,1+D+o_w)\), and \(o_w\ge L-c-p\). Hence \(1+D+O\) is available, together with an extra \((o_w-O)_+\). There are at least \((L-p-o_w)_+\) host links from this vertex to \(C\).
-* Each of the \(p\) private vertices in \(S\) misses all \(h\) links and its eligible endpoint link in \(F\). It has at most \(T_1-1\) remaining outside slots for the \(j\) vertices.
-* Each member of \(C\) has \(2t-p\) eligible private candidates outside \(S\), but it already uses two outside slots at the endpoints and uses further slots on its host links to the \(j\) vertices. Thus the private misses from \(C\) to \(P\setminus S\) number at least
-  \[
-      \left[c(2t-p-T_2+2)+\sum_w (L-p-o_w)_+\right]_+ .
-  \]
-  Adding the unused charges \(\sum_w(o_w-O)_+\) gives at least \(E\). In particular we do not assume that every layer-two neighbor in \(S\) lies inside \(U\).
-
-If (16) passes the budget, put
+**Claim.** This number is at most \(a_0=\lfloor d^2/160\rfloor\). Put \(x=i/d,\ y=j/d,\ z=t/d\) for this calculation only. By (19),
 \[
- Q_* = B(t)-D_{\rm base}+E+jO .
+       x(1+2z-x)+y(1-z-3x)<z-2z^2 .                             \tag{20}
 \]
-Then \(\sum o_w\le Q_*\), since we can omit the last private-miss estimate and use \(1+D+o_w\) at each \(w\). For a private vertex \(v\in P\cap S\), bound its number of selected links into the \(j\) vertices as follows. For \(v=u\) this number is zero. Otherwise, \(v\) hosts one of \(z,y\), already costing \(M-a-\mu\) at \(uv\), and there are at most \(a+\mu-1\) other outside slots. At most \(\mu\) of the \(j\) vertices can belong to \(S_u\). Every linked \(w\) outside \(S_u\) is private at \(uv\) and misses at least
+If \(3x>1-z\), replace \(y\) on the left by \(1/2-x\) for a lower bound. The result is \(2x^2-3x/2+1/2+z(3x-1/2)\ge7/32>1/8\), impossible. So we can drop the \(y\)-term. Maximizing in \(z\) gives \(1-12x+12x^2>0\), hence \(x<1/10\) as \(x\le1/2\).
+
+Suppose \(x^2/2+xy\ge1/160\). Then \(x\ge1/80\) and \(y\ge y_0=1/(160x)-x/2>0\). Maximizing in \(z\) in the full (20) gives
 \[
-                    d-a-\mu-c-p-o_w
+             1-12x+12x^2-6y+20xy+y^2>0 .
 \]
-eligible links there, by counting its possible links to \(S_u\cap S_v\). These charges concern separate private vertices. Thus for each possible \(a\) the bound \(a+\mu-1\) can be decreased, when \(g_a=d-a-\mu-c-p>0\), to the minimum with
+The expression decreases for \(0\le y\le1/2\), so it is positive at \(y_0\). Multiply by \((160x)^2\) to obtain
 \[
-       \mu+\left\lfloor\frac{B(a)-(M-a-\mu)+Q_*}{g_a}\right\rfloor .
+ 0<57600x^4-230400x^3+28640x^2-960x+1
+ \le x(-224640x^2+27840x-870)<0 .
 \]
-Take the maximum of zero and these bounds over \(a\) with \(B(a)\ge M-a-\mu\), calling it \(R_*\). Replace \(p(j+1-T_1)_+\) in (16) by \(p(j-R_*)_+\), giving \(D_1\).
+Here \(1\le90x-800x^2\) on \([1/80,1/10]\) and the final quadratic has negative discriminant. This proves the claim.
 
-### Using the private vertices of layer 2
+### The degree-19 matching
 
-Write \(b\) for their number and \(b_y'\) for their number on the \(y\)-side of \(P\). There are at most \(t-X+c\) slots on the \(z\)-side and \(t-Y+c\) on the \(y\)-side. For \(D=0\) we know \(X\ge Z\). For \(D=1\) the induction hypothesis gives \(4X+2(j+b-b_y')\ge d\). A violation at \(y\) would give \(4Y+2(j+b_y')<d\). Thus define
+For \(d=19\) the relaxed bound allows two outside conflicts. In fact **all conflicts between distinct components form a matching**. Use any selected component in place of \(C_0\). Inequality (19) still holds, since its derivation allows \(i(M-i-j)\) to be negative. We no longer assume \(i+j\le d/2\).
+
+Count again, replacing the slot charge of the outside common vertices by zero. Each outside private vertex misses both endpoints in \(F\). Only one of those misses is forced by the host, giving \(j\) extra misses. Thus
 \[
- b_{\min}=\begin{cases}0&D=0,\\(\lceil(d-4X)/2\rceil-j)_+&D=1,\end{cases}
- \qquad
- b_{y,\max}=\min(t-Y+c,\lfloor(d-1-4Y)/2\rfloor-j).
+        2i+j+i(2t-j)+(d-t-i)j\le t(d-2t)-2.
 \]
-Require \(b_{\min}\le t-X+c\) and enumerate \(b_{\min}\le b\le t-X+c+b_{y,\max}\). A lower bound on \(b_y'\) is \(b_y^-=(b-(t-X+c))_+\).
+For a conflict we need \(i\ge1,\ i+j\ge2\). With \(1\le t\le9,\ i+t+2\le20,\ 0\le j\le2t\), the two inequalities leave just \((t,i,j)=(4,1,1),(5,1,1)\). In either case \(\binom i2+ij=1\). Both the integer script and Lean check this enumeration. Section 8 handles the resulting omissions even if their colors are chosen independently.
 
-Finally add to \(D_1\) the following amount.
+## 7. A matching and a dense set of universal edges
+
+Color \(F\setminus F_0\) with \(K\) colors by minimality, using the ambient conflict graph. At each \(e\in F_0\) let \(L_e\) be the list of colors left after deleting the colors of outside conflicts. Write \(A_e=K-|L_e|\). Section 6 gives \(A_e\le a_0\).
+
+Form the **compatibility graph** on \(F_0\) by joining two distinct edges exactly when they do not conflict. A maximum matching partitions \(F_0\) into \(k\) groups, each a matched pair or a singleton, with \(k\) as small as possible. Within a group one common color suffices. If \(k\le K-2a_0\), assign distinct permissible colors greedily, since each group excludes at most \(2a_0\) colors. We may therefore assume
 \[
-\begin{split}
- &\begin{cases}b_y^-&D=0,\\ b&D=1\end{cases}
- +h\min\{b,(Z-\mu)_+\}\\
- &\hspace{10mm}+\big[c(2t-p-b)-E\big]_+
-       +c\big[M-c-p-j-b-\max(\mu,2+o)\big]_+ .                     \tag{17}
-\end{split}
+                   k>K-2a_0,\qquad b=K-k<2a_0\le d^2/80.
 \]
-The first term counts missed eligible links from the relevant endpoints. Each of the \(h\) vertices either belongs to layer 3, costing at least \(Z\) by (12), or has no selected neighbor in \(A_2\), hence misses all \(b\) private links. Members of \(C\) can have selected links outside \(S\) only into layer 2. So their private misses outside \(S\) are at least \(c(2t-p-b)\), and their selected degrees inside \(U\) at most \(c+p-1+j+b\). The last two terms replace lower bounds already used, taking the larger in each instance. In particular \(E\) can include surplus cost at the \(j\) vertices, and the new private bound holds even without this surplus.
+At this point \(b\) could be negative.
 
-The loop `check_layer` takes all retained \(t\), \(0\le Y<d/4\), \(0\le X\le d\), \(c\le\min(X,Y,s-2)\), \(X,Y\le c+t\), \(c+p\le M-\mu\), and \(0\le j\le r\) with \(4Y+2j<d\), subject to the constraints just given. Neither value of \(D\) leaves a tuple within budget. This proves (15) by induction, without a diameter assumption.
+### A matching obstruction
 
-## 7. Removing one component with shorter lists
+There is a subset \(F'\subseteq F_0\) of size \(m=K+q\) on which the induced compatibility graph has at least \(2k-m\) odd components. This follows from the Tutte–Berge formula. Directly, by (13) we have \(|F_0|<2(k-1)\). Adjoin \(2(k-1)-|F_0|\) new vertices adjacent to all others and each other. A perfect matching on the resulting \(2(k-1)\) vertices would give at most \(k-1\) groups by retaining the old-old pairs. By Tutte's theorem some deletion set \(D\) leaves more than \(|D|\) odd components, hence at least \(|D|+2\) by parity. It must contain all the new vertices, since one remaining new vertex would make the graph connected. The remaining old vertices give \(F'\) as claimed.
 
-Let \(C_0\) be the \(F\)-component containing \(u\), and \(F_0\) its selected edges. No assertion that \(F\) itself is connected is needed.
-
-### External conflicts
-
-For an edge of \(F_0\), put \(i=|W\setminus C_0|,\ j=|P\setminus C_0|,\ k=i+j\), including vertices isolated in \(F\). Then
+Indeed, \(m=2(k-1)-|D|\), so \(|D|+2=2k-m\). Since \(|F_0|<2(k-1)\), at least one new vertex was added. Hence \(|D|\ge1\) and there are at least three components. Also \(m\ge 2k-m\), so \(m\ge k\) and \(q+b\ge0\). At an edge in a component of order \(z\) the closed conflict count inside \(F'\) is at least \(m-z+1\), since every edge in any other component conflicts with it. By (2) this gives \(m-z+1\le K+Q\). Taking a smallest component first gives \(m\le3(K+Q-1)/2\). Hence
 \[
- B(t)\ge 2i+j+i(M-k)_++(s-i-2)(k-t)_+
-                         +i(2t-j)+(s-i-2)j.                         \tag{18}
+ 2k-m\ge K/2-4a_0-3Q/2+7/2>4
 \]
-The first term counts endpoint deficits. Outside common vertices have at most \(k-1\) selected neighbors in \(U\). Each other inside common vertex has at most \(M+t-k-1\). The last two terms count private misses in both directions, omitting the endpoints. This time we apply the test even if there is no conflict across the cut.
+for \(d\ge4\). With at least five components we obtain \(m\le5(K+Q-1)/4\).
 
-For each retained \(t\), the loop `exterior` in `round2_verify.py` takes \(0\le i\le s-2,\ 0\le j\le2t\) satisfying (18). Every survivor has either \(k\le d/2\) or \(k-t>d/2\). In the second case **both** endpoint stars contain more than \(d/2\) outside vertices. In the first both contain at most \(d/2\). The star of \(u\) has at most \(\mu\le d/2\) outside vertices. Propagating along selected edges excludes the second case throughout \(F_0\).
-
-Let \(a\) be the largest \(\binom i2+ij\) in the first case, using zero if the range is empty. Each edge of \(F_0\) sees at most \(a\) selected edges outside \(F_0\), by (1). Set \(P_0=K-a\). The verifier computes \(a\) anew in each degree. Some values are \(a=1\) at 19, \(2\) at 24, \(3\) at 29, \(5\) at 34, \(7\) at 40, \(9\) at 45, \(12\) at 50, \(15\) at 55 and \(18\) at 65.
-
-### Why the shorter lists suffice
-
-The following statement works independently of the degree range of the computation.
-
-**Short-list lemma.** In a \(d\)-regular host with \(d\ge16\), consider selected edges of types \(1\le t\le\lfloor d/2\rfloor-1\). Let \(a\ge1\) be an integer satisfying
+Let \(\mathcal L\) consist of the singleton components, viewed as original edges. These are precisely the universal vertices of the conflict graph on \(F'\). Each nonsingleton odd component uses at least two vertices beyond its first. If there are \(o\) odd components and \(\ell=|\mathcal L|\), then
 \[
-                       5(a-1)<2(d-2).
+ \ell\ge o-(m-o)/2\ge3k-2m>0 .
 \]
-Any at most \(2(K-a)\) such edges are \((K-a)\)-choosable in the ambient conflict graph. In particular we may take \(a=\lceil 2(d-2)/5\rceil\). The restriction on types is inherited from the original critical set in this application.
-
-**Proof.** By the list consequence of Ohba's theorem it suffices to prove ordinary \((K-a)\)-colorability. Suppose a vertex-minimal obstruction \(H[F']\) inside this set has chromatic number \(k=K-b\), with \(b=a-1\). In this proof use degrees, support and counts for \(F'\). Its order \(m\le 2k-2\) forces a disconnected complement by Gallai. Put \(q=m-K\), so the excess is \(m-k=q+b\ge0\). The upper bound \(h_e\le K+Q\) from the identity of Section 1 holds for any selection of edges. Exactly as in Section 2, the excess outside each factor is at most \(Q+b\), hence \(m-k\le2(Q+b)\). The number \(\ell\) of universal edges satisfies
+For the strict inequality use \(k>K-2a_0,\ m\le5(K+Q-1)/4\), and \(K/2-6a_0-5Q/2>0\). At any universal edge the closed count is \(m\), so \(q\le Q\). Thus
 \[
- \ell\ge k-\lfloor 3(q+b)/2\rfloor\ge k-3(Q+b)>0.
+             2(K-\ell)\le4q+6b\le 13d^2/40.                     \tag{21}
 \]
-The last inequality follows from \(Q\le d^2/16,\ b<2(d-2)/5,\ d\ge16\). At a universal edge \(m\le K+Q\). Denote by \(L'\) the graph consisting of the universal edges and by \(T'\) its endpoints. In particular,
+Let \(T'\) be the set of endpoints of \(\mathcal L\). We show that the number of **host** edges leaving \(T'\) satisfies
 \[
-              K-\ell\le (3q+5b)/2,\qquad m-\ell\le 5(q+b)/2 .
+                         e_G(T',\overline{T'})\le 8b.             \tag{22}
+\]
+In particular this will show that \(b\ge0\).
+
+### Case 1. Positive excess \(q>0\)
+
+Write \(M+r\) for the number of vertices incident to \(F'\), its support. We have \(r>0\) since \(m>K\). At every universal edge, (1) applied to \(F'\) shows that the support lies in its \(U\), hence \(r\le t<d/2\) and \(|W|\le M-r\).
+
+Call a support vertex low if its deficit \(\delta'_x=d-d_{F'}(x)\) is less than \(r\). The total deficit on the support is \(rd-2q\), so there is a low vertex. Every low \(x\) has \(T'\subseteq S_x\). Indeed if \(a\in T'\setminus S_x\), choose a universal edge \(ab\). Every selected neighbor of \(x\) in \(F'\) lies in \(W\setminus\{a\}\), as \(x\notin W\). Hence \(d_{F'}(x)\le d-r\), a contradiction.
+
+Write \(|T'|=M-p\), \(p\ge0\), and let \(Y'\) consist of the other \(r+p\) support vertices. We claim \(q\le rp\). If \(T'\) has no low vertex, use \(rd-2q\ge r(M-p)\). Otherwise choose a low \(x\in T'\). At least \(r\) members of \(Y'\) lie outside \(S_x\). They are independent in \(F'\) by (1) at a universal edge at \(x\). Hence \(e_{F'}(Y')\le rp+\binom p2\). Each \(w\in T'\) has at most \(p+\delta'_w\) selected neighbors in \(Y'\), since low vertices have at most \(p\) slots there and for the others \(p+\delta'_w\ge|Y'|\). It follows that
+\[
+ \begin{aligned}
+ 2m&=\sum_{w\in T'}d_{F'}(w)+e_{F'}(T',Y')+2e_{F'}(Y')\\
+   &\le(M-p)(d+p)+2rp+p(p-1)=2K+2rp .
+ \end{aligned}
 \]
 
-**Case 1. \(q>0\).** The argument of (4) gives support size \(M+r\), \(1\le r\le d/2-1\), \(|T'|=M-p\), \(p\ge1\), and \(q\le rp\). Here the upper bound on \(r\) uses the type of a universal edge. From \(\ell\le\binom{M-p}{2}\),
+Thus \(p>0\). Since \(\ell\le\binom{M-p}2\), (21) gives
 \[
- p(2d+1-p)\le 3q+5b<3d^2/16+2d-4.
+              p(2d+1-p)\le4q+6b\le 13d^2/40 .
 \]
-The left side is increasing up to \(p=d\), and at \(d/4\) it already exceeds the right side. Thus \(p<d/4\). Moreover,
+The left side is increasing up to \(p=d\), and its value at \(d/5\) exceeds \(13d^2/40\). Thus \(p<d/5\).
+
+We claim \(r\le d/4\). Otherwise the number \(v\) of low vertices in \(T'\) satisfies
 \[
- p(d/2+4-p)\le p(2d+1-p-3r)\le5b<2d-4.
+ v\ge M-p-\frac{(M-p)d-2\ell}{r}
+   \ge M-5p+\frac{pd-6b}{r}
+   \ge M-5p+\frac{pd-3d^2/40}{r}.
 \]
-On \(4\le p\le d/4\) the first expression is at least \(2d\). Thus \(1\le p\le3\). If \(r\le p\), then \(5b\ge p(2d+1-4p)\ge2d-3\), which is impossible.
+If \(p<3d/40\), use \(r>d/4\) to get \(v>M-p-3d/10\). Otherwise \(r<d/2\) gives \(v\ge 1+17d/20-3p\). In particular \(v>1+d/4\), and \(v\ge1+7d/20\) for \(p\le d/6\).
 
-It remains that \(r>p\). At most \(((M-p)d-2\ell)/r\le 3p+((2-p)d-4)/r\) members of \(T'\) have deficit at least \(r\) in \(F'\). Let \(v\) count the others. We have \(v\ge d/2-1\) for \(p=1\), using \(r\ge2\), and \(v\ge d-11\) for \(p=2,3\). Either way \(v\ge d/2-3\). The star of each of these low vertices contains \(T'\), by Section 2. No two can support a universal edge, since the union of their stars has size at most \(M+p<M+r\). Therefore
+No two low vertices in \(T'\) can form a universal edge. Both stars contain \(T'\), so their union has size at most \(M+p<M+r\). Therefore
 \[
- \binom v2\le\binom{M-p}2-\ell
- <\tfrac12\big[2d-4-p(d/2+4-p)\big]\le 3d/4-7/2 .
+ v(v-1)\le 2\left(\binom{M-p}2-\ell\right)
+    \le \min(4rp+6b,13d^2/40)-p(2d+1-p).
 \]
-But \((d/2-3)(d/2-4)/2>3d/4-7/2\) for \(d\ge16\).
-
-**Case 2. \(q\le0,\ |T'|\le M\).** Since \(K-\ell\le 5b/2<d-2\), we have \(|T'|=M\). Choose a maximal matching of size \(s\) among the pairs missing from the **host** on \(T'\). Among its \(2s\) endpoints at least \(s^2\) pairs are missing from \(L'\). Indeed, each matching pair is missing and for each two matching pairs at least two of the four cross-pairs are missing. Otherwise two disjoint cross-pairs would be universal edges with at least two missing host links between them.
-
-The remaining \(c=M-2s\) vertices form a host clique. At least \(c-1\) further missing \(L'\)-pairs touch that clique. To see this, suppose \(h\) clique vertices are host-adjacent to the whole rest of \(T'\). Their closed stars are all \(T'\), so no edge between them belongs to \(F'\), by positive type. Each of the other \(c-h\) vertices misses a host link outside the clique. This gives at least \(\binom h2+c-h\ge c-1\) distinct missing pairs, none counted on the matching endpoints. Hence
+For \(p\le d/6\) this is at most \(3d^2/40+p^2<(7d/20)^2\). For \(p>d/6\) it is less than \((13/40-11/36)d^2<(d/4)^2\). Both are impossible. Thus \(r\le d/4\), and
 \[
-                 K-\ell\ge s^2+c-1=d-1+(s-1)^2,
+ e_G(T',\overline{T'})\le (M-p)d-2\ell
+                    \le4rp+6b-pd\le6b .
 \]
-a contradiction.
+This gives \(b\ge0\) and (22).
 
-**Case 3. \(q\le0,\ |T'|>M\).** Write the support size as \(M+r\), \(r\ge1\). Every support vertex \(v\) misses a vertex \(x\in T'\setminus S_v\). For every universal edge \(xy\) at this \(x\), the support is contained in \(S_x\cup S_y\), while \(N_{F'}(v)\cup\{x\}\subseteq S_x\cap S_y\). Thus \(f'(v)\le d-r\). The slack satisfies
+### Case 2. Nonpositive excess \(q\le0\)
+
+Here \(b\ge0\). If \(|T'|\le M\), (21) bounds the cut by \(Md-2\ell\le6b\). Suppose \(|T'|=M+r\) with \(r>0\), now measuring only the support of \(\mathcal L\).
+
+Every \(x\in T'\) misses some \(y\in T'\setminus S_x\). For any \(yz\in\mathcal L\), all edges in \(\mathcal L\) conflict pairwise, so
 \[
-       0\le S_*=(M+r)(d-r)-2m=-2q-r(r+1)\le2b-2<M+r.
+ T'\subseteq S_y\cup S_z,\qquad
+ N_{\mathcal L}(x)\cup\{y\}\subseteq S_y\cap S_z .
 \]
-Some \(v\) has degree \(d-r\). Choose \(x\) for this \(v\) as above. Equality forces \(S_x\cap S_y=N_{F'}(v)\cup\{x\}\) and \(S_x\cup S_y\) equal to the support for every \(y\in N_{L'}(x)\). Thus all these \(y\) have identical closed stars. They are independent in \(F'\). With \(z=|N_{L'}(x)|\ge1\), each of them has degree at most \(M+r-z\), and \(x\) has degree at most \(z+(m-\ell)\). Necessarily
+Indeed, since \(x\notin S_y\), every edge of \(\mathcal L\) at \(x\) must have its other end in the intersection. Thus \(d_{\mathcal L}(x)\le d-r\). Write \(s_x=d-r-d_{\mathcal L}(x)\ge0\). Their sum is
 \[
- -2q-r(r+1)=S_*\ge d-r-z-5(q+b)/2 + z(z-2r-1)_+ .
+              D_* = 2(K-\ell)-r(r+1)\le6b-r(r+1).
 \]
-Since \(z(z-2r-1)_+-z\ge -2r-1\) for integer \(z\), this gives \(5b/2\ge d+r^2-2r-1-q/2\ge d-2\), the final contradiction. This proves the lemma.
+In particular \(r<d/3\).
 
-For the application, when \(a=0\) use Section 2. Every computed \(a>0\) satisfies the lemma's hypotheses. Thus **any at most \(2P_0\) members of \(F\) are \(P_0\)-choosable**. The loop `critical` in `round2_verify.py` additionally checks these cases numerically. Its redundant check in Case 2 uses high \(L'\)-degrees. With \(A=\lfloor 5b/2\rfloor\), at least \(M-\lfloor 2A/(s+1)\rfloor\) members of \(T'\) have degree at least \(d-s\) in \(L'\). Either they form a host clique or two are host-nonadjacent. In the latter case their common \(L'\)-neighborhood has size at least \(M-2s\) and is a host clique, by universality applied to two distinct common neighbors. As above, a clique of size \(c\) forces at least \(c-1\) missing pairs. The code finds an \(s\) with \(A<d-\max(2s,\lfloor2A/(s+1)\rfloor)\) for each relevant degree through 65. The matching proof avoids this numerical restriction.
+Fix \(x\) minimizing \(s_x=s_*\), put \(X=N_{\mathcal L}(x)\), \(Y=T'\setminus S_x\), and note \(|Y|\ge r\). For every \(y\in Y\) and \(yz\in\mathcal L\), the union in the last display contains at most \(s_*\) vertices outside \(T'\), by the intersection bound. So \(y\) and \(z\) each have at most \(s_*\) host neighbors outside \(T'\). For \(w\in X\) having no \(\mathcal L\)-neighbor in \(Y\), all of \(Y\) still belongs to \(S_w\) by the same intersection bound, using an edge at each \(y\in Y\). Thus at least \(r\) host slots at \(w\) are occupied in \(T'\) in addition to its \(\mathcal L\)-neighbors.
 
-
-### Bounding the number of edges to recolor
-
-We now bound \(2|F_0|\), the sum of selected degrees on \(C_0\). Give \(S\) the cap \(D_0=d-\mu\) per vertex, and the other \(\mu\) members of \(S_u\) the cap \(d\). For each ordinary layer-two vertex use the cap \(d\). A layer-three vertex outside \(S_u\) contributes at most \(d-b_y\le3b_y\) by (12). For each vertex \(y\) of layer at least four outside \(S_u\), all \(b_y+b_2(y)\) links into \(S\cup A_2\) are unselected. In addition, the \(b_2(y)\) links each consume a distinct unit of unused degree at a layer-two vertex, including layer-two vertices in \(S_u\setminus S\). Their cap was \(d\), so we can subtract these units. This leaves at most \(d-b_y-2b_2(y)\le3b_y\) by (15). The bound is valid even for \(b_y=0\).
-
-Distribute the outside contributions among the appearances of (11). An ordinary layer-two vertex with \(b=b_z\) has cost \(d/b\) per appearance. For the rest use cost at most 3 and gain at most \(\mu\). For a multiplier \(\theta\ge0\) and a root-edge type \(t\) let
+We have proved that every \(w\in X\cup Y\) sends at most \(s_w\) links outside \(T'\). The at most \(1+r+s_*\) remaining vertices each send at most \(r+s_w\). Hence
 \[
- C_t=\max\left\{3+\theta\mu,\ \theta(d-t),\
- \max_{L_0\le b\le D_0}\big[d/b+\theta\min(b+\mu,d-t)\big]\right\},
+ e_G(T',\overline{T'})\le D_*+r(1+r+s_*)\le6b+rs_*\le8b ,
 \]
-with \(b\) integral and an empty inner range omitted. Then
+using \(s_*\le 6b/(M+r)\) and \(r<d/3\). This finishes (22).
+
+### Bounding all omissions together
+
+In both cases \(|T'|\le M+d/3\). By (21) the average \(\mathcal L\)-degree on \(T'\) exceeds \(M/2-1\), since
+\(dM-13d^2/40>(M+d/3)(M/2-1)\). Thus some vertex in \(C_0\) has more than half of its closed star in \(T'\). Apply the propagation rule of Section 6 to \(T'\), using (22) and \(b\le d^2/80\). Every member of \(C_0\) has more than half its star in \(T'\). Each vertex of \(C_0\setminus T'\) therefore sends at most as many host links outside \(C_0\) as into \(T'\). Since \(T'\subseteq C_0\), it follows that
 \[
- 2|F_0|\le dM-\mu(D_0+1)
-       +D_0\max_t\{t(C_t-\theta D_0/2)-\theta(1+\mu(\mu+1)/2)\}.                     \tag{19}
+                    B_G:=e_G(C_0,\overline{C_0})\le8b .
 \]
-Indeed \(C_t\) bounds cost plus \(\theta\) times gain. Here we strengthen (11) slightly. In \(2(K-e(S_u))\) each \(v\in N_F(u)\) contributes at least \(a_v\) unused internal slots. The other \(\mu+1\) vertices of \(S_u\), including \(u\), each contribute at least \(\mu\). Thus the total gain is at least \(D_0((B_0+\mu(\mu+1))/2+1)\), and \(B_0=\sum_v a_v\). The function `volume` tests \(\theta=z/(10d)\), \(0\le z\le140\), rounding \(d/b\) **up** to the next multiple of \(1/(10d)\), then rounding the final upper bound down since the degree sum is integral. For every row at least one multiplier gives \(2|F_0|\le4P_0\).
 
-By minimality of \(F\), the rest of \(F\) can be colored with \(K\) colors. At most \(a\) colors are excluded at each member of \(F_0\). These edges have lists of size at least \(P_0\) and there are at most \(2P_0\) of them. The claim extends the coloring, a contradiction. This completes the finite-degree argument.
-
-## 8. An upper bound of \(K+\lfloor d^2/50\rfloor\) in all degrees
-
-The finite argument covers \(d\le55\). To check the general estimate with some overlap, for \(d\ge56\) put
+Every conflict between \(F_0\) and \(F\setminus F_0\) uses at least three host links across this cut and hence contains a pair of disjoint cut edges. Such a pair identifies the two conflicting edges uniquely by grouping endpoints on the same side. Choosing one pair for each conflict is therefore injective. Each forbidden color needs at least one conflict, so
 \[
- g=1/50,\qquad \varepsilon=1/d,\qquad \eta=\lfloor gd^2\rfloor+1 .
+               \sum_{e\in F_0} A_e\le\binom{B_G}{2}
+                       \le32b^2\le(4/5)bK.                      \tag{23}
 \]
-Start again with a vertex-minimal obstruction to **\(K+\eta-1\)** colors. Use the same regularization and notation. Now \(h_e\ge K+\eta>K+gd^2\). Normalize vertex counts by \(d\) and losses by \(d^2\) in this section. Put
+
+## 8. Finishing the extension
+
+Give each of the \(k\) groups cost \(\sum_{e\text{ in group}} A_e\). This bounds the number of colors forbidden at one or both of its edges. Order the groups by decreasing cost. At index \(i\), starting at 1, if \(i\le K-2a_0\), at least \(i\) colors are permissible since every group costs at most \(2a_0\). Otherwise \(i>K-2a_0\ge39K/40\). By (23) its cost is at most
 \[
- \lambda=\mu/d,\quad f=1-\lambda,\quad
- \tau=0.468,\quad \rho=0.445,\quad R=3/8,\quad
- \beta(x)=x-2x^2-2g .
+                             \frac{4bK}{5i}\le b .
 \]
-All terminating decimals are exact rationals. For \(x=t/d\), (2) gives
+So there are at least \(K-b=k\ge i\) permissible colors in this case as well. Assign a color unused by the earlier groups. This extends the coloring without changing any outside color, contradicting \(\chi(H[F])>K\) and proving the theorem.
+
+### Arbitrary omissions of one color
+
+The argument gives an additional list statement. Let \(F\) be **any** nonempty selection with all \(h_e\ge K+1\) in a regular host, and take \(F_0\) as in Section 4. For \(d\ge13\), \(H[F_0]\) is \((K-1)\)-choosable.
+
+Indeed, (13) holds and \(a_0\ge1\). If the minimum number of groups satisfies \(k\ge K\), Section 7 through (22) gives \(b=0\), since no outside coloring was used there. In Case 1 we would have \(p>0\) and \(p(2d+1-p)\le4rp\le dp\), impossible. In Case 2 we must have \(q=0,\ \ell=K,\ |T'|=M\) by \(q+b\ge0\), (21), the bound on \(D_*\) and the number of possible edges. Then \(T'\) induces a complete graph saturating all its host degrees. Its edges have \(t=0\), contrary to (2) for the original selection. Thus \(k\le K-1\).
+
+With a palette of \(K\) and at most one color omitted per edge, color the pairs first, then the singletons. There are fewer than \(K-2\) pairs by (13), each with at least \(K-2\) common colors. Each singleton has at least \(K-1\ge k\) choices. This proves the assertion for lists from this palette and covers the degree-19 matching of outside conflicts left by the Round 1 analysis.
+
+For arbitrary lists of size \(K-1\), use the following elementary argument. A partition into \(k\) independent groups of size at most two guarantees \(k\)-choosability. If two members of a pair have a common color, assign it to both and delete it from all remaining lists, then apply induction on \(k\). Otherwise the lists in every pair are disjoint. A nonempty subfamily meeting each group in at most one member has union size at least \(k\), and a subfamily containing a pair has union size at least \(2k\). Hall's theorem gives distinct colors. This corollary is independent of the proof of the conjecture.
+
+## 9. Allowing different lists at every edge
+
+**List theorem.** Give each edge \(e\) any finite list \(L_e\) of at least \(K=\binom{d+1}{2}\) colors. There is a D-coloring with the color of \(e\) in \(L_e\) for every edge. The palette may have any size. Since the graph and lists are finite, we can label the union of all lists by \(\mathrm{Fin}\,p\) for some natural number \(p\).
+
+The [formal proof](list_coloring.lean) uses the same component estimates and matching obstruction. A paired group may now have disjoint lists. The next lemma resolves this by allowing the two members to use different colors.
+
+### A list criterion for pairs and singletons
+
+Let a graph on \(n\) vertices be partitioned into \(k\) independent groups of size one or two. Write \(L_x\) for the list at \(x\), and call \(x\) short if \(|L_x|<k\). Let \(r\) be the number of short vertices. Sufficient conditions for a list coloring are
+
+1. every vertex has at least \(r\) colors, and
+2. in every pair \(x,y\) containing a short vertex, \(|L_x|+|L_y|\ge n\).
+
+**Proof.** Restricting to a subset of the vertices preserves both conditions, since the number of nonempty groups cannot increase and any remaining short vertex was short before. Suppose a counterexample has the fewest vertices.
+
+We first show that the union of all lists has size less than \(n\). Let \(P(X)=\bigcup_{x\in X}L_x\). If Hall's inequalities hold, distinct representatives give the required coloring. Otherwise take \(X\) maximizing the positive deficiency \(|X|-|P(X)|\). For any \(U\) disjoint from \(X\), maximality applied to \(X\cup U\) gives
 \[
- \lambda(1-x)\le D_e/d^2<\beta(x).
+                         |P(U)\setminus P(X)|\ge |U|.
 \]
-The following inequalities are checked by `localConstants` in Lean.
+By Hall's theorem the vertices outside \(X\) have distinct representatives avoiding \(P(X)\). If \(X\) were proper, minimality would give a coloring of \(X\) and hence of the entire graph. Thus \(X\) is the whole vertex set, proving the claim.
+
+Every pair now has a common color. The sum of its list sizes is at least \(n\) by condition 2, or at least \(2k\ge n\) if neither vertex is short. Also each singleton has a nonempty list, by condition 1 if it is short.
+
+Choose a pair meeting a short vertex if possible. Failing that, choose a short singleton, and if there are no short vertices choose any group. Assign one common color to the chosen group and remove it from all other lists. This removes one group, so no new short vertex can arise. If \(r>0\), at least one short vertex disappears. Consequently every remaining list still satisfies condition 1. If any remaining pair contains a short vertex, we removed a pair. The order dropped by two and the sum of the two list sizes fell by at most two, preserving condition 2. Minimality now gives the desired coloring, a contradiction. \(\square\)
+
+### Applying the criterion
+
+Take a minimal counterexample for the assigned lists, selecting edges \(F\) as in Section 1 and keeping their assigned lists. An edge with closed count at most \(K\) can be colored last. Thus the same hypotheses \(h_e\ge K+1\) hold. Color the complement of \(F_0\) in \(F\) by minimality, then remove all outside conflict colors from each list on \(F_0\). Denote the resulting lists by \(L'_e\) and the number of outside conflicts of \(e\) by \(c_e\). Use the \(k\) groups of Section 7. We have
 \[
- x<0.457,\qquad x+\lambda<\tau,\qquad
- \lambda<0.16,\qquad \beta(x)<R(1-\tau-x).                         \tag{20}
+   |L'_e|\ge K-c_e\ge K-a_0,\qquad
+   n=|F_0|<2(K-2a_0).
 \]
-For instance \((\tau-x)(1-x)-\beta(x)=3x^2-2.468x+0.508>0\). The last inequality is another positive quadratic after subtraction. The bound on \(\lambda\) follows from \(\beta\le0.085\).
+This gives condition 2 for every pair.
 
-### The ball of radius two
-
-Choose \(u,S\) as in Section 4. Let \(A\) be the vertices at \(F\)-distance at most two from \(u\), and let \(\mathcal B\) be the selected edges with at least one endpoint in \(A\). We need two facts about \(A\).
-
-**Overlap.** Every \(z\in A\) satisfies \(|S_z\cap S|/d\ge\rho\). For \(z\in S\) the bound is at least \(1+\varepsilon-\tau\) by (20). For \(z\) in layer two put \(q_0=q/d,\ j_0=j/d,\ c=q_0+j_0\) for a shortest path as in Section 3. Then
+If any vertex is short, then \(k>K-a_0\), so the matching argument of Section 7 gives \(b=K-k\ge0\). The proof of (23) counted the conflicts themselves, giving
 \[
-    q_0 j_0>2g+\lambda,\qquad |S_z\cap S|/d\ge c-\lambda.           \tag{21}
+       r(b+1)\le \sum_{e\in F_0}c_e\le(4/5)bK,
 \]
-Suppose \(c-\lambda<\rho\), and put \(H=1-\tau-\rho=0.087\). Use \(T=(\tau-\lambda)d\) in the real version of Section 3. If the chord is present in \(G\), then \(H_*/d\ge H\) and \(m/d\ge H+j_0+\varepsilon\). Equations (7)–(9) give
+since a short vertex has \(c_e\ge K-k+1\). Therefore \(r\le4K/5\le K-a_0\). This is condition 1, and it also holds when \(r=0\). The criterion now extends any given outside coloring without changing it. This contradicts minimality and proves the list theorem.
+
+### Sharpness for every degree
+
+In \(K_n\), two incident edges have different colors by properness. For disjoint edges \(ab,xy\), take \(a,x\) as the joined pair of a diamond with other vertices \(b,y\). The two edges must again have different colors. Thus every coloring is injective on the edges. Assigning distinct colors shows
 \[
-                2q_0j_0-4g\ge 7H^2/8+j_0 H.                       \tag{22}
+                      \chi'_D(K_n)=\binom n2 .
 \]
-If it is absent, \(H_*/d\ge H-\varepsilon>0\) and \(m/d\ge H+j_0\). Apply (9) with normalized threshold \(H-\varepsilon\). The additional term \(2(m+n)/d^2\ge4\varepsilon(H+j_0)\) on the lower-bound side from (8) more than covers the decrease in \(7H^2/8+j_0 H\). Thus (22) holds in either case. This argument is unchanged if the real upper bound \(T\) is not integral.
+This includes the empty graph and the single vertex. Taking \(n=d+1\) shows sharpness in each degree. For \(d\ge1\), identical lists of size \(K-1\) on the clique also show that the list theorem is sharp. The formal proof of equality is `d_chromatic_index_complete` in [list_coloring.lean](list_coloring.lean).
 
-By (21), \(4(2g+\lambda)<(\rho+\lambda)^2\), so \(\lambda\le0.013\) using \(\lambda<0.16\). But then \(c\le0.458\) and
-\[
-   2q_0 j_0-j_0 H\le (2\cdot0.458-H)^2/8 < 4g+7H^2/8 .
-\]
-This contradicts (22). Lean checks the last implication as `overlap445`.
+## 10. Reproduction and scope of verification
 
-**Neighbors outside the ball.** Each member of \(A\) has at most \(Rd\) host neighbors outside \(A\). For a member of \(S\) we have the stronger bound \(0.16d\). The root has only \(\mu\) slots. At another member \(v\in S\), each outside neighbor costs at least \(M-a_v-\mu\) at \(uv\), as in Section 6. Use \(\beta\le0.085\) and \(0.085/(1-\tau)<0.16\).
+From this directory run
 
-For \(z\) in layer two choose a selected edge \(vz\), \(v\in S\), of normalized type \(x\). We have \(|S_v\cap S|\ge1+(1-\tau)d\). Each \(w\in S_z\setminus A\) has no selected neighbor in \(S\). If common at \(vz\), \(w\) has selected degree inside \(U\) at most \(|U\setminus S|-1\), costing at least \(|U\cap S|-xd\). If private, it misses at least \(|W\cap S|-1\) eligible links. Each case costs at least \((1-\tau-x)d\) in disjoint terms of (2). Now use (20).
+```sh
+python3 -B verify_uniform.py
+```
 
-### A cut inside the root star
+This command requires Python 3.10 or newer with the standard library. It checks both quadratic certificates, the covering for (16), the stated degree-19 enumeration and auxiliary numerical inequalities. For a homogeneous quadratic \(P\), the coefficient of \(x_i^2\) is \(P(e_i)\) and that of \(x_i x_j\) for \(i<j\) is \(P(e_i+e_j)-P(e_i)-P(e_j)\). This is coefficient extraction on all monomials. The masks, prices and all positive-part operations in the quadratic checker are independent of the input vector. Numerical optimization helped find the tables. Only integer and rational operations on the supplied witnesses enter their verification.
 
-This is the new ingredient in both estimates below. Take \(C\subseteq S\) of size \(bd\), and \(D\subseteq S_u\setminus C\). For \(v\in C\) put \(m_v=|D\setminus S_v|/d\) and \(a=|S_u\setminus S_v|/d\). For \(v\ne u\), the number of host edges from \(C\) to \(D\), divided by \(d^2\), is at least
-\[
- \begin{split}
-  (b-a+m_v-\varepsilon)m_v-\beta(a)
-       &\ge \Phi(b,m_v),\\
- \Phi(b,m)&=(b-\varepsilon)m+7m^2/8-m/4-1/8+2g .                  \tag{23}
- \end{split}
-\]
-For \(v\ne u\), the common part \(S_v\cap C\) has at least \((b-a+m_v)d\) vertices. Every pair from it to \(D\setminus S_v\) is an eligible pair at \(uv\) except the pairs from \(v\) itself. At most \(\beta(a)d^2\) eligible pairs in total are missing from \(F\). Completing the square in \(a\) gives the second inequality. If \(v=u\), then \(m_v=0\) and the lower bound \(\Phi(b,0)<0\) is automatic. Only this last bound will be used for the root. Since \(\Phi\) is convex in \(m\), the same lower bound holds with \(m_v\) replaced by its average over a nonempty \(C\).
+The theorem concerns the original finite simple graph statement. All estimates also handle extra edges on the four vertices of a diamond. No coloring search, restriction on graph order, or bounded-degree table from an earlier round is needed in this proof.
 
-### Size of the set to recolor
+### Lean verification
 
-For \(z\notin S_u\) in layer two take \(C=S_z\cap S\), \(D=S_u\setminus C\), \(b=|C|/d\), and \(m\) the average from (23). The actual normalized host cut size is \(b(1+\varepsilon-b-m)\). Thus
-\[
- (2b-\varepsilon-1/4)m+7m^2/8
-              \le 1/8-2g+b(1+\varepsilon-b).                      \tag{24}
-\]
-For each of the \(bd\) appearances of \(z\) the gain in (11), divided by \(d\), plus the normalized type \(a_v/d\) is at most 1. It is also at most \(b+\lambda+m_v\). Indeed the \(a_v\) positions of \(S_u\) missed by \(S_v\) include exactly \(dm_v\) positions in \(D\), and all the rest are in \(C\). So the average of gain divided by \(d\) plus normalized type is at most \(\min(1,b+\lambda+m)\).
+With a built [formal-conjectures checkout](https://github.com/google-deepmind/formal-conjectures/tree/81b9ece3370fcb843744d41c74fa69ae8a125ac4) using Lean 4.36.0, set `attempt` to the absolute path of this directory, then run the following from that checkout.
 
-An upper bound on \(2|\mathcal B|\) is the selected degree sum on \(A\) plus the number of selected links leaving \(A\). Each layer-two vertex costs at most \((f+R)d\) including those links. Members of \(S\) send no selected links out. Use the cap \(fd\) for the \(M\) vertices of \(S_u\) and an extra \(Rd\) for at most \(\mu\) exceptional layer-two vertices there. Distribute the cost of the ordinary layer-two vertices among their appearances at \((f+R)/b\) each. Use zero cost on all other appearances.
+```sh
+lake env bash "$attempt/check_lean.sh"
+```
 
-Write \(B=B_0/d^2\), with \(B_0\) as in (11). Let
-\[
- P=\max\left\{8,\ \sup_{b,m}
-       \big[(f+R)/b+8\min(1,b+\lambda+m)\big]\right\}-4f ,
-\]
-where \(\rho\le b\le f,\ m\ge0\), (24) holds, and \((b+\lambda)^2\ge8g+4\lambda\) by (21). The number 8 alone handles vertices of zero cost. Summing the appearance bounds and subtracting the gain and normalized-type terms yields
-\[
- \begin{split}
- \frac{2|\mathcal B|}{d^2}
- &\le f(1+\varepsilon)+\lambda R
-          +BP-8B^2/f-8fg\\
- &\le f(1+\varepsilon)+\lambda R+ f(P^2/32-8g).                  \tag{25}
- \end{split}
-\]
-In detail, the gains divided by \(d\) sum to at least \(fd^2(B/2+g)\). The normalized types sum with multiplicity to \(\sum_v a_v^2/d\ge B^2d^2/f\) by Cauchy–Schwarz. The last line maximizes the quadratic in \(B\).
+[solution.lean](solution.lean) is a single file with the original `public import FormalConjecturesUtil`. It proves `Arxiv.«2606.06831».d_chromatic_index_le`. The only change to the problem metadata in that file is the category from `research open` to `research solved`. The original file is untouched. For a direct check, `lake env lean -j2 -DwarningAsError=true "$attempt/solution.lean"` suffices.
 
-The calculation `vol` in `round2_global.py` proves
-\[
-                  f(P^2-256g)+32(\lambda R-1-\lambda)<0 .          \tag{26}
-\]
-This suffices for \(2|\mathcal B|\le 2dM\), so \(|\mathcal B|\le2K\). To verify (26), partition \(\lambda\in[0,0.16]\) and \(b\in[\rho,1-\lambda]\) into closed rectangles of side \(0.001\) allowing the final rectangle to extend past the bound on \(b\). Use \(\varepsilon\le1/56\). The quadratic in (24) is increasing for \(m\ge0\). With a lower bound \(A\) on its linear coefficient and an upper bound \(B'\) on the right side, use the upper root
-\[
-       m\le 2\big(\sqrt{4A^2+14B'}-2A\big)/7.
-\]
-The code rounds this root upwards using integer square root. It uses upper bounds for both positive factors in \(f(P^2-256g)\), and the lower endpoint of \(\lambda\) in \(\lambda(R-1)\). The checks cover the maximum over \(b,m\) because \(P>0\) and the right-hand side of the tested expression increases with \(P\).
+The script builds both proof files in a new temporary directory, checks the original SHA-256 and declaration text, and extracts the original definitions and theorem type into a fresh namespace. Lean checks definitional equality of both definitions by `rfl`, then proves the extracted statement by applying the result. The main theorem, this application, the list theorem and the complete graph equality depend only on `propext`, `Classical.choice` and `Quot.sound`. There are no unfinished proofs, custom axioms or calls to native decision procedures. The two coefficient tables use integer scale \(10^{10}\). The rectangles use rational arithmetic. All finite decisions are checked by kernel reduction. The script also generates Lean tests from the Python computation. They check every entry of both symmetrized matrices, including twice each diagonal coefficient, and compare both subdivision trees and all 120 pairs of leaf values by definitional equality.
 
-### External conflicts
+For a replay including the transitive dependencies of all results, run
 
-For \(e\in\mathcal B\) fix its endpoint in \(A\). Let \(x=t/d\) and define
-\[
- i=|W\setminus A|/d,\quad j=|P\setminus A|/d,\quad
- r=|W\cap S|/d,\quad p=|P\cap S|/d,\quad w=r+p .
-\]
-Here \(P\) again denotes the private set of (1). Every selected conflict outside \(\mathcal B\) has both endpoints outside \(A\), one common and the other in the union. Their number divided by \(d^2\) is bounded by
-\[
-                         i((i-\varepsilon)/2+j).                  \tag{27}
-\]
-If both endpoints of \(e\) are in \(S\), their outside-neighbor bounds give \(2i+j\le0.32\). Then (27) is at most \(0.32^2/6<g\). Otherwise \(e\) has a layer-two endpoint. Indeed any selected neighbor of \(S\) lies in \(A\). Use this layer-two endpoint in (21). We may assume \(i\ge\varepsilon\). We have
-\[
- \begin{gathered}
- i\le R,\quad r+i\le1+\varepsilon-x,\quad p+j\le2x,\quad
- r\ge \rho-x,\quad w\ge\rho,\quad w\le1+\varepsilon-\lambda,\\
-              (w+\lambda)^2\ge8g+4\lambda .                        \tag{28}
- \end{gathered}
-\]
-The bound on \(r\) holds because at most \(xd\) members of the layer-two endpoint's star are private.
+```sh
+lake env bash "$attempt/check_lean.sh" --replay
+```
 
-Let \(E=0\) when \(w<1+\varepsilon-\tau\), and \(E=\varepsilon\) otherwise. In the former case neither endpoint lies in \(S\). Define the normalized loss on common vertices of \(S\) alone by
-\[
-        O=\frac1{d^2}\sum_{v\in W\cap S}\big(d-|N_F(v)\cap U|\big).
-\]
-The following inequalities apply.
-\[
-\begin{split}
- O&\ge r\max(0,1+\varepsilon-\tau-w,i+j-x),\\
- O&\le \beta(x)-i(w-x)_+
-       -p\max(0,i-\varepsilon,1-x-r-\tau)\\
-   &\hspace{14mm}-\max\big\{j(r-E)_+,\ (r-2E)_+(2x-p-\tau)_+\big\}. \tag{29}
-\end{split}
-\]
-For the first line each common vertex in \(S\) has at least \((1+\varepsilon-\tau)d\) positions of its star in \(S\). Also it has no selected link to a vertex outside \(A\). For the remaining lines use three disjoint costs in addition to \(O\).
+This exports the original theorem, `Arxiv.«2606.06831».d_list_coloring`, the complete graph equality, the two one-omission results, both extension theorems, and the degree-19 enumeration and matching theorem with `leanexport`. The script verifies that all nine proofs are present and replays the export from an empty environment with `leanchecker` and `leanchecker-paranoid`. It also runs the independent Rust type checker `nanoda_bin` with a strict allowlist of the three axioms above. All three programs are in the tested Linux Lean 4.36.0 distribution. The script removes the temporary build and export on exit.
 
-* Each common vertex outside \(A\) has no selected neighbor in \(S\), so it costs at least \((w-x)d\) in deficit and outgoing links.
-* Each private vertex in \(S\) misses links to the \(id\) outside common vertices, with at most one ineligible pair. It also has at least \((1-x-r)d\) eligible candidates among common vertices outside \(S\), and at most \(\tau d\) host neighbors outside \(S\).
-* Each private vertex outside \(A\) misses all links to common vertices in \(S\), with at most one ineligible pair when there is an endpoint in \(S\). Alternatively, every common vertex in \(S\) other than the endpoints misses at least \((2x-p-\tau)d\) private links outside \(S\). Use the larger count.
+### Guide to the formal proof
 
-For \(r>0\) apply (23) with \(C=W\cap S,\ D=S\setminus U\). The host cut from \(C\) to \(D\) costs at most \(O\), since **every** host link leaving \(U\) at a common vertex is counted. Thus some \(v\in C\) satisfies
-\[
-  0\le m_v\le0.457,\qquad
-  m_v\ge1+\varepsilon-\lambda-w-O/r,\qquad O\ge\Phi(r,m_v).         \tag{30}
-\]
-This uses a vertex with at most the average number of host links into \(D\). The cap \(0.457\) comes from its own root edge, or \(m_v=0\) at the root. The inequality uses \(|S\setminus U|/d=1+\varepsilon-\lambda-w\).
+Names in the table are relative to `Diamond`. Finite cardinalities used in inequalities are cast to real numbers by `sz`. The formal proof implements minimality by strong induction on the selected set. In Section 8 it uses the equivalent greedy test that every nonempty subfamily of groups contains a group with at least as many permissible colors as there are groups in that subfamily.
 
-### Exact arithmetic for (27)
+| Argument | Main declarations |
+| --- | --- |
+| Conflict count and budget (1)–(3) | `Host.Core`, `Host.Valid.global_bound`, `Host.Root.mu` |
+| Shared neighbors and path (4)–(8) | `Host.Core.two`, `Path.three_steps`, `Host.Core.three` |
+| All distance layers (9)–(12) | `Cut.no_cross`, `Host.Root.weight`, `Host.Root.volume_start` |
+| Component size (13)–(17) | `Vol.certificate`, `Host.Root.cut_avg`, `Host.Root.matching_room` |
+| Exterior count (18)–(20) | `Host.Root.exterior`, `degree19`, `Host.Core.matching19` |
+| Matching, dense set and cut (21)–(23) | `Pairing.tutte_barrier`, `Host.Root.barrier`, `Host.Dense.cut`, `Host.Dense.total` |
+| Lists from a fixed palette and extension | `Host.Root.one_omission`, `Host.Root.lists`, `Host.Root.extend` |
+| All finite simple graphs | `Host.color`, `Host.regular`, `complete`, then the original theorem |
+| Arbitrary lists (§9) | `small_union`, `Groups.choose_lists`, `Host.Root.choose_lists`, `Host.Root.choose_one_less`, `Host.Root.extend_lists`, `Host.choose_all` |
 
-The script `round2_global.py` excludes \(i((i-\varepsilon)/2+j)>g\) under (28)–(30).
+### Earlier computations
 
-* For \(56\le d\le74\), `integer` uses unnormalized integer sizes. Replace the excess \(gd^2\) by \(\eta\) in the loss budget, in (23) and in the two-step inequality \((wd+\mu)^2\ge8\eta+4M\mu\). For fixed \(di\), it suffices to take the **least** nonnegative integer \(dj\) making (27) too large. Increasing \(j\) can only tighten the conditions. The code uses the largest possible \(\mu\) allowed by the two-step inequality at the chosen \(wd\) to give a lower bound on \(dm_v\). The row in (30) has integer \(dm_v\), so rounding its lower bound upwards is valid.
-* For \(d\ge75\), `verify` covers the closed box in \((x,i,r,w,\varepsilon)\) with lower endpoints \(0,0,0,\rho,0\) and upper endpoints \(0.457,R,1+1/75,1+1/75,1/75\), rounded outwards. It recursively bisects the longest side using a grid of \(N=10^6\) units, retaining both halves including the splitting point. The intervals stand for **all real numbers** between the endpoints. They are discarded only by a necessary inequality. The grid gives a unit for outward rounding and an unresolved box of width at most one unit would cause failure.
-* More explicitly, on a box the script tightens \(r\) using (28), then bounds \(p=w-r\) and \(j\ge\max(0,g/i-(i-\varepsilon)/2)\), using the upper endpoint of \(i\) for the latter. The maximum of the budget on the interval for \(x\) is attained at \(1/4\) clamped to that interval. Subtract lower bounds on the three costs in (29) to obtain an upper bound for \(O\), and compare to its lower bound. An upper bound on \(\lambda\) is
-  \[
-       \min\{0.16,\ 2-w-\sqrt{4-4w+8g}\},
-  \]
-  evaluated at the upper endpoint of \(w\), by (28). This function is increasing over the range used. For a positive lower endpoint of \(r\), (30) now gives a lower bound on \(m_v\). To test the last inequality use that lower bound, the lower endpoint of \(r\) and upper endpoint of \(\varepsilon\). This is valid even if the quadratic is not everywhere increasing. Its value at zero is negative, so if it already exceeds the nonnegative upper allowance for \(O\) at the lower bound on \(m_v\), it exceeds the allowance for every larger argument. The same reasoning applies to the integer calculation. No decimal floating-point comparisons are involved.
+The earlier [Round 1 report](solution_round1.md) and [draft from the handoff branch](solution_round2.md) document the bounds and computations before the uniform proof. Round 1 used its shared-neighbor test (10) to bound overlap in layer 3 and then excluded layer 4. Here (7) gives the overlap directly. The weights in (10)–(12) charge every later layer to the same boundary counts used in (14)–(16). This allows the component to have arbitrary depth.
 
-Now color \(F\setminus\mathcal B\) by minimality. At each edge of \(\mathcal B\) at most \(\lfloor gd^2\rfloor\) colors are forbidden, leaving lists of size at least \(K\). Equation (25) and the list consequence of Section 2 extend the coloring. This contradiction proves the claimed all-degree upper bound.
-
+I reproduced the 8,780 instances of [explore.py](explore.py) and 60 instances of [switched.py](switched.py). Every instance had a verified coloring. The [earlier finite check](round2_finite.cpp) through degree 65 reproduced the recorded 378 rows, including 4,987,015 triples, 38,733,792 four-root cases and 109,474,061 layer cases. These runs helped identify which constraints to combine. The uniform proof has no dependency on those searches or bounded-degree enumerations.
