@@ -1,0 +1,16 @@
+{
+  "problem_id": "Paper_NavarroTiepCharacterFieldsConjecture",
+  "verdict": "VERIFIED_AFTER_FIXES",
+  "fatal_flaws": [],
+  "fixed_gaps": [
+    "Replaced the overstrong claim about the dual derived group in §4 with the geometric-point covering and connected-centralizer argument, including inseparable isogenies.",
+    "Clarified finite Galois orders, the Suzuki and Ree degree and permutation checks, and the degree-14 Sz(8) distinction between the character field and a normalized eigenvalue.",
+    "Specified the relative F-rank sign and supplied Geck–Malle Corollary 3.4.11 as the direct Steinberg tensor reference for nonsplit Levis.",
+    "Made the package self-contained by replacing external audit links with the independent power-map check, cover inventory, comparison scripts and all-theorem axiom summary."
+  ],
+  "remaining_gaps": [],
+  "citation_audit_passed": true,
+  "code_audit_passed": true,
+  "lean_audit_passed": true,
+  "summary": "I found no remaining mathematical gap in the corrected paper proof of Navarro–Tiep B3. The independent calculation covered 46 universal tables and 156 central kernels, and all 592 eligible high-conductor cases in the broader search had witnesses. All 34 auxiliary Lean theorems passed on Lean 4.36.0 with only standard axioms. The high-conductor existence argument remains a paper proof."
+}

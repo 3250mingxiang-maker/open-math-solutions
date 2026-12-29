@@ -1,0 +1,101 @@
+[
+  {
+    "p": 3,
+    "q": 19,
+    "K": 9,
+    "z": 4,
+    "sylow_order": 2187,
+    "patterns": 183,
+    "degree": 7240,
+    "Levi_index": 49659160,
+    "witness_index": 2,
+    "linear_counts": {
+      "chi": {
+        "total": 91,
+        "high": 67,
+        "distinct_high": 18
+      },
+      "StH_chi": {
+        "total": 4205056645,
+        "high": 2803403473,
+        "distinct_high": 18
+      },
+      "lambda_StL": {
+        "total": 259,
+        "high": 259,
+        "distinct_high": 9
+      },
+      "StL": {
+        "total": 259,
+        "high": 0,
+        "distinct_high": 0
+      }
+    }
+  },
+  {
+    "p": 3,
+    "q": 109,
+    "K": 27,
+    "z": 3,
+    "sylow_order": 59049,
+    "patterns": 3708,
+    "degree": 1307020,
+    "Levi_index": 1692628803580,
+    "witness_index": 2,
+    "linear_counts": {
+      "chi": {
+        "total": 1789,
+        "high": 1213,
+        "distinct_high": 54
+      },
+      "StH_chi": {
+        "total": 3006863335180033,
+        "high": 2004575578090225,
+        "distinct_high": 54
+      },
+      "lambda_StL": {
+        "total": 5341,
+        "high": 5341,
+        "distinct_high": 9
+      },
+      "StL": {
+        "total": 5341,
+        "high": 0,
+        "distinct_high": 0
+      }
+    }
+  },
+  {
+    "p": 5,
+    "q": 101,
+    "K": 25,
+    "z": 5,
+    "sylow_order": 48828125,
+    "patterns": 118855,
+    "degree": 10615201506,
+    "Levi_index": 111566834666426554506,
+    "witness_index": 2,
+    "linear_counts": {
+      "chi": {
+        "total": 27701,
+        "high": 22581,
+        "distinct_high": 100
+      },
+      "StH_chi": {
+        "total": 31549233672835188605123659578103141,
+        "high": 25239386938297871689481020656435301,
+        "distinct_high": 100
+      },
+      "lambda_StL": {
+        "total": 1413916592343801,
+        "high": 1413916592343801,
+        "distinct_high": 25
+      },
+      "StL": {
+        "total": 1413916592343801,
+        "high": 0,
+        "distinct_high": 0
+      }
+    }
+  }
+]

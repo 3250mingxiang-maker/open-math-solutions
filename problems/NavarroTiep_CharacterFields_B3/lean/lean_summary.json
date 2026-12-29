@@ -1,0 +1,209 @@
+{
+  "official": "b5fcacde06c144d887d84937ec2728fa302a521e904785ede94ca98f37f722ce",
+  "original": "c45573bf47a1e368e6c3bfa138824be415e53b31f345dcd485eaaa34f4aeaca7",
+  "raw_equal": false,
+  "eol_normalized_equal": true,
+  "original_CRLF": 165,
+  "official_CRLF": 0,
+  "literal_common_section": true,
+  "literal_goals_mod_parentheses": true,
+  "files": {
+    "Reduction": {
+      "sha256": "9fecae3a09a787f1615ecbdb057c4de8261a738f20be0815f21a0082580812e6",
+      "violations": [],
+      "exit": 0,
+      "appended_exit": 0,
+      "theorems": 22,
+      "dependencies": {
+        "NavarroTiepCharacterFieldsConjecture.high_value_iff_order": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NavarroTiepCharacterFieldsConjecture.witness_of_linear_count": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NavarroTiepCharacterFieldsConjecture.inner_count_dvd": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NavarroTiepCharacterFieldsConjecture.conductor_spec": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NavarroTiepCharacterFieldsConjecture.char_mem_p_part": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NavarroTiepCharacterFieldsConjecture.wild_index_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NavarroTiepCharacterFieldsConjecture.navarro_tiep_a_one": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NavarroTiepCharacterFieldsConjecture.index_test": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NavarroTiepCharacterFieldsConjecture.b3_iff_escape": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NavarroTiepCharacterFieldsConjecture.isPElement_one": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NavarroTiepCharacterFieldsConjecture.cyclotomicSubfield_one": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NavarroTiepCharacterFieldsConjecture.character_one_mem_bot": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NavarroTiepCharacterFieldsConjecture.navarro_tiep_a_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NavarroTiepCharacterFieldsConjecture.cyc_rank": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NavarroTiepCharacterFieldsConjecture.cyc_mono": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NavarroTiepCharacterFieldsConjecture.cyc_prod": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NavarroTiepCharacterFieldsConjecture.cyc_disjoint": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NavarroTiepCharacterFieldsConjecture.cyc_inter": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NavarroTiepCharacterFieldsConjecture.char_mem_cyc": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NavarroTiepCharacterFieldsConjecture.index_as_card": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NavarroTiepCharacterFieldsConjecture.cyclic_index_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NavarroTiepCharacterFieldsConjecture.p_root_mem_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "LocalCounts": {
+      "sha256": "23725bc52f6da4f6291a5113a364eb259571e76f7e57d6ad374c0e58b69a724e",
+      "violations": [],
+      "exit": 0,
+      "appended_exit": 0,
+      "theorems": 7,
+      "dependencies": {
+        "NavarroTiepCharacterFieldsConjecture.LocalCounts.twist": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NavarroTiepCharacterFieldsConjecture.LocalCounts.fixed_layer": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NavarroTiepCharacterFieldsConjecture.LocalCounts.translation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NavarroTiepCharacterFieldsConjecture.LocalCounts.subcount": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NavarroTiepCharacterFieldsConjecture.LocalCounts.subcount_all_fixed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NavarroTiepCharacterFieldsConjecture.LocalCounts.subcount_no_fixed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NavarroTiepCharacterFieldsConjecture.LocalCounts.layer_mul": [
+          "propext"
+        ]
+      }
+    },
+    "TypeA": {
+      "sha256": "5bcaa1effa017fada31b80d075fd52f30862305e6e524c09dd16968dbdd43e0d",
+      "violations": [],
+      "exit": 0,
+      "appended_exit": 0,
+      "theorems": 5,
+      "dependencies": {
+        "NavarroTiepCharacterFieldsConjecture.TypeA.single_orbit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NavarroTiepCharacterFieldsConjecture.TypeA.superadd": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NavarroTiepCharacterFieldsConjecture.TypeA.step": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NavarroTiepCharacterFieldsConjecture.TypeA.growth": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NavarroTiepCharacterFieldsConjecture.TypeA.list_growth": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  },
+  "version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "total": 34
+}

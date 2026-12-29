@@ -1,0 +1,95 @@
+{
+  "G2": {
+    "roots": 12,
+    "highest_coefficients": [
+      3,
+      2
+    ],
+    "proper_standard_subsets": 3,
+    "max_proper_mark": 1
+  },
+  "F4": {
+    "roots": 48,
+    "highest_coefficients": [
+      2,
+      3,
+      4,
+      2
+    ],
+    "proper_standard_subsets": 15,
+    "max_proper_mark": 2
+  },
+  "E6": {
+    "roots": 72,
+    "highest_coefficients": [
+      1,
+      2,
+      2,
+      3,
+      2,
+      1
+    ],
+    "proper_standard_subsets": 63,
+    "max_proper_mark": 2,
+    "v3_W": 4,
+    "max_v3_W_proper_Levi": 2,
+    "non_Levi_3_cases": []
+  },
+  "E7": {
+    "roots": 126,
+    "highest_coefficients": [
+      2,
+      2,
+      3,
+      4,
+      3,
+      2,
+      1
+    ],
+    "proper_standard_subsets": 127,
+    "max_proper_mark": 3,
+    "v3_W": 4,
+    "max_v3_W_proper_Levi": 4,
+    "non_Levi_3_cases": [
+      [
+        "E6",
+        "A2+A2+A2",
+        3
+      ]
+    ]
+  },
+  "E8": {
+    "roots": 240,
+    "highest_coefficients": [
+      2,
+      3,
+      4,
+      6,
+      5,
+      4,
+      3,
+      2
+    ],
+    "proper_standard_subsets": 255,
+    "max_proper_mark": 4,
+    "v3_W": 5,
+    "max_v3_W_proper_Levi": 4,
+    "non_Levi_3_cases": [
+      [
+        "A1+E6",
+        "A1+A2+A2+A2",
+        3
+      ],
+      [
+        "E6",
+        "A2+A2+A2",
+        3
+      ],
+      [
+        "E7",
+        "A2+A5",
+        3
+      ]
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "problem_id": "Paper_NavarroTiepCharacterFieldsConjecture",
+  "verdict": "VERIFIED_AFTER_FIXES",
+  "fatal_flaws": [],
+  "fixed_gaps": [
+    "Section 3 now proves the full finite-centralizer degree divisibility for disconnected centers by regular embedding, accounting for the component group and the exact self-twist stabilizer.",
+    "Section 6.1 now uses Geck–Malle Theorem 3.3.22 for rational Lusztig series under Steinberg maps and Propositions 2.5.20–21 for twisting any series. The 1991 citations alone did not cover both assertions.",
+    "Sections 3–4 now specify the universal covers and central quotients, separate finite Galois actions from the infinite compatible action, and give a second proof of pointwise fixation for the possible odd diagonal orbits.",
+    "Section 4 derives the needed odd-conductor bound without identifying a character field with the field of a normalized Frobenius eigenvalue. The Sz(8) degree-14 pair illustrates the distinction."
+  ],
+  "remaining_gaps": [],
+  "citation_audit_passed": false,
+  "code_audit_passed": true,
+  "lean_audit_passed": true,
+  "summary": "The submitted paper overstates the scope of two references. The revised proof repairs both steps, and I found no remaining mathematical gap or counterexample. All 592 eligible high-level table cases have witnesses. All 34 auxiliary Lean theorems passed, but the unconditional B3 theorem is not formalized."
+}
