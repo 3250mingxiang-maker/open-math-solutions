@@ -1,0 +1,27 @@
+=== Independent Local Windows Lean 4.36.0 Kernel Replay ===
+Command 1: lake env lean -j2 -DwarningAsError=true -R <attempt> -o solution.olean solution.lean
+Exit code: 0
+Axioms:
+  Diamond.degree19: []
+  Diamond.Host.Core.matching19: [propext, Classical.choice, Quot.sound]
+  Diamond.Path.three_steps: [propext, Classical.choice, Quot.sound]
+  Diamond.Cut.no_cross: [propext, Classical.choice, Quot.sound]
+  Diamond.Vol.certificate: [propext, Classical.choice, Quot.sound]
+  Diamond.Host.Root.matching_room: [propext, Classical.choice, Quot.sound]
+  Diamond.Host.Root.lists: [propext, Classical.choice, Quot.sound]
+  Diamond.Host.Root.one_omission: [propext, Classical.choice, Quot.sound]
+  Diamond.Host.Root.extend: [propext, Classical.choice, Quot.sound]
+  Diamond.Host.regular: [propext, Classical.choice, Quot.sound]
+  Arxiv.«2606.06831».d_chromatic_index_le: [propext, Classical.choice, Quot.sound]
+
+Command 2: lake env lean -j2 -DwarningAsError=true -R <attempt> list_coloring.lean
+Exit code: 0
+Axioms:
+  Arxiv.«2606.06831».d_list_coloring: [propext, Classical.choice, Quot.sound]
+  Diamond.Groups.choose_lists: [propext, Classical.choice, Quot.sound]
+  Diamond.Host.Root.choose_one_less: [propext, Classical.choice, Quot.sound]
+  Diamond.Host.Root.choose_lists: [propext, Classical.choice, Quot.sound]
+  Diamond.Host.Root.extend_lists: [propext, Classical.choice, Quot.sound]
+  Arxiv.«2606.06831».d_chromatic_index_complete: [propext, Classical.choice, Quot.sound]
+
+Upstream original.lean SHA-256 (LF-normalized): 51fa6610ad9c71a23da52d058fc9a1eda324353a75f6d3f1c27696e749001dd7

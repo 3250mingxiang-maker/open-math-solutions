@@ -1,0 +1,9 @@
+=== Independent Local Exact-Arithmetic Python Replay ===
+python -B verify_uniform.py -> EXIT=0
+  PASS analytic constants and degree-19 types in every component [(4, 1, 1), (5, 1, 1)]
+  PASS path_gap 136 positive coefficients, minimum 2352253/5000000000
+  PASS cut_gap 78 positive coefficients, minimum 1595119/10000000000
+  PASS volume 120 closed rectangles, max depth 11 by multiplier {'17/2': 82, '6': 38}
+python -B quadratic_certificates.py -> EXIT=0
+  PASS path_gap 136 positive coefficients, minimum 2352253/5000000000
+  PASS cut_gap 78 positive coefficients, minimum 1595119/10000000000

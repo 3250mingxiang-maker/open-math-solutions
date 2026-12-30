@@ -1,0 +1,26 @@
+{
+  "problem_id": "Arxiv_2606.06831_DiamondEdgeColoring",
+  "round": 2,
+  "status": "PROVED_LEAN",
+  "direction": "proved",
+  "lean_verified": true,
+  "python_verified": true,
+  "progress_in_last_round": "major_breakthrough",
+  "hard_barrier": false,
+  "promising_next_angle": "",
+  "summary": "Lean 4 proves Wang’s Conjecture 1.4 for every finite simple graph, including maximum degree zero, and proves equality on every complete graph. The proof combines neighborhood overlap along a path, a weighted count of all distance layers and a matching argument that controls the total number of outside conflicts. The same sharp bound holds for arbitrary edge lists of at least binom(Delta+1, 2) colors.",
+  "files": [
+    "solution.lean",
+    "list_coloring.lean",
+    "solution.md",
+    "output/pdf/diamond-edge-coloring.pdf",
+    "original.lean",
+    "check_lean.sh",
+    "verify_uniform.py",
+    "quadratic_certificates.py",
+    "solution_round1.md",
+    "solution_round2.md",
+    "RESULT.json"
+  ],
+  "verification_notes": "python3 -B verify_uniform.py passed with only integer and rational arithmetic. All 136 path coefficients are positive (minimum 2352253/5000000000), as are all 78 cut coefficients (minimum 1595119/10000000000). The covering uses 120 closed rational rectangles of depth at most 11, with 82 for multiplier 17/2 and 38 for 6. Checking all 3610 triples in the degree-19 box leaves (4,1,1) and (5,1,1) for positive outside conflicts in any component. python3 -B quadratic_certificates.py also passed.\nBuilt formal-conjectures 81b9ece3370fcb843744d41c74fa69ae8a125ac4 with mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 and Lean 4.36.0 (Linux x86_64, 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9). original.lean matches the upstream file byte for byte, SHA-256 51fa6610ad9c71a23da52d058fc9a1eda324353a75f6d3f1c27696e749001dd7. solution.lean contains the original definitions and theorem header with only the research category changed from open to solved.\nFrom that built checkout with attempt set to this directory, lake env lean -j2 -DwarningAsError=true \"$attempt/solution.lean\" passed. lake env bash \"$attempt/check_lean.sh\" --replay built both proof files from source with zero warnings and no placeholders. A fresh namespace extracted from original.lean checked both definitions by rfl and applied the result to the exact original theorem type. The independent Python witnesses agreed with Lean on both symmetrized coefficient matrices and both rational subdivision trees, including every leaf.\nThe original theorem Arxiv.«2606.06831».d_chromatic_index_le, the extracted statement, d_list_coloring, d_chromatic_index_complete, the two one-omission results, the two color-preserving extension results and Diamond.Host.Core.matching19 use only [propext, Classical.choice, Quot.sound]. Diamond.degree19 uses no axioms. The uniform theorem does not depend on the degree-19 calculation.\nleanexport included all nine target theorems and their transitive dependencies. leanchecker --from-export and leanchecker-paranoid --from-export both accepted the solution from an empty environment. NanoDa 0.4.17, restricted to the three standard axioms, reported “Checked 20759 declarations with no errors”.\nIndependently replayed the earlier 8,780 explore.py and 60 switched.py instances with verified colorings. The inherited round2_finite.cpp run with -O3 -ftrapv reproduced the saved degree-65 output (378 rows, 4987015 retained triples, 38733792 four-root cases, 109474061 layer cases). Those old finite checks are independent of the uniform proof."
+}
