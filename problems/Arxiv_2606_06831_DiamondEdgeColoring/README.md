@@ -1,6 +1,7 @@
 # Proper Edge Colorings with Rainbow Diamonds (`arXiv:2606.06831`, Conjecture 1.4) — Proved in Lean 4.36.0
 
 - **Author:** Bohao Xue (Zhejiang University)
+- **Zenodo Preprint DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25794390.svg)](https://doi.org/10.5281/zenodo.25794390) ([Record `25794390`](https://zenodo.org/records/25794390); Concept DOI `10.5281/zenodo.25794389`)
 - **PDF Preprint & arXiv Source:** [`preprint/diamond_edge_coloring_preprint.pdf`](preprint/diamond_edge_coloring_preprint.pdf) | [`preprint/diamond_edge_coloring_arxiv_src.tar.gz`](preprint/diamond_edge_coloring_arxiv_src.tar.gz)
 
 ## Problem Statement
