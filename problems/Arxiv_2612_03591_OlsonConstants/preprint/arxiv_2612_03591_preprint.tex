@@ -29,20 +29,22 @@
 \begin{document}
 
 \begin{abstract}
-We resolve both the Erd\H{o}s $\sqrt{2|G|}$ threshold conjecture and Subocz's conjecture for all finite abelian groups $G$, completing the full range of group orders left open by the asymptotic results of Han, Liu, and Zhong (\texttt{arXiv:2612.03591}). Specifically, for every finite abelian group $G$ of order $n = |G|$, every zero-sum free subset $A \subseteq G$ satisfies $|A| < \sqrt{2n}$, and the Olson constant satisfies $\mathrm{Ol}(G) \le \mathrm{Ol}(C_n)$, with an exact closed formula for $\mathrm{Ol}(C_n)$ at every order $n \ge 1$ and strict inequality $\mathrm{Ol}(G) < \mathrm{Ol}(C_n)$ for every noncyclic group of odd order $n = 25T_s$ ($s \ge 1$). Our proof combines explicit cyclic constructions, an effective large-set and restoration argument covering all orders $n \ge 4{,}558$, a disjoint finite census across all $9{,}964$ abelian isomorphism types of order $n \le 4{,}557$ (using exact signed-representative searches, prime-order coset projections, involution bounds, fixed-order descent chains, and prime-kernel quotient tests), and $530$ Lean~4.36.0 proof modules containing $2{,}274$ kernel-verified theorem reports (zero \texttt{sorry}, only standard axioms) that unconditionally formalize both conjectures for all orders $n \le 79$ and $n \ge 4{,}558$ as well as conditional universal statements isolating the external finite ranges $80 \le n \le 323$ and $324 \le n \le 4{,}557$. All computational artifacts, Lean~4 files, and two rounds of independent blind adversarial refereeing are archived at \href{https://github.com/3250mingxiang-maker/open-math-solutions}{github.com/3250mingxiang-maker/open-math-solutions}.
+We resolve both the Erd\H{o}s $\sqrt{2|G|}$ threshold conjecture and Subocz's conjecture for all finite abelian groups $G$, completing the full range of group orders left open by the asymptotic results of Han, Liu, and Zhong (\texttt{arXiv:2612.03591}). Specifically, for every finite abelian group $G$ of order $n = |G|$, every zero-sum free subset $A \subseteq G$ satisfies $|A| < \sqrt{2n}$, and the Olson constant satisfies $\mathrm{Ol}(G) \le \mathrm{Ol}(C_n)$, with an exact closed formula for $\mathrm{Ol}(C_n)$ at every order $n \ge 1$ and strict inequality $\mathrm{Ol}(G) < \mathrm{Ol}(C_n)$ for every noncyclic group of odd order $n = 25T_s$ ($s \ge 1$). Our proof combines explicit cyclic constructions, an effective large-set and restoration argument covering all orders $n \ge 4{,}558$, a disjoint finite census across all $9{,}964$ abelian isomorphism types of order $n \le 4{,}557$ (using exact signed-representative searches, prime-order coset projections, involution bounds, fixed-order descent chains, and prime-kernel quotient tests), and $530$ Lean~4.36.0 proof modules containing $2{,}274$ kernel-verified theorem reports (zero \texttt{sorry}, only standard axioms) that unconditionally formalize both conjectures for all orders $n \le 79$ and $n \ge 4{,}558$ as well as conditional universal statements isolating the external finite ranges $80 \le n \le 323$ and $324 \le n \le 4{,}557$. The full universal Lean~4 declarations remain explicitly conditional on the intermediate finite census $80 \le n \le 4{,}557$. All computational artifacts, Lean~4 files, and internal AI-assisted adversarial audit logs (no external peer review by specialists has yet taken place) are archived at \href{https://github.com/3250mingxiang-maker/open-math-solutions}{github.com/3250mingxiang-maker/open-math-solutions}.
 \end{abstract}
 
 \maketitle
 
 \noindent\textbf{Verification Scope and AI-Assistance Disclosure.}
-This manuscript presents a computer-assisted proof combining analytic additive combinatorics, exact finite searches, and Lean~4.36.0 formal verification. Both conjectures are unconditionally kernel-verified in Lean~4.36.0 for all finite abelian groups of orders $n \le 79$ (\texttt{Through79.lean}) and $n \ge 4{,}558$ (\texttt{SharpProof.lean}), while the two universal declarations in \texttt{FiniteInputs.lean} remain explicitly conditional on the intermediate finite ranges $80 \le n \le 323$ and $324 \le n \le 4{,}557$; all $9{,}964$ isomorphism types through order $4{,}557$ are discharged by independent exact C++/Python computations (cross-checked via independent dual-traversal searches, $19{,}237$ arithmetic descent chains, $3{,}473$ projections, $162$ initial-selection stages, and $70+$ negative mutation controls). All $530$ Lean~4.36.0 proof modules ($2{,}274$ theorem axiom reports) were freshly compiled from scratch on Linux \texttt{x86\_64} with zero non-standard axioms. The proof, verifiers, Lean~4 formalization, and two rounds of independent blind adversarial refereeing were developed with AI assistance (\texttt{gpt-6.3-astra}) under the author's orchestration, with every computational certificate and Lean module deterministically verified. Independent review by additive combinatorists is warmly welcomed.
+This manuscript presents a computer-assisted proof combining analytic additive combinatorics, exact finite searches, and Lean~4.36.0 formal verification. In Lean~4.36.0, both conjectures are unconditionally kernel-verified only for orders $n \le 79$ (\texttt{Through79.lean}) and $n \ge 4{,}558$ (\texttt{SharpProof.lean}), while the two universal declarations in \texttt{FiniteInputs.lean} remain explicitly conditional on the intermediate finite ranges $80 \le n \le 323$ and $324 \le n \le 4{,}557$; all $9{,}964$ isomorphism types through order $4{,}557$ are discharged by independent exact C++/Python computations (cross-checked via independent dual-traversal searches, $19{,}237$ arithmetic descent chains, $3{,}473$ projections, $162$ initial-selection stages, and $70+$ negative mutation controls). All $530$ Lean~4.36.0 proof modules ($2{,}274$ theorem axiom reports) were freshly compiled from scratch on Linux \texttt{x86\_64} with zero non-standard axioms. The proof, verifiers, Lean~4 formalization, and two rounds of internal AI-assisted adversarial self-audits were developed with AI assistance (\texttt{gpt-6.3-astra}) under the author's orchestration, with every computational certificate and Lean module deterministically verified. No external peer review by additive combinatorists has yet taken place, and independent specialist review is warmly welcomed.
 
 \tableofcontents
 \clearpage
 \label{sec:main}
 
 
-We give a proof of the two inequalities for all finite abelian groups using mathematical arguments, finite searches and exact arithmetic. The reproduction guide (\texttt{README.md}) separates the CPU verification from the partial Lean formalization. The two universal Lean declarations in \texttt{FiniteInputs.lean} take explicit hypotheses for orders 80--323 and 324--4,557.
+\section*{Overview and Repository File Map}
+
+We present a computer-assisted proof of both inequalities for all finite abelian groups combining analytic additive combinatorics, exhaustive finite searches, exact arithmetic certificates, and partial Lean~4.36.0 formalization. The two universal Lean declarations in \texttt{FiniteInputs.lean} take explicit hypotheses for the intermediate ranges $80 \le n \le 323$ and $324 \le n \le 4{,}557$, which are discharged externally by exact C++/Python computations. Throughout the manuscript, repository source notes correspond to sections and appendices of this paper as follows: \texttt{solution.md} corresponds to the main text (\S\S1--8), \texttt{finite.md} to \hyperref[app:finite]{Appendix~A}, \texttt{projection.md} to \hyperref[app:projection]{Appendix~B}, \texttt{involutions.md} to \hyperref[app:involutions]{Appendix~C}, \texttt{effective.md} to \hyperref[app:effective]{Appendix~D}, \texttt{descent.md} to \hyperref[app:descent]{Appendix~E}, \texttt{cubes.md} to \hyperref[app:cubes]{Appendix~F}, \texttt{quotient\_exact.md} to \hyperref[app:quotient_exact]{Appendix~G}, \texttt{leading.md} to \hyperref[app:leading]{Appendix~H}, and \texttt{formal.md} to \hyperref[app:formal]{Appendix~I}.
 
 
 \section{Scope of the argument}
@@ -51,14 +53,14 @@ We give a proof of the two inequalities for all finite abelian groups using math
 \item \textbf{Finite search.} The CPU calculation excludes counterexamples to both statements for every abelian group of order $1\le n\le323$. This covers 643 isomorphism types. Of these, 596 use an exhaustive support search, 41 use a prime-power generator bound, and 6 have order at most 5. The searches used 2,294,218,642,861 extension trials on the recorded build. The machine-readable results are in \texttt{orders.jsonl}.
 \item \textbf{Exact maxima.} For every one of the 372 types through order 192, \texttt{maxima.jsonl} gives the maximum size $d(G)$ of a zero-sum free set, a lower witness, and the method used to exclude size $d(G)+1$. The two types absent from the old noncyclic completion log have $d(C_2^5\times C_6)=11$ and $d(C_2^4\times C_{12})=15$. Thus their Olson constants are 12 and 16. Of the 180 noncyclic types in this interval, 119 tie their cyclic comparison group. None exceeds it.
 \item \textbf{Effective proof.} The large-set argument (\texttt{effective.md}) gives both statements at $n\ge4{,}558$. For $324\le n\le4{,}557$ the projection argument (\texttt{projection.md}), binary-factor estimates (\texttt{involutions.md}), fixed-order descent (\texttt{descent.md}) and first few deletions (\texttt{cubes.md}) cover all 9,321 isomorphism types.
-\item \textbf{Exact results in Lean.} Both assertions hold for all abelian groups of orders through \textbf{79} and from \textbf{4,558} onwards. \texttt{Through79.lean} proves the finite exclusions (\texttt{finite.md}). \texttt{SharpProof.lean} proves the sharp estimates (\texttt{formal.md}) of Section 4 for every set size at least \textbf{96}. Neither theorem has a computational hypothesis.
+\item \textbf{Exact results in Lean.} Both assertions hold for all abelian groups of orders through \textbf{79} and from \textbf{4,558} onwards. \texttt{Through79.lean} proves the finite exclusions (\texttt{finite.md}). \texttt{SharpProof.lean} proves the sharp estimates (\hyperref[app:formal]{Appendix~I}) for every set size at least \textbf{96}. Neither theorem has a computational hypothesis.
 \item \textbf{Uniform bounds in Lean.} The unconditional estimates (\texttt{leading.md}) imply $m\le\sqrt{2M}+14\lceil\sqrt m\rceil$ for a free $m$-set with $M$ subset sums including zero. For any positive integer $t$ and $n\ge(30t+1)^4$, the Olson constant is strictly below $(1+1/t)\min(\lfloor\sqrt{2n}\rfloor,\mathrm{Ol}(C_n))$.
 \item \textbf{Formal results.} Lean checks the prime-power bounds, the polynomial estimates over fields, both statements for every abelian group of order $3p$ or $4p$ with $p$ an odd prime, both statements for $C_2^3$ times any field of odd order, and a covering bound for a binary factor combined with an odd prime-power group, both statements for $C_2^r\times C_3$ for $r\ge4$, the exceptional cyclic construction, the support identities behind pruning, the deletion and word-counting inequalities, the numerical steps of restoration, and the reductions to the exact targets. See \texttt{lean.log}.
 \end{itemize}
 
 For a free set of size $m$ the kernel also checks $m(m+1)\le 2n+2$ at orders $n=3p$ for primes $p\ge3$, $5p$ for primes $p\ge7$, and $7p$ for primes $p\ge11$. See \texttt{Triple.lean}, \texttt{QuotientFive.lean} and \texttt{QuotientSeven.lean}. \texttt{RowProfile.lean} formalizes the row inequality for a prime kernel. Four additional order-80 exclusions are detailed in \texttt{finite.md}.
 
-The proposed stronger conclusion is an exact formula for the cyclic Olson constant at every order. There is also strict inequality in Subocz's conjecture for every noncyclic group of odd order $25T_s$. Section 1 gives the formula and lower witnesses. Sections 2--4 give the upper bound. The hypotheses in \texttt{FiniteInputs.lean} identify what remains for an end-to-end Lean proof, namely the exclusions at orders 80 through 323 and 324 through 4,557. No further large-size or asymptotic hypothesis is needed.
+The proposed stronger conclusion is an exact formula for the cyclic Olson constant at every order. There is also strict inequality in Subocz's conjecture for every noncyclic group of odd order $25T_s$. Section~2 gives the formula and lower witnesses. Sections~3--5 give the upper bound. The hypotheses in \texttt{FiniteInputs.lean} identify what remains for an end-to-end Lean proof, namely the exclusions at orders 80 through 323 and 324 through 4,557. No further large-size or asymptotic hypothesis is needed.
 
 
 \section{Exact problem and rounding}
@@ -366,7 +368,7 @@ The paper extension in \texttt{involutions.md} settles both questions for $C_2^3
 \texttt{generators} & Prime-power bound on coordinate generators & 163 \\
 \texttt{field} & Odd elementary abelian group & 563 \\
 \texttt{binary-field} & One binary factor and an odd elementary abelian group & 318 \\
-\texttt{cover} & Hamming ball bound in Section 3 & 93 \\
+\texttt{cover} & Hamming ball bound in Section~4 & 93 \\
 \texttt{balance} & Opposite signs at paired binary coordinates & 10 \\
 \texttt{switch} & Simultaneous comparison of two characters & 12 \\
 \texttt{parity} & Integer slope for an elementary binary group times an odd field & 337 \\
@@ -382,11 +384,11 @@ Empty & No exclusion by this table & 5,848 \\
 
 \section{How the effective cutoff enters}
 
-The large-order proof (\texttt{effective.md}) establishes two estimates for a free set of size $k\ge96$. Its support including the empty sum has size at least $\lfloor k^2/2\rfloor+2$. In an odd-order group we additionally have $n\ge T_k-1$, except possibly in a cyclic group at $k=5s+2$, $n=25T_s$. These are sufficient for the two conjectures by Section 1. For $k\le95$ and $n\ge4559$ we have $T_k\le n+1$ and $k^2<2n$. The remaining endpoint $n=4558$ is even, so the strict square inequality suffices.
+The large-order proof (\texttt{effective.md}) establishes two estimates for a free set of size $k\ge96$. Its support including the empty sum has size at least $\lfloor k^2/2\rfloor+2$. In an odd-order group we additionally have $n\ge T_k-1$, except possibly in a cyclic group at $k=5s+2$, $n=25T_s$. These are sufficient for the two conjectures by Section~2. For $k\le95$ and $n\ge4559$ we have $T_k\le n+1$ and $k^2<2n$. The remaining endpoint $n=4558$ is even, so the strict square inequality suffices.
 
 The argument repeatedly removes a term that maximizes the loss of subset sums. If these losses stay large their sum contradicts the support budget. At a step of small loss, the autocorrelation of a set of subset sums has large first and second moments relative to what is possible without a large Fourier coefficient. Lifting in a maximizing character and counting the resulting sumsets a second time gives a short progression of cosets. Representing each point of a long interval of fibres twice constrains how the deleted terms can be restored. Once all terms are back, a count of the missing slots at low heights forces the exceptional kernel of order five or a contradiction.
 
-The paper calculation includes an exhaustive input on groups through order 128, 1,001 initial lower bounds, rational certificates for 313 Fourier estimates and 870 interval tests, each over all feasible kernel orders. It ends at size 999, followed by the infinite continuation in Section 8 of \texttt{effective.md}. The Lean derivation (\texttt{formal.md}) reaches the same conclusion from size 96 using different parameters and lower bounds. It uses the finite theorem only for kernels of order through 63. In particular \texttt{Threshold.from\_96} in \texttt{SharpProof.lean} can replace the entire separate large-set computation. Both approaches allow exactly the cyclic exception of Section 1 in the odd-order alternative.
+The paper calculation includes an exhaustive input on groups through order 128, 1,001 initial lower bounds, rational certificates for 313 Fourier estimates and 870 interval tests, each over all feasible kernel orders. It ends at size 999, followed by the infinite continuation in Section 8 of \texttt{effective.md}. The Lean derivation (\texttt{formal.md}) reaches the same conclusion from size 96 using different parameters and lower bounds. It uses the finite theorem only for kernels of order through 63. In particular \texttt{Threshold.from\_96} in \texttt{SharpProof.lean} can replace the entire separate large-set computation. Both approaches allow exactly the cyclic exception of Section~2 in the odd-order alternative.
 
 
 \subsection{From 4,558 to 324}
@@ -1143,12 +1145,10 @@ available in \texttt{AllTwo.lean}.
   homomorphism into $C_{25}$. See \texttt{SmallOrder.lean}.
 \item At 32, 33, 35, 36, 40, 42 and 45 use the parallel search.
 \item For the other orders through 47 use the field bound at primes,
-  the twice-prime bound, the $3p$ bound at 39 and the $4p$ bound at
-\end{itemize}
-\begin{enumerate}
-\item \texttt{Shortcuts.lean} checks the rounding and
+  the twice-prime bound, the $3p$ bound at 39, and the $4p$ bound at 44.
+  \texttt{Shortcuts.lean} checks the rounding and
   \texttt{FiniteCut.lean} checks the list of cases.
-\end{enumerate}
+\end{itemize}
 
 
 \subsection{Changing the labels to fix a pair}
@@ -1218,11 +1218,9 @@ conditions and each exclusion by kernel reduction.
 The pair search excludes size 10 at 48, 49, 50, 51 and size 11 at
 54, 55, 56, 60, 63. At 48 and 56 the types with elementary binary
 part use the binary factor bounds in \texttt{LabelBounds.lean}.
-The other orders in this interval are primes, twice primes, 52 and
-\begin{enumerate}
-\item For the last two use the $4p$ and $3p$ results respectively.
+The other orders in this interval are primes, twice primes, 52, and 57.
+For the last two use the $4p$ and $3p$ results respectively.
 None of these orders is an odd $25T_s$.
-\end{enumerate}
 
 \texttt{Through69.lean} and \texttt{Through79.lean}
 extend this result. At 64 the prime-power bound covers six of the
@@ -1588,7 +1586,7 @@ Construct a model with the same highest-degree part. On the shorter grid for the
 
 Assume $h>2$ and $Q[2]=\{0,y\}$. Write $b$ for the number of terms above $y$. When $b>0$ we can repair either parity using at least $1+T_{b-1}$ different field sums each. If $e_y$ is present this follows from the unrestricted signed row of size $b-1$, with $e_y$ used to correct parity as needed. If absent, the even selection bound gives $T_{b-1}\le p-1$, so the odd selection argument applies. Adding the zero row by Cauchy--Davenport suffices.
 
-Thus in (4) it is enough to require the count condition **modulo $V$**. A vector different from the marked one still cannot give the marked sum, and for the marked vector the original bound still holds. The ordinary rows project to exactly the indexing of (11) on $P=Q/V$. In fact each pair of distinct opposites in $P$ has two rows above it, and each nonzero involution in $P$ has two mutually opposite lifts giving a single row. Equation (10) now holds with $D=1$ at every slope. When $b=0$ the even row's lower estimate in (6) has slack $\ell(\ell-1)$ in twice the bound. Hence we can use
+Thus in (4) it is enough to require the count condition \textbf{modulo $V$}. A vector different from the marked one still cannot give the marked sum, and for the marked vector the original bound still holds. The ordinary rows project to exactly the indexing of (11) on $P=Q/V$. In fact each pair of distinct opposites in $P$ has two rows above it, and each nonzero involution in $P$ has two mutually opposite lifts giving a single row. Equation (10) now holds with $D=1$ at every slope. When $b=0$ the even row's lower estimate in (6) has slack $\ell(\ell-1)$ in twice the bound. Hence we can use
 \[
  D_{\rm new}=\max(1,D(h,2,\ell)-\ell(\ell-1)).
 \]
@@ -1599,8 +1597,8 @@ For order $4p$ with $p$ odd prime and a cyclic group, take the nearest $\ell$ to
 \section{A Bound in the Presence of an Involution}\label{app:involutions}
 
 
-Here we prove both assertions for zero-sum-free sets **containing at
-least one involution** in \(V\times(K,+)\), where
+Here we prove both assertions for zero-sum-free sets \textbf{containing at
+least one involution} in \(V\times(K,+)\), where
 \(V=\mathbb F_2^q\) and \(K\) is a finite field of odd order \(P\).
 This result is a paper proof. It has no lower bound on the field size,
 the rank or the size of the set. At even order the cyclic lower
@@ -1832,8 +1830,8 @@ restrictions cannot exhaust the sixteen sign choices. For a field
 of square odd order \(P=p^{2a}\), at \(m=4p^a\) we have
 \(m-2R_0=4p^a-4a(p-1)\ge4\) by the binomial theorem.
 This settles the equality case left by rounding in Section 4 of
-\texttt{projection.md}. Thus **both questions hold at
-every rank-three binary group times an odd finite field**.
+\texttt{projection.md}. Thus \textbf{both questions hold at
+every rank-three binary group times an odd finite field}.
 
 \section{An Effective Bound for the Two Olson Questions}\label{app:effective}
 
@@ -1850,7 +1848,7 @@ Write $T_j=j(j+1)/2$. For a set $A$ let $S(A)$ be the set of all subset sums, \t
 \item For odd $n$, either $n\ge T_m-1$, or $m=5s+2$, $s\ge1$, $n=25T_s=T_m-3$ and the group is cyclic.
 \end{enumerate}
 
-For even $n$, the first bound gives $m^2<2n$. These alternatives put every such $m$ in the predicate \texttt{CoveredSize} of \texttt{Reduction.lean}. For sizes at most 95 use $T_{95}=4560$ when $n\ge4559$, and $95^2<2\cdot4558$ at the even order 4558. Thus the two conclusions in the question follow **for every $n\ge4558$**. The comparison at the exceptional orders uses the explicit five-lift construction in \texttt{solution.md}.
+For even $n$, the first bound gives $m^2<2n$. These alternatives put every such $m$ in the predicate \texttt{CoveredSize} of \texttt{Reduction.lean}. For sizes at most 95 use $T_{95}=4560$ when $n\ge4559$, and $95^2<2\cdot4558$ at the even order 4558. Thus the two conclusions in the question follow \textbf{for every $n\ge4558$}. The comparison at the exceptional orders uses the explicit five-lift construction in \texttt{solution.md}.
 
 The proof uses the deletion and restoration strategy in Liu [L, Appendix A], and the analysis of dense cosets and extremal kernels in Han, Liu and Zhong [HLZ, Sections 5--6]. We supply our own numerical argument. We do not assume either the reported calculation for $m\ge185$ in [L] or an effective value of the unspecified cutoff in [HLZ]. We use finite character orthogonality and Kneser's addition theorem [K]. Section 5 proves the restricted sumset bounds we need from [GGH]. The small-group input needed here stops at order \textbf{128}. The longer search in \texttt{orders.jsonl} is separate.
 
@@ -5133,7 +5131,7 @@ bound for $a_c$. Also $n_1\le Lh$ and $2hW_c\ge n_1^2+hn_1$.
 Here are the three constructions of coverage of $[B,W_c-B]$.
 
 \begin{itemize}
-\item **At least eleven levels, or ten with $h\ge48$.** Take the longest
+\item \textbf{At least eleven levels, or ten with $h\ge48$.} Take the longest
   initial segment of the positive terms in order of height whose
   weight is below $L$. Its size $r$ is below $L$, and packing gives
   $r^2<2hL<2.6c$, so $r\le0.115c$. Let $t$ be the next height.
@@ -6218,4 +6216,31 @@ Finally \texttt{FiniteInputs.lean} combines the
 unconditional results at the two ends of the order range. The
 universal conclusions there still assume the finite exclusions at
 orders 80 through 323 and 324 through 4,557.
+
+\begin{thebibliography}{9}
+\bibitem{HLZ26}
+D.~Han, C.~Liu, and Q.~Zhong, \emph{Zero-sum free subset sums and Olson constants}, \texttt{arXiv:2612.03591} (2026).
+
+\bibitem{ErdosHeilbronn64}
+P.~Erd\H{o}s and H.~Heilbronn, \emph{On the addition of residue classes mod $p$}, Acta Arith. \textbf{9} (1964), 149--159.
+
+\bibitem{Olson75}
+J.~E.~Olson, \emph{Sums of sets of group elements}, Acta Arith. \textbf{28} (1975), 147--156.
+
+\bibitem{Subocz00}
+J.~C.~Subocz~G., \emph{Some values of Olson's constant}, Divulg. Mat. \textbf{8} (2000), 121--128.
+
+\bibitem{Balandraud12}
+\'E.~Balandraud, \emph{An addition theorem and maximal zero-sum free sets in $\mathbb{Z}/p\mathbb{Z}$}, Israel J. Math. \textbf{188} (2012), 405--429.
+
+\bibitem{Kneser53}
+M.~Kneser, \emph{Absch\"atzung der asymptotischen Dichte von Summenmengen}, Math. Z. \textbf{58} (1953), 459--484.
+
+\bibitem{DiasDaSilvaHamidoune94}
+J.~A.~Dias da Silva and Y.~O.~Hamidoune, \emph{Cyclic spaces for Grassmann derivatives and additive theory}, Bull. London Math. Soc. \textbf{26} (1994), 140--146.
+
+\bibitem{Davenport35}
+H.~Davenport, \emph{On the addition of residue classes}, J. London Math. Soc. \textbf{10} (1935), 30--32.
+\end{thebibliography}
+
 \end{document}

@@ -40,7 +40,7 @@ This manuscript presents a computer-assisted proof relying on CFSG, cited struct
 \label{sec:main}
 
 
-\textbf{Scope.} This is a computer-assisted proof using the classification of finite simple groups, published structural results and the indicated character-table data. Supporting lemmas (\hyperref[app:lemmas]{Appendix~A}) give a direct proof of the coclique reduction in large rank, the primitive-divisor conventions, the bounds for automorphism groups and the checks on isolated tori. The Lean checks are confined to the results specified in \S8. For the independent calculations see the separate implementation (\texttt{independent\_audit.py}) and its results (\texttt{independent\_results.json}).
+\textbf{Scope.} This is a computer-assisted proof using the classification of finite simple groups, published structural results and the indicated character-table data. Supporting lemmas (\hyperref[app:lemmas]{Appendix~A}) give a direct proof of the coclique reduction in large rank, the primitive-divisor conventions, the bounds for automorphism groups and the checks on isolated tori. The Lean checks are confined to the results specified in \S9. For the independent calculations see the separate implementation (\texttt{independent\_audit.py}) and its recorded replay log (\texttt{independent.log}).
 
 The central observation is that the bijection constrains the orders of sections in one direction, and counts of prime-power elements in the opposite direction. The latter gives a particularly strong bound on a quotient of order prime to the defining characteristic. The proof uses this to retain part of the defining-characteristic order in an almost simple quotient. It then compares element orders coming from maximal tori.
 
@@ -62,8 +62,8 @@ The central observation is that the bijection constrains the orders of sections 
 \endfoot
 Equivalence with Hall inequalities, spectrum inclusion, quotient counts, prime-power kernel bound, Sylow normality transfer, prime order and every simple target of order 60 & Checked in Lean 4 in \texttt{partial.lean} \\
 All $\mathrm{PSL}_2(q)$, $q\ge4$ & Counting proof below, independent of classification and of the data \\
-129 individually listed targets, including the 26 sporadics & \texttt{sieve.json}, with replay in \texttt{verify\_bounds.py} \\
-All simple targets through $10^{12}$ & CFSG order enumeration, the preceding results and 22 further checks in \texttt{bounded.json} \\
+129 individually listed targets, including the 26 sporadics & Generated on replay by \texttt{sieve.py} and checked in \texttt{verify\_bounds.py} (recorded in \texttt{verification.log}) \\
+All simple targets through $10^{12}$ & CFSG order enumeration, the preceding results, and 22 further checks generated on replay by \texttt{explore.py} (recorded in \texttt{verification.log}) \\
 All alternating targets & Proof below with finite arithmetic in \texttt{alternating\_check.py} \\
 $L_3(q),U_3(q),\mathrm{PSp}_4(q)$ and the exceptional families & Proof and dependencies (\hyperref[app:families]{Appendix~B}) with 1,883 additional finite cases and an exact comparison of order polynomials in \texttt{families.py} \\
 Classical groups of sufficiently large dimension or rank & Further paper argument in \hyperref[app:large-rank]{Appendix~C}, including the numerical bounds tested by the verifier \\
@@ -200,7 +200,7 @@ Let $q=p^f\ge4$, $d=\gcd(2,q-1)$, $N=q(q^2-1)/d$. The three pairwise coprime blo
 \[
  M_1=q,\qquad M_2=(q-1)/d,\qquad M_3=(q+1)/d.
 \]
-Their product is $N/d$, **so for odd $q$ an extra factor 2 belongs to the even torus block**. Use $B_i$ for the full part of $N$ supported on the primes of $M_i$. Thus $B_1=q$ and $B_2,B_3\le q+1$.
+Their product is $N/d$, \textbf{so for odd $q$ an extra factor 2 belongs to the even torus block}. Use $B_i$ for the full part of $N$ supported on the primes of $M_i$. Thus $B_1=q$ and $B_2,B_3\le q+1$.
 
 Every nonidentity element has order supported in one block. There are $q^2-1$ nonidentity unipotents, from $q+1$ possible unique fixed lines and $q-1$ elements per line. The two semisimple types have orders dividing $M_2,M_3$ respectively. Counting unordered pairs of distinct rational eigenlines or conjugate nonrational eigenlines gives $q(q+1)/2$ and $q(q-1)/2$ cyclic tori, each contributing $M_i-1$ nonidentity elements. Every nonidentity semisimple element determines its eigenline pair uniquely, including projective involutions. The proportions are $d/q$ and $(M_i-1)/(2M_i)$, all strictly less than $1/2$. In fact a split pair determines the diagonal determinant-one subgroup, and for a nonsplit pair the norm-one subgroup of $\mathbb F_{q^2}^{\times}$ has order $q+1$. Divide both by the scalar subgroup of order $d$. A scalar multiple of a representative has the same eigenlines. An involution can have an extra symmetry interchanging its two lines, which does not change the pair count.
 
@@ -274,7 +274,7 @@ Let $d$ be the product of the primes in this representation of $t$. Disjoint cyc
 Suppose the hypotheses hold. A finite abelian simple target has prime order, and the source has the same order, so is simple. For a nonabelian target apply CFSG.
 
 \begin{enumerate}
-\item The sporadic groups and the Tits group occur in \S3. Alternating targets are treated in \S6. Section 4 handles linear degree two.
+\item The sporadic groups and the Tits group occur in \S4.4. Alternating targets are treated in \S7. Section~5 handles linear degree two.
 \item The low-degree and exceptional cases (\hyperref[app:families]{Appendix~B}) cover linear and unitary degree three, symplectic rank two and all exceptional families. The order formulas, including the small exceptional isomorphisms used to avoid duplicate names, are implemented in \texttt{simple\_orders.py}.
 \item In the remaining classical types write $n$ for the linear or unitary dimension and otherwise for the Lie rank. The large-rank argument (\hyperref[app:large-rank]{Appendix~C}) handles $n\ge160$. For the remaining types the finite classical sieve (\hyperref[app:two-levels]{Appendix~D}) \S1 handles every order through $10^{60}$, independently of that large-rank argument.
 \item For $N>10^{60}$ and $n<160$, the two-prime argument (\hyperref[app:two-levels]{Appendix~D}) \S\S2--5 covers $L_n,U_n,D_n^-$ and $D_n^+$ of odd rank. It forces the full characteristic part of $N$ into an almost simple quotient. In the remaining cases (\hyperref[app:last-rows]{Appendix~E}), $B_n,C_n$ and $D_n^+$ of even rank, the count of unipotents gives the initial constraint on the quotient. Congruences on the characteristic part and primes from maximal tori reduce the possible different types to the table in \S4 of that appendix. The action on a Sylow subgroup of the kernel rules out each such pair.
@@ -287,7 +287,7 @@ In each branch the conclusion is simplicity of $G$. In particular equal-order si
 
 \section{Lean checks and reproduction}
 
-Run the following in the replay directory (\texttt{}) with Python, SymPy, NetworkX and the reference Lean environment. The audit copy of the Lean output is here (\texttt{lean\_replay.log}).
+Run the following in the verification directory (\texttt{problems/Kourovka\_21\_2/verify}) with Python, SymPy, NetworkX, and Lean~4.36.0 (\texttt{FormalConjectures} checkout). The audit copy of the Lean output is here (\texttt{lean\_replay.log}).
 
 \begin{verbatim}
 python -B extract_tables.py
@@ -298,10 +298,10 @@ python -B families.py
 python -B classical.py
 python -B two_levels.py
 python -B last_rows.py
-.\check.ps1 partial.lean
+lake env lean -j2 ../lean/partial.lean
 \end{verbatim}
 
-The archive is pinned by SHA-256 in \texttt{extract\_tables.py}. For the arithmetic sieves, \texttt{fac} in \texttt{explore.py} checks the product of the factors and verifies their primality by trial division below 10,000 and the recursive Lucas criterion above it. In the latter case it finds an element of order exactly $r-1$ modulo each candidate $r$, with all factors of $r-1$ recursively certified. This also covers the six factors above $2^{64}$ encountered when auditing the finite field ranges. All Python checks after extraction can use the included \texttt{tables.json} without the archive. Keep Python assertions enabled. \texttt{check.ps1} invokes \texttt{lake env lean} in the reference repository on an absolute path to the attempt file, and writes no Lean source there.
+The archive is pinned by SHA-256 in \texttt{extract\_tables.py}. For the arithmetic sieves, \texttt{fac} in \texttt{explore.py} checks the product of the factors and verifies their primality by trial division below 10,000 and the recursive Lucas criterion above it. In the latter case it finds an element of order exactly $r-1$ modulo each candidate $r$, with all factors of $r-1$ recursively certified. This also covers the six factors above $2^{64}$ encountered when auditing the finite field ranges. Running \texttt{extract\_tables.py} regenerates \texttt{tables.json} locally from the pinned GAP \texttt{CTblLib} archive (the remaining JSON outputs \texttt{sieve.json}, \texttt{bounded.json}, \texttt{search.json}, \texttt{families.json}, \texttt{classical.json}, \texttt{two\_levels.json}, \texttt{last\_rows.json}, and \texttt{independent\_results.json} are likewise regenerated on demand by running the bundled Python scripts, with replay hashes archived in \texttt{replay\_hashes.json}). Keep Python assertions enabled. Lean checks invoke \texttt{lake env lean -j2} from the \texttt{FormalConjectures} checkout on \texttt{partial.lean} and \texttt{IsolatedPrime.lean}.
 
 The eight \texttt{\#print axioms} reports in the Lean replay (\texttt{lean\_replay.log}) contain only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The theorem \texttt{prime\_power\_kernel} proves the inverse-image bound used in the unipotent count argument. The theorem \texttt{sylow\_normal\_transfer} proves that a normal Sylow subgroup of the source forces Sylow normality in the target. For order 60 the Lean proof first rules out 6, 10 and 15 in a simple target by Sylow theory and transfer. In the source, a normal subgroup whose order is divisible by 2, 3 or 5 must contain at least 15, 20 or 12 elements of the respective prime order by the centralizer bound. Summing these disjoint contributions excludes every proper nontrivial divisor of 60.
 
@@ -309,16 +309,16 @@ The original eight-program Python replay is also available as \texttt{verify\_al
 
 Run these additional checks from the audit root containing the directories replay and patched.
 
-\textasciitilde{}\textasciitilde{}\textasciitilde{}powershell
-python -B independent\_audit.py
-.\textbackslash{}replay\textbackslash{}check.ps1 '..\textbackslash{}IsolatedPrime.lean'
-\textasciitilde{}\textasciitilde{}\textasciitilde{}
+\begin{verbatim}
+python -B independent_audit.py
+lake env lean -j2 ../lean/IsolatedPrime.lean
+\end{verbatim}
 
-The independent program checks the endpoint inequalities, the sparse sporadic calculation and all the distinct last rows. It requires the first run's JSON files for comparisons. The Lean command checks a separate theorem for any isolated prime of a finite target satisfying the mass bound in \S4. It rules out the prime dividing both the kernel and quotient. The matrix counts and the proof that every nontrivial quotient meets all three blocks are paper arguments. See the Lean output (\texttt{lean\_isolated.log}).
+The independent program checks the endpoint inequalities, the sparse sporadic calculation and all the distinct last rows. It requires the first run's JSON files for comparisons. The Lean command checks a separate theorem for any isolated prime of a finite target satisfying the mass bound in \S6. It rules out the prime dividing both the kernel and quotient. The matrix counts and the proof that every nontrivial quotient meets all three blocks are paper arguments. See the Lean output (\texttt{lean\_isolated.log}).
 
 \appendix
 
-\section{Supporting Lemmas for the Corrected Argument}\label{app:lemmas}
+\section{Supporting Lemmas}\label{app:lemmas}
 
 
 The notation follows the main argument (\hyperref[sec:main]{the main text}). All groups considered below are finite.
@@ -432,7 +432,7 @@ $E_8$ & 120 & 30 & 15, 20, 24, 30 & $\Phi_{15}(q)\Phi_{24}(q)\Phi_{30}(q)$ \\
 \end{center}
 
 
-Each displayed $R$ is odd, coprime to $N/R$, and there is no edge between a prime of $R$ and a prime of $N/R$. Some rows combine several components. The inputs are the torus orders and adjacency criteria in \href{https://arxiv.org/pdf/math/0506294}{Vasil'ev and Vdovin, \S\S1--4} and the \href{https://old.math.nsc.ru/~vdovin/Papers/2012/vasvdov.pdf\#page=11}{later torus calculations}. For instance the choice for $G_2$ avoids the factor 3 shared with $q^2-1$. For $E_8$ the three indicated cyclotomic values have no nonprimitive prime factors by the valuation rule of \hyperref[app:large-rank]{Appendix~C} \S2. See the separation checks (\hyperref[app:lemmas]{Appendix~A}) for the precise torus types, including the corrected lists for $E_7,E_8,{}^2F_4$.
+Each displayed $R$ is odd, coprime to $N/R$, and there is no edge between a prime of $R$ and a prime of $N/R$. Some rows combine several components. The inputs are the torus orders and adjacency criteria in \href{https://arxiv.org/pdf/math/0506294}{Vasil'ev and Vdovin, \S\S1--4} and the \href{https://old.math.nsc.ru/~vdovin/Papers/2012/vasvdov.pdf\#page=11}{later torus calculations}. For instance the choice for $G_2$ avoids the factor 3 shared with $q^2-1$. For $E_8$ the three indicated cyclotomic values have no nonprimitive prime factors by the valuation rule of \hyperref[app:large-rank]{Appendix~C} \S2. See the separation checks (\hyperref[app:lemmas]{Appendix~A}) for the precise torus types, including the prime-set lists for $E_7,E_8,{}^2F_4$.
 
 In $E_7$ use four blocks of odd primes of multiplicative order $7,9,14,18$ for $q$. The relevant torus orders are respectively
 \[
@@ -468,15 +468,15 @@ For the rest of this appendix $q$ is at least the cutoff in its row. For $\ell=p
 
 Consider $\ell\ne p$ outside $R$ in the rows with $R$. We need $\ell^a=1+kR$ with $k\ge1$, and also $\ell^a\le N_\ell/\ell$. In Suzuki, $N/R=q^2(q-1)$ suffices to exclude this. In the small Ree groups $N/R=q^3(q^2-1)$, with nondefining prime powers at most $2(q+1)<R$.
 
-**Degree three, symplectic rank two, and $G_2$.** For $\ell\mid q^2-1$ set $V=\max(v_\ell(q-1),v_\ell(q+1))$. In the first three cases the nondefining part of $N/R$ divides $(q^2-1)^2$. In $G_2$ the nondefining part of $N$ is $(q^2-1)^2\Phi_3(q)\Phi_6(q)$. A prime outside $R$ not dividing $q^2-1$ has $N_\ell\le q^2+q+1$ there, too small after division by $\ell$. For the remaining primes $N_\ell\le4\ell^{2V}$, since the extra contribution at 3 from the cyclotomic pair is at most 3 and at 2 one of $q\pm1$ has valuation one. Thus $k\le13$ and $\ell^{\min(a,V)}\ge\sqrt R/2$. Pick $\sigma=\pm1$ with $\ell^V\mid q-\sigma$. Write $R=F(q)/d$ with $F(X)=X^2+\epsilon X+1$ or $X^2+1$, $d\le3$. Reducing $d\ell^a=d+kF(q)$ modulo $\ell^{\min(a,V)}$ forces this large modulus to divide $d+kF(\sigma)$, an integer between 1 and 42. This is impossible for $q\ge1024$.
+\textbf{Degree three, symplectic rank two, and $G_2$.} For $\ell\mid q^2-1$ set $V=\max(v_\ell(q-1),v_\ell(q+1))$. In the first three cases the nondefining part of $N/R$ divides $(q^2-1)^2$. In $G_2$ the nondefining part of $N$ is $(q^2-1)^2\Phi_3(q)\Phi_6(q)$. A prime outside $R$ not dividing $q^2-1$ has $N_\ell\le q^2+q+1$ there, too small after division by $\ell$. For the remaining primes $N_\ell\le4\ell^{2V}$, since the extra contribution at 3 from the cyclotomic pair is at most 3 and at 2 one of $q\pm1$ has valuation one. Thus $k\le13$ and $\ell^{\min(a,V)}\ge\sqrt R/2$. Pick $\sigma=\pm1$ with $\ell^V\mid q-\sigma$. Write $R=F(q)/d$ with $F(X)=X^2+\epsilon X+1$ or $X^2+1$, $d\le3$. Reducing $d\ell^a=d+kF(q)$ modulo $\ell^{\min(a,V)}$ forces this large modulus to divide $d+kF(\sigma)$, an integer between 1 and 42. This is impossible for $q\ge1024$.
 
 \textbf{Triality and the large Ree groups.} For $^3D_4$ the nondefining part after removing $R$ is $(q^2-1)^2(\Phi_3(q)\Phi_6(q))^2$. Prime powers are at most $(q^2+q+1)^2$ or $9(q+1)^2$. For $^2F_4$ the corresponding product is $(q^2+1)(q^4-1)(q^3+1)(q-1)$, with prime powers at most $(q^2+1)^2$, $3(q+1)^2$ or $q^2-q+1$. Here $q$ is even and the only overlap of $\Phi_6(q)$ with $q+1$ contributes at most 3. In both types $N_\ell/\ell<R$.
 
-**$F_4$.** The indices in $q^i-1$ are $2,6,8,12$. For $\ell\nmid q^2-1$ outside $R$ the multiplicative order is 3, 4, 6 or 8. Hence $N_\ell\le\max((q^2+q+1)^2,q^4+1)$, too small after division by $\ell$. For $\ell\mid q^2-1$, lifting the exponent gives $N_\ell\le128\ell^{4V}$. The 2-adic exponents beyond $4V$ sum to at most $1+1+3+2=7$, and the extra odd prime power is at most 9. Thus $k\le65$ and $\ell^{\min(a,V)}\ge(R/128)^{1/4}>66$. But $\Phi_{12}(\pm1)=1$, so this modulus divides $1+k$.
+\textbf{$F_4$.} The indices in $q^i-1$ are $2,6,8,12$. For $\ell\nmid q^2-1$ outside $R$ the multiplicative order is 3, 4, 6 or 8. Hence $N_\ell\le\max((q^2+q+1)^2,q^4+1)$, too small after division by $\ell$. For $\ell\mid q^2-1$, lifting the exponent gives $N_\ell\le128\ell^{4V}$. The 2-adic exponents beyond $4V$ sum to at most $1+1+3+2=7$, and the extra odd prime power is at most 9. Thus $k\le65$ and $\ell^{\min(a,V)}\ge(R/128)^{1/4}>66$. But $\Phi_{12}(\pm1)=1$, so this modulus divides $1+k$.
 
-**$E_6,{}^2E_6$.** Put $z=\epsilon q$. The indices in $|z^i-1|$ are $2,5,6,8,9,12$. For $\ell\nmid q^2-1$ outside $R$ the possible orders of $z$ are $3,4,5,6,8,12$. For order 3 there are three factors and $\ell\ge7$, giving $N_\ell/\ell\le(q^2+q+1)^3/7<R$. For orders $4,5,6,8,12$ the cyclotomic multiplicities are $2,1,2,1,1$ and $N_\ell\le(q+1)^4$. There is no further lifting factor, since the quotients of the indices by the corresponding orders have no such prime divisor. For $\ell\mid q^2-1$ we have $N_\ell\le128\ell^{6V}$. At 2 the four even indices contribute at most seven extra powers, and at odd primes the largest extra factor is $3^4$. Thus $k\le200$ and $\ell^{\min(a,V)}\ge(R/128)^{1/6}>603$. Reduction of $d\ell^a=d+k(q^6+\epsilon q^3+1)$ modulo this power gives a positive multiple at most $3+3k\le603$, impossible.
+\textbf{$E_6,{}^2E_6$.} Put $z=\epsilon q$. The indices in $|z^i-1|$ are $2,5,6,8,9,12$. For $\ell\nmid q^2-1$ outside $R$ the possible orders of $z$ are $3,4,5,6,8,12$. For order 3 there are three factors and $\ell\ge7$, giving $N_\ell/\ell\le(q^2+q+1)^3/7<R$. For orders $4,5,6,8,12$ the cyclotomic multiplicities are $2,1,2,1,1$ and $N_\ell\le(q+1)^4$. There is no further lifting factor, since the quotients of the indices by the corresponding orders have no such prime divisor. For $\ell\mid q^2-1$ we have $N_\ell\le128\ell^{6V}$. At 2 the four even indices contribute at most seven extra powers, and at odd primes the largest extra factor is $3^4$. Thus $k\le200$ and $\ell^{\min(a,V)}\ge(R/128)^{1/6}>603$. Reduction of $d\ell^a=d+k(q^6+\epsilon q^3+1)$ modulo this power gives a positive multiple at most $3+3k\le603$, impossible.
 
-**$E_7,E_8$.** Every nondefining prime power is at most, respectively,
+\textbf{$E_7,E_8$.} Every nondefining prime power is at most, respectively,
 \[
  2^{10}(q+1)^7,\qquad 2^{32}(q+1)^8. \tag{8}
 \]
@@ -605,7 +605,7 @@ Consequently $T$ is classical in characteristic $p$ and $|T|_p>q^{28n/3}$. In pa
 \[
  |\mathrm{GL}_a(r)|_p\le r^{3a}\le q^{9n}<|T|_p .
 \]
-By (4) in the main text, **each such $r$ must be adjacent in $S$ to every different prime in $T$**. We will use this for primes nonadjacent to $p$ and also for pairs of nondefining primes.
+By (4) in the main text, \textbf{each such $r$ must be adjacent in $S$ to every different prime in $T$}. We will use this for primes nonadjacent to $p$ and also for pairs of nondefining primes.
 
 
 \subsection{Restricting the type and field}
@@ -675,7 +675,7 @@ $O$ & $O$ & 1 \\
 
 Indeed a top $i$ divisible by 4 excludes unitary $T$ from rows with nonunitary $S$. For $T$ in $O$ and nonunitary $S$, a top odd $i$ forces the multiplier of $i$ in $e'$ even. For unitary $S$ the bound excludes linear $T$, and $2\delta=1$ would give odd $e'$ for either remaining type. These tests and the displayed upper bound give exactly the table.
 
-A primitive prime $s$ of $p^{fD}-1$ is nonadjacent to $p$ in $S$ by the torus criterion. By \S3 it cannot divide $|K|$. It cannot divide $|\operatorname{Out}(T)|$ either, since $s>fD\ge bD'$ and $\operatorname{ord}_s(p)=fD>2b$. The outer order divides a product of $b$, the diagonal factor (dividing $u\pm1$ or 4), and a multiplier dividing 6. This convention includes the extra factor 2 in the field order for a twisted classical type. Thus $s$ occurs in $T$, giving **$D'=\delta D$**. The same reasoning forces inclusion in $T$ for any primitive prime of $p^{fe}-1$ known to be nonadjacent to $p$ in $S$ with $fe>2b$ and $fe>3$.
+A primitive prime $s$ of $p^{fD}-1$ is nonadjacent to $p$ in $S$ by the torus criterion. By \S3 it cannot divide $|K|$. It cannot divide $|\operatorname{Out}(T)|$ either, since $s>fD\ge bD'$ and $\operatorname{ord}_s(p)=fD>2b$. The outer order divides a product of $b$, the diagonal factor (dividing $u\pm1$ or 4), and a multiplier dividing 6. This convention includes the extra factor 2 in the field order for a twisted classical type. Thus $s$ occurs in $T$, giving \textbf{$D'=\delta D$}. The same reasoning forces inclusion in $T$ for any primitive prime of $p^{fe}-1$ known to be nonadjacent to $p$ in $S$ with $fe>2b$ and $fe>3$.
 
 
 \subsection{Eliminating smaller orders}
@@ -683,7 +683,7 @@ A primitive prime $s$ of $p^{fD}-1$ is nonadjacent to $p$ in $S$ by the torus cr
 \begin{itemize}
 \item \textbf{Linear to linear.} The table and $D'=\delta D$ give the same degree and field.
 \item \textbf{Unitary to unitary.} The largest odd degree index agrees. An increase of degree violates the characteristic part. The only possible decrease is from even $n$ to $n-1$. A primitive prime of $p^{fe_n}-1$ for the even index $n$ has unitary length $n$ and is nonadjacent to $p$. It is forced into $T$ by \S4 and cannot occur at degree $n-1$.
-\item **Linear to $B,C,D$.** Here $q=u^2$ and $D'=2n$. Only $D^-_n(u)$ fits the characteristic part. In this case
+\item \textbf{Linear to $B,C,D$.} Here $q=u^2$ and $D'=2n$. Only $D^-_n(u)$ fits the characteristic part. In this case
 \end{itemize}
 \[
  \frac N{|T|}=\frac{u^n-1}{q-1}\frac{\gcd(4,u^n+1)}{\gcd(n,q-1)} .
@@ -693,15 +693,15 @@ A primitive prime $r$ of $p^{bn}-1$ divides this ratio and is too large for the 
 For the remaining cases put $l=D/2$. We have the prime $s$ of order $2fl$ for the base $p$ from \S4, in $T$ and nonadjacent to $p$. The possible $T$ are $L_l(q^2)$, $B_l(q)$, $C_l(q)$, $D^-_l(q)$, $D^+_{l+1}(q)$. Their defining exponents relative to $q$ are $l(l-1),l^2,l^2,l(l-1),l(l+1)$.
 
 \begin{itemize}
-\item **$S=D^-_l(q)$.** Only the same group and the linear possibility have small enough characteristic part. For the latter
+\item \textbf{$S=D^-_l(q)$.} Only the same group and the linear possibility have small enough characteristic part. For the latter
 \end{itemize}
 \[
  N/|T|=\frac{(q^2-1)\gcd(l,q^2-1)}{(q^l-1)\gcd(4,q^l+1)}<1,
 \]
 which is impossible.
 \begin{itemize}
-\item **$S=B_l(q)$ or $C_l(q)$.** The two candidates of exponent $l^2$ have the full order. Each smaller candidate leaves $p$-part $q^l=p^{fl}$ in $N/|T|$. The outer automorphism group's $p$-part is at most $8f<q^l$ by the formulas, so $p^a=|K|_p$ has $1\le a\le fl$. The prime $s$ cannot divide $|\mathrm{GL}_a(p)|$ since its order for the base $p$ is $2fl$. Now (4) forces $ps$, impossible.
-\item **$S=D^+_{l+1}(q)$.** Put $n=l+1$. For each smaller candidate the ratio $N/|T|$ contains a primitive prime $r$ of $p^{fn}-1$. Indeed the nondefining factors in $S$ before the central divisor are $(q^n-1)\prod_{i=1}^l(q^{2i}-1)$. Cancelling those of $B_l,C_l$ leaves $q^n-1$. For $D^-_l$ a further $q^l-1$ remains, and for $L_l(q^2)$ a further $q^2-1$ remains. The central divisor of $S$ divides 4. This $r$ cannot enter an outer factor of any candidate since $r>fn$ and $\operatorname{ord}_r(q)=n>2$, so $r\mid |K|$. A signed torus supporting $s$ requires a negative part of length $l$. That part cannot support $r$ since $n\nmid 2l$, and the remaining length 1 cannot support it either. This again contradicts \S3.
+\item \textbf{$S=B_l(q)$ or $C_l(q)$.} The two candidates of exponent $l^2$ have the full order. Each smaller candidate leaves $p$-part $q^l=p^{fl}$ in $N/|T|$. The outer automorphism group's $p$-part is at most $8f<q^l$ by the formulas, so $p^a=|K|_p$ has $1\le a\le fl$. The prime $s$ cannot divide $|\mathrm{GL}_a(p)|$ since its order for the base $p$ is $2fl$. Now (4) forces $ps$, impossible.
+\item \textbf{$S=D^+_{l+1}(q)$.} Put $n=l+1$. For each smaller candidate the ratio $N/|T|$ contains a primitive prime $r$ of $p^{fn}-1$. Indeed the nondefining factors in $S$ before the central divisor are $(q^n-1)\prod_{i=1}^l(q^{2i}-1)$. Cancelling those of $B_l,C_l$ leaves $q^n-1$. For $D^-_l$ a further $q^l-1$ remains, and for $L_l(q^2)$ a further $q^2-1$ remains. The central divisor of $S$ divides 4. This $r$ cannot enter an outer factor of any candidate since $r>fn$ and $\operatorname{ord}_r(q)=n>2$, so $r\mid |K|$. A signed torus supporting $s$ requires a negative part of length $l$. That part cannot support $r$ since $n\nmid 2l$, and the remaining length 1 cannot support it either. This again contradicts \S3.
 \end{itemize}
 
 Thus in every surviving case $|T|=N$. The almost simple quotient then has trivial kernel and is equal to $T$. This proves the claim.
@@ -721,7 +721,7 @@ By the alternating, rank-one and exceptional and low-degree arguments (\hyperref
 
 For adjacencies with $p$, always allow 2. For other primes $r\ne p$ allow an edge if the order of $\epsilon q$ modulo $r$ is at most $n-2$ in the first two families. In the remaining types use the order of $q^2$ modulo $r$ and the bound $n-1$ for $B,C$ or $n-2$ for $D$. These criteria are from \href{https://arxiv.org/pdf/math/0506294}{Vasil'ev and Vdovin, \S\S1--3}. The code checks that the graph includes every edge in each available target profile.
 
-On each remaining graph the code applies (3) of the main text, followed by the simple divisor enumeration, checking forbidden edges of $T$ when its profile is available. It tries every allowed outer index and applies (4) just with prime $d$. With $B=10^{60}$ it enumerates 3,497 classical labels. Of these, 44 are already covered by the table sieve or $L_4(2)\simeq A_8$. Every one of the other 3,453 gets a forced section and no proper candidate remains. \texttt{classical.json} records the results. The repeated labels due to isomorphisms do not affect coverage. This \textbf{bound for all simple targets} relies on the family arguments as well as the finite computation. The smaller bound in \S5 of the main text can be checked independently of the later family arguments.
+On each remaining graph the code applies (3) of the main text, followed by the simple divisor enumeration, checking forbidden edges of $T$ when its profile is available. It tries every allowed outer index and applies (4) just with prime $d$. With $B=10^{60}$ it enumerates 3,497 classical labels. Of these, 44 are already covered by the table sieve or $L_4(2)\simeq A_8$. Every one of the other 3,453 gets a forced section and no proper candidate remains. \texttt{classical.json} records the results. The repeated labels due to isomorphisms do not affect coverage. This \textbf{bound for all simple targets} relies on the family arguments as well as the finite computation. The smaller bound in \S7 of the main text can be checked independently of the later family arguments.
 
 
 \subsection{Two primes forcing the characteristic part into an almost simple quotient}
@@ -873,7 +873,7 @@ with $T$ nonabelian simple. At most one prime of each coclique of size at least 
 
 \subsection{How the bijection forces the characteristic to remain in the quotient}
 
-For each omitted index $b$ let $P(b)=\prod_{e\in\mathcal B,\ e\ne b}P_e$. We have $P(b)\mid |X|$ for at least one $b$. The bounds in \S5 give $P(b)>q^n$ for every $b$ except possibly when $n=4$ and just the blocks 3 and 6 remain. In that case
+For each omitted index $b$ let $P(b)=\prod_{e\in\mathcal B,\ e\ne b}P_e$. We have $P(b)\mid |X|$ for at least one $b$. The bounds in \S6 give $P(b)>q^n$ for every $b$ except possibly when $n=4$ and just the blocks 3 and 6 remain. In that case
 \[
  P(b)=k_3(q)k_6(q)=\frac{q^4+q^2+1}{\gcd(3,q^2-1)}>\frac{q^4}{3}.
 \]
@@ -889,7 +889,7 @@ In all the indicated classical groups the order of a $p$-element is at most $p(2
 
 We use the following elementary observation. A $p$-group acting freely on the nonzero vectors of a nonzero vector space in a different characteristic has no subgroup $C_p\times C_p$. Otherwise over the algebraic closure there is a common eigenvector for this abelian subgroup, whose character has nontrivial kernel. The existence of a fixed vector for a given element descends by the rank of its matrix minus the identity. A finite $p$-group with no such subgroup is cyclic or generalized quaternion, by the classical unique-subgroup-of-order-$p$ theorem (a central subgroup of order $p$ would commute with every other one). Its order is at most twice its exponent. The same observation applies to a free action on the nonidentity elements of an $r$-group by restricting to the elements of order dividing $r$ in its center. For the group classification here see \href{https://kconrad.math.uconn.edu/blurbs/grouptheory/genquat.pdf\#page=8}{Conrad, Theorem 4.10}. A generalized quaternion group has a cyclic subgroup of index two.
 
-Choose $s$ of order $fD$ for the base $p$ in the top block $R_D$. We show $s\nmid |K|$. Otherwise take the first chief factor $A/B$ of $G$ containing $s$, in a chief series passing through $K$. Then $A\le K$, so $A/B$ is an elementary abelian $s$-group. Put $p^a=|B|_p$. The normalizer of a Sylow $p$-subgroup of $B$ maps onto $G/B$ and contains an element of order $s$. Its action is free off the identity because $ps$ is forbidden. Thus $fD\mid a$, also true if $a=0$. On the other hand a Sylow $p$-subgroup of $G/B$ acts freely on $(A/B)\setminus\{1\}$ for the same reason. Its order $p^{f\nu-a}$ is at most $2p(2n+1)$. The exponent $f\nu-a$ is positive because $p\mid |X|$, and it is congruent to $f\nu$ modulo $fD$. Thus this order is at least $q^h$, contradicting $q^l>2q(2n+1)$ verified in \S5.
+Choose $s$ of order $fD$ for the base $p$ in the top block $R_D$. We show $s\nmid |K|$. Otherwise take the first chief factor $A/B$ of $G$ containing $s$, in a chief series passing through $K$. Then $A\le K$, so $A/B$ is an elementary abelian $s$-group. Put $p^a=|B|_p$. The normalizer of a Sylow $p$-subgroup of $B$ maps onto $G/B$ and contains an element of order $s$. Its action is free off the identity because $ps$ is forbidden. Thus $fD\mid a$, also true if $a=0$. On the other hand a Sylow $p$-subgroup of $G/B$ acts freely on $(A/B)\setminus\{1\}$ for the same reason. Its order $p^{f\nu-a}$ is at most $2p(2n+1)$. The exponent $f\nu-a$ is positive because $p\mid |X|$, and it is congruent to $f\nu$ modulo $fD$. Thus this order is at least $q^h$, contradicting $q^l>2q(2n+1)$ verified in \S6.
 
 Now put $p^a=|K|_p$. Since $s\mid |X|$, the normalizer of a Sylow $p$-subgroup of $K$ likewise gives $fD\mid a$. We conclude that
 \[
@@ -914,11 +914,11 @@ Put $w=\max(4,p)$. Every prime $r$ in the block $R_D$ occurs in $X$ and hence in
 \]
 For each $p,n$ the verifier stops when the inequality reverses and the left side grows faster from that step onward, using the ratio of consecutive values on the right, which decreases. For the remaining fields test $m!/2\mid N$ starting at the lower bound and stopping at the first failed divisibility. No $m$ also passes the last-$w$ condition.
 
-**Lie type in characteristic $\ell\ne p$.** Put $M=|T|_\ell$. If $T=L_2(u)$, the independence number is at most three by the rank-one blocks, so $|\mathcal B|\le4$. A Sylow $p$-subgroup of $T$ for $p\ne\ell$ is cyclic or dihedral, including the four-group, with order at most twice the maximum element order at $p$. Hence
+\textbf{Lie type in characteristic $\ell\ne p$.} Put $M=|T|_\ell$. If $T=L_2(u)$, the independence number is at most three by the rank-one blocks, so $|\mathcal B|\le4$. A Sylow $p$-subgroup of $T$ for $p\ne\ell$ is cyclic or dihedral, including the four-group, with order at most twice the maximum element order at $p$. Hence
 \[
  |X|_p\le 8p(2n+1)\log_2 N
 \]
-by $|\operatorname{Out}(T)|\le4\log_2 N$. Section 5 excludes this. For odd $p\ne\ell$ the full $p$-part lies in one cyclic torus. For $p=2$ and $u$ odd, the cyclic torus corresponding to the sign with $4\mid u\pm1$ already has half the full 2-part. The bound thus needs only the torus orders, independently of the dihedral description.
+by $|\operatorname{Out}(T)|\le4\log_2 N$. Section~6 excludes this. For odd $p\ne\ell$ the full $p$-part lies in one cyclic torus. For $p=2$ and $u$ odd, the cyclic torus corresponding to the sign with $4\mid u\pm1$ already has half the full 2-part. The bound thus needs only the torus orders, independently of the dihedral description.
 
 For all other Lie types,
 \[
@@ -1075,7 +1075,7 @@ Each line corresponds to one different pair of types in the last comparison (\hy
 
 Write $q=p^f$ and $u=p^b$. A prime of order $fe$ for $p$ has order $i$ for $u$. The two multiplicities count copies of the primitive part before and after passing to the socle. Their positive difference remains in the kernel. The next two columns give $c$ with $\lvert T\rvert_p=q^c$ and an exponent $d$ with $\lvert\mathrm{GL}_a(r)\rvert_p<q^d$. In every line $d\le c$. The top prime of $T$ and this kernel prime are in different nonadjacent blocks. This contradicts the action alternative (4).
 
-The final column gives one additional field check $(p,f,b)$ above the order cutoff for each symbolic row. The symbolic proof (\texttt{REFEREE\_REPORT.md}) applies to every eligible field. The examples check multiplicities and outer orders, without assuming at these sample fields that the entire candidate order divides the target order. The data come from \texttt{independent\_results.json}.
+The final column gives one additional field check $(p,f,b)$ above the order cutoff for each symbolic row. The symbolic proof (\hyperref[app:last-rows]{Appendix~E}, \S4) applies to every eligible field. The examples check multiplicities and outer orders, without assuming at these sample fields that the entire candidate order divides the target order. The data come from \texttt{independent\_results.json}.
 
 \begin{center}
 \small
@@ -1179,5 +1179,23 @@ The final column gives one additional field check $(p,f,b)$ above the order cuto
 \end{longtable}
 \end{center}
 
+
+
+\begin{thebibliography}{9}
+\bibitem{Kourovka21}
+E.~I.~Khukhro and V.~D.~Mazurov (eds.), \emph{Unsolved Problems in Group Theory: The Kourovka Notebook}, 21st ed., \texttt{arXiv:1401.0300v52} (2026), Problem~21.2 (M.~Amiri).
+
+\bibitem{Steinberg68}
+R.~Steinberg, \emph{Endomorphisms of linear algebraic groups}, Mem. Amer. Math. Soc. \textbf{80} (1968), Theorem~15.2.
+
+\bibitem{Byott15}
+N.~P.~Byott, \emph{Solubility criteria for Hopf--Galois structures}, New York J. Math. \textbf{21} (2015), 883--903.
+
+\bibitem{CFSG}
+D.~Gorenstein, R.~Lyons, and R.~Solomon, \emph{The Classification of the Finite Simple Groups}, AMS Mathematical Surveys and Monographs, vols.~40.1--40.9 (1994--2021) (including the Schreier conjecture on solvability of outer automorphism groups).
+
+\bibitem{GAPCTblLib}
+T.~Breuer, \emph{CTblLib -- The GAP Character Table Library}, Version 1.3.11 (2026).
+\end{thebibliography}
 
 \end{document}
